@@ -16,6 +16,12 @@ import javax.persistence.Transient;
 
 import org.springframework.web.multipart.MultipartFile;
 
+/**
+ * This class is used to declare properties and mapping them with PRODUCT table from database
+ * 
+ * @author Red Devil
+ * @since 2020-10-10
+ */
 @Entity
 @Table(name = "PRODUCT")
 public class ProductEntity {

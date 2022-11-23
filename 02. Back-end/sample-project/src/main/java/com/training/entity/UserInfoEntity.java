@@ -1,5 +1,11 @@
 package com.training.entity;
 
+/**
+ * This class is used to declare properties related User Info
+ * 
+ * @author Red Devil
+ * @since 2020-10-10
+ */
 public class UserInfoEntity {
 
 	private String username;

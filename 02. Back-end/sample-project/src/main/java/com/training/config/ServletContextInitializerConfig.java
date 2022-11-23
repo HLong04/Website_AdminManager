@@ -19,9 +19,9 @@ import com.training.common.util.CommonUtil;
 @ComponentScan(basePackages = "com.training")
 public class ServletContextInitializerConfig implements ServletContextInitializer {
 
-
 	@Override
 	public void onStartup(ServletContext servletContext) {
-		System.setProperty(Constants.PROP_KEY_ROOT_FOLDER, CommonUtil.readProperties(Constants.PROP_KEY_ROOT_FOLDER, "config/application.properties"));
+		System.setProperty(Constants.PROP_KEY_ROOT_FOLDER, 
+				CommonUtil.readProperties(Constants.PROP_KEY_ROOT_FOLDER, "config/application.properties"));
 	}
 }

@@ -14,6 +14,12 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.training.common.constant.Constants;
 
+/**
+ * This class is used to implement common functions that related to Files
+ * 
+ * @author Red Devil
+ * @since 2020-10-10
+ */
 public class FileHelper {
 
 	/**

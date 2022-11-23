@@ -11,14 +11,20 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.training.model.ResponseDataModel;
-import com.training.service.IProductService;
+import com.training.service.ProductService;
 
+/**
+ * This class is used to declare controller related to Product management
+ * 
+ * @author Red Devil
+ * @since 2020-10-10
+ */
 @Controller
 @RequestMapping(value = { "/product" })
 public class ProductController {
 
 	@Autowired
-	IProductService productService;
+	ProductService productService;
 
 	@PostMapping(value = {"/api/search/{pageNumber}"})
 	@ResponseBody

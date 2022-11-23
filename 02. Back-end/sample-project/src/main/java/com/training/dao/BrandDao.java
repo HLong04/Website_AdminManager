@@ -5,8 +5,14 @@ import org.springframework.stereotype.Repository;
 
 import com.training.entity.BrandEntity;
 
+/**
+ * This interface is used to declare functions to react with Database for Brand Entities
+ * 
+ * @author Red Devil
+ * @since 2020-10-10
+ */
 @Repository
-public interface IBrandDao extends JpaRepository<BrandEntity, Long> {
+public interface BrandDao extends JpaRepository<BrandEntity, Long> {
 
 	BrandEntity findByBrandId(Long brandId);
 

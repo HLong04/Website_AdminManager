@@ -17,6 +17,12 @@ import org.springframework.util.CollectionUtils;
 import com.training.entity.BrandEntity;
 import com.training.entity.ProductEntity;
 
+/**
+ * This class is used to implement JPA Specification to query Products
+ * 
+ * @author Red Devil
+ * @since 2020-10-10
+ */
 public class ProductJpaSpecification {
 
 	/**

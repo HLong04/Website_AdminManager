@@ -11,78 +11,56 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.training.entity.BrandEntity;
 import com.training.model.ResponseDataModel;
-import com.training.service.IBrandService;
+import com.training.service.BrandService;
 
+/**
+ * This class is used to declare controller related to Brand management
+ * 
+ * @author Red Devil
+ * @since 2020-10-10
+ */
 @Controller
 @RequestMapping(value = { "/brand" })
 public class BrandController {
 
 	@Autowired
-	IBrandService brandService;
+	BrandService brandService;
 
 	@GetMapping
 	public String initPage(Model model) {
-		return "brand-index";
-	}
-
-	@PostMapping(value = {"/add"})
-	public String add(@ModelAttribute BrandEntity brandEntity, RedirectAttributes redirectAttributes) {
-
-		if (brandService.findByBrandName(brandEntity.getBrandName()) != null) {
-			redirectAttributes.addFlashAttribute("errorMessage", "Brand Name is duplicated");
-			return "redirect:/brand/add";
-		}
-		BrandEntity brandEntityUpdated = brandService.add(brandEntity);
-		if (brandEntityUpdated == null) {
-			redirectAttributes.addFlashAttribute("errorMessage", "Add Brand Fail");
-			return "redirect:/brand/add";
-		} else {
-			return "redirect:/brand";
-		}
-	}
-
-	@PostMapping(value = {"/update"})
-	public String update(@ModelAttribute BrandEntity brandEntity, Model model, RedirectAttributes redirectAttributes) {
-		BrandEntity brandEntityUpdated = brandService.update(brandEntity);
-		if (brandEntityUpdated == null) {
-			redirectAttributes.addFlashAttribute("errorMessage", "Add Brand Fail");
-			return "redirect:/brand/update?id=" + brandEntity.getBrandId();
-		} else {
-			return "redirect:/brand";
-		}
+		return "tiles.brand";
 	}
 
 	@GetMapping("/api/find")
 	@ResponseBody
 	public ResponseDataModel findBrandByIbApi(@RequestParam("id") Long brandId) {
-		return brandService.findBrandByIbApi(brandId);
+		return brandService.findByBrandIdForApi(brandId);
 	}
 
 	@GetMapping("/api/findAll/{pageNumber}")
 	@ResponseBody
 	public ResponseDataModel findAllWithPagerApi(@PathVariable("pageNumber") int pageNumber) {
-		return brandService.findAllWithPagerApi(pageNumber);
+		return brandService.findAllWithPager(pageNumber);
 	}
 
 	@PostMapping(value = {"/api/add"})
 	@ResponseBody
-	public ResponseDataModel addApi(@ModelAttribute BrandEntity brandEntity) {
-		return brandService.addApi(brandEntity);
+	public ResponseDataModel add(@ModelAttribute BrandEntity brandEntity) {
+		return brandService.add(brandEntity);
 	}
 
 	@PostMapping(value = {"/api/update"})
 	@ResponseBody
-	public ResponseDataModel updateApi(@ModelAttribute BrandEntity brandEntity) {
-		return brandService.updateApi(brandEntity);
+	public ResponseDataModel update(@ModelAttribute BrandEntity brandEntity) {
+		return brandService.update(brandEntity);
 	}
 
 	@DeleteMapping(value = {"/api/delete/{brandId}"})
 	@ResponseBody
-	public ResponseDataModel deleteApi(@PathVariable("brandId") Long brandId) {
-		return brandService.deleteApi(brandId);
+	public ResponseDataModel delete(@PathVariable("brandId") Long brandId) {
+		return brandService.delete(brandId);
 	}
 }

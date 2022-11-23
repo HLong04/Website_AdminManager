@@ -5,10 +5,10 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 
 /**
- * Security Configuration
+ * This class is used to configure permission to access web application resources
  * 
  * @author Red Devil
- * @since 2018-07-27
+ * @since 2020-10-10
  */
 @Configuration
 public class SecurityConfiguration extends WebSecurityConfigurerAdapter {

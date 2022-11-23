@@ -8,10 +8,10 @@ import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
- * Web MVC Configuration
+ * This class is used to configure resource for Web application
  * 
  * @author Red Devil
- * @since 2020-02-20
+ * @since 2020-10-10
  */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {

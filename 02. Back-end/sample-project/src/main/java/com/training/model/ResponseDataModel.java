@@ -1,5 +1,11 @@
 package com.training.model;
 
+/**
+ * This class is used to declare properties for data that response to client-side when call RestAPI
+ * 
+ * @author Red Devil
+ * @since 2020-10-10
+ */
 public class ResponseDataModel {
 
 	private int responseCode;

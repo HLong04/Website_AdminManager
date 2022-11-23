@@ -15,6 +15,12 @@ import org.springframework.stereotype.Component;
 
 import com.training.service.UserInfoService;
 
+/**
+ * This class is used to customize AuthenticationProvider to handle login with user information from DB
+ * 
+ * @author Red Devil
+ * @since 2020-10-10
+ */
 @Component
 public class CustomAuthenticationProvider implements AuthenticationProvider {
 
@@ -30,7 +36,7 @@ public class CustomAuthenticationProvider implements AuthenticationProvider {
 
 		// UserInfoEntity loginUserInfo = userInfoService.login(username, password);
 		if (username.equals(password)) {
-			List<GrantedAuthority> grantedAuths = new ArrayList<GrantedAuthority>();
+			List<GrantedAuthority> grantedAuths = new ArrayList<>();
 			grantedAuths.add(new SimpleGrantedAuthority("ROLE_ADMIN"));
 			usernamePassAuthToken = new UsernamePasswordAuthenticationToken(username, StringUtils.EMPTY, grantedAuths);
 		}

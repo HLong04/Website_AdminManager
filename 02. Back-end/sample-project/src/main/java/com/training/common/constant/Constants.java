@@ -1,5 +1,11 @@
 package com.training.common.constant;
 
+/**
+ * This class is used to declare constant for project
+ * 
+ * @author Red Devil
+ * @since 2020-10-10
+ */
 public class Constants {
 
 	/** Common character */

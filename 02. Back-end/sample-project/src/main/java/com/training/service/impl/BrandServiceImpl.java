@@ -1,6 +1,5 @@
 package com.training.service.impl;
 
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,15 +19,21 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.training.common.constant.Constants;
 import com.training.common.util.FileHelper;
-import com.training.dao.IBrandDao;
+import com.training.dao.BrandDao;
 import com.training.entity.BrandEntity;
 import com.training.model.PagerModel;
 import com.training.model.ResponseDataModel;
-import com.training.service.IBrandService;
+import com.training.service.BrandService;
 
+/**
+ * This class is used to implement functions to handle logic and business for Brand Entities
+ * 
+ * @author Red Devil
+ * @since 2020-10-10
+ */
 @Service
 @Transactional
-public class BrandServiceImpl implements IBrandService {
+public class BrandServiceImpl implements BrandService {
 
 	private final Logger LOGGER = LoggerFactory.getLogger(getClass());
 
@@ -36,106 +41,10 @@ public class BrandServiceImpl implements IBrandService {
 	private String brandLogoFolderPath;
 
 	@Autowired
-	IBrandDao brandDao;
+	BrandDao brandDao;
 
 	@Override
-	public BrandEntity add(BrandEntity brandEntity) {
-
-		try {
-			String imagePath = FileHelper.addNewFile(brandLogoFolderPath, brandEntity.getLogoFiles());
-			brandEntity.setLogo(imagePath);
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		return brandDao.saveAndFlush(brandEntity);
-	}
-
-	@Override
-	public BrandEntity update(BrandEntity brandEntity) {
-
-		try {
-			if (brandEntity.getLogoFiles()[0].getSize() > 0) {
-
-				// Store file into local storage after that remove old file and get image path to save in database 
-				String imagePath = FileHelper.editFile(brandLogoFolderPath, brandEntity.getLogoFiles(), brandEntity.getLogo());
-				brandEntity.setLogo(imagePath);
-			}
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		return brandDao.saveAndFlush(brandEntity);
-	}
-
-	@Override
-	public ResponseDataModel delete(Long brandId) {
-
-		BrandEntity brandEntity = brandDao.findByBrandId(brandId);
-		if (brandEntity != null) {
-			brandDao.deleteById(brandId);
-			brandDao.flush();
-
-			try {
-				// Remove logo of brand from store folder
-				FileHelper.deleteFile(brandEntity.getLogo());
-			} catch (IOException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-		}
-		return null;
-	}
-
-	@Override
-	public BrandEntity findByBrandId(Long brandId) {
-		return brandDao.findByBrandId(brandId);
-	}
-
-	@Override
-	public List<BrandEntity> getAll() {
-		return brandDao.findAll(Sort.by(Sort.Direction.DESC, "brandId"));
-	}
-
-	@Override
-	public BrandEntity findByBrandName(String brandName) {
-		return brandDao.findByBrandName(brandName);
-	}
-
-	@Override
-	public Map<String, Object> findAllWithPager(int pageNumber) {
-
-		Map<String, Object> responseMap = new HashMap<>();
-		Sort sortInfo = Sort.by(Sort.Direction.DESC, "brandId");
-		Pageable pageable = PageRequest.of(pageNumber - 1, Constants.PAGE_SIZE, sortInfo);
-		Page<BrandEntity> brandEntitiesPage = brandDao.findAll(pageable);
-		responseMap.put("brandsList", brandEntitiesPage.getContent());
-		responseMap.put("paginationInfo", new PagerModel(pageNumber, brandEntitiesPage.getTotalPages()));
-		return responseMap;
-	}
-
-	@Override
-	public ResponseDataModel findAllWithPagerApi(int pageNumber) {
-
-		int responseCode = Constants.RESULT_CD_FAIL;
-		String responseMsg = StringUtils.EMPTY;
-		Map<String, Object> responseMap = new HashMap<>();
-		try {
-			Sort sortInfo = Sort.by(Sort.Direction.DESC, "brandId");
-			Pageable pageable = PageRequest.of(pageNumber - 1, Constants.PAGE_SIZE, sortInfo);
-			Page<BrandEntity> brandEntitiesPage = brandDao.findAll(pageable);
-			responseMap.put("brandsList", brandEntitiesPage.getContent());
-			responseMap.put("paginationInfo", new PagerModel(pageNumber, brandEntitiesPage.getTotalPages()));
-			responseCode = Constants.RESULT_CD_SUCCESS;
-		} catch (Exception e) {
-			responseMsg = e.getMessage();
-			LOGGER.error("Error when get all brand: ", e);
-		}
-		return new ResponseDataModel(responseCode, responseMsg, responseMap);
-	}
-
-	@Override
-	public ResponseDataModel addApi(BrandEntity brandEntity) {
+	public ResponseDataModel add(BrandEntity brandEntity) {
 
 		int responseCode = Constants.RESULT_CD_FAIL;
 		String responseMsg = StringUtils.EMPTY;
@@ -155,18 +64,17 @@ public class BrandServiceImpl implements IBrandService {
 			}
 		} catch (Exception e) {
 			responseMsg = "Error when adding brand";
-			LOGGER.error("Error when adding brand: ", e);
+			LOGGER.error("Error when adding brand: {}", e);
 		}
 		return new ResponseDataModel(responseCode, responseMsg);
 	}
 
 	@Override
-	public ResponseDataModel updateApi(BrandEntity brandEntity) {
+	public ResponseDataModel update(BrandEntity brandEntity) {
 
 		int responseCode = Constants.RESULT_CD_FAIL;
 		String responseMsg = StringUtils.EMPTY;
 		try {
-			
 			BrandEntity duplicatedBrand = brandDao.findByBrandNameAndBrandIdNot(brandEntity.getBrandName(), brandEntity.getBrandId());
 
 			// Check if brand name existed
@@ -185,13 +93,71 @@ public class BrandServiceImpl implements IBrandService {
 			}
 		} catch (Exception e) {
 			responseMsg = "Error when updating brand";
-			LOGGER.error("Errorr when updating brand: ", e);
+			LOGGER.error("Errorr when updating brand: {}", e);
 		}
 		return new ResponseDataModel(responseCode, responseMsg);
 	}
 
 	@Override
-	public ResponseDataModel findBrandByIbApi(Long brandId) {
+	public ResponseDataModel delete(Long brandId) {
+
+		int responseCode = Constants.RESULT_CD_FAIL;
+		String responseMsg = StringUtils.EMPTY;
+		BrandEntity brandEntity = brandDao.findByBrandId(brandId);
+		try {
+			if (brandEntity != null) {
+				brandDao.deleteById(brandId);
+				brandDao.flush();
+
+				// Remove image of brand from storage folder
+				FileHelper.deleteFile(brandEntity.getLogo());
+				responseMsg = "Brand is deleted successfully";
+				responseCode = Constants.RESULT_CD_SUCCESS;
+			}
+		} catch(Exception e) {
+			responseMsg = "Error when deleting brand";
+			LOGGER.error("Error when delete brand: {}", e);
+		}
+		return new ResponseDataModel(responseCode, responseMsg);
+	}
+
+	@Override
+	public BrandEntity findByBrandId(Long brandId) {
+		return brandDao.findByBrandId(brandId);
+	}
+
+	@Override
+	public List<BrandEntity> getAll() {
+		return brandDao.findAll(Sort.by(Sort.Direction.DESC, "brandId"));
+	}
+
+	@Override
+	public BrandEntity findByBrandName(String brandName) {
+		return brandDao.findByBrandName(brandName);
+	}
+
+	@Override
+	public ResponseDataModel findAllWithPager(int pageNumber) {
+
+		int responseCode = Constants.RESULT_CD_FAIL;
+		String responseMsg = StringUtils.EMPTY;
+		Map<String, Object> responseMap = new HashMap<>();
+		try {
+			Sort sortInfo = Sort.by(Sort.Direction.DESC, "brandId");
+			Pageable pageable = PageRequest.of(pageNumber - 1, Constants.PAGE_SIZE, sortInfo);
+			Page<BrandEntity> brandEntitiesPage = brandDao.findAll(pageable);
+			responseMap.put("brandsList", brandEntitiesPage.getContent());
+			responseMap.put("paginationInfo", new PagerModel(pageNumber, brandEntitiesPage.getTotalPages()));
+			responseCode = Constants.RESULT_CD_SUCCESS;
+		} catch (Exception e) {
+			responseMsg = e.getMessage();
+			LOGGER.error("Error when get all brand: {}", e);
+		}
+		return new ResponseDataModel(responseCode, responseMsg, responseMap);
+	}
+
+	@Override
+	public ResponseDataModel findByBrandIdForApi(Long brandId) {
 
 		int responseCode = Constants.RESULT_CD_FAIL;
 		String responseMsg = StringUtils.EMPTY;
@@ -203,31 +169,8 @@ public class BrandServiceImpl implements IBrandService {
 			}
 		} catch (Exception e) {
 			responseMsg = "Error when finding brand by ID";
-			LOGGER.error("Error when finding brand by ID: ", e);
+			LOGGER.error("Error when finding brand by ID: {}", e);
 		}
 		return new ResponseDataModel(responseCode, responseMsg, brandEntity);
-	}
-
-	@Override
-	public ResponseDataModel deleteApi(Long brandId) {
-
-		int responseCode = Constants.RESULT_CD_FAIL;
-		String responseMsg = StringUtils.EMPTY;
-		BrandEntity brandEntity = brandDao.findByBrandId(brandId);
-		try {
-			if (brandEntity != null) {
-				brandDao.deleteById(brandId);
-				brandDao.flush();
-
-				// Remove logo of brand from store folder
-				FileHelper.deleteFile(brandEntity.getLogo());
-				responseMsg = "Brand is deleted successfully";
-				responseCode = Constants.RESULT_CD_SUCCESS;
-			}
-		} catch(Exception e) {
-			responseMsg = "Error when deleting brand";
-			LOGGER.error("Error when delete brand: ", e);
-		}
-		return new ResponseDataModel(responseCode, responseMsg);
 	}
 }

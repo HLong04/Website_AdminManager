@@ -12,6 +12,12 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * This class is used to implement common functions for project
+ * 
+ * @author Red Devil
+ * @since 2020-10-10
+ */
 public class CommonUtil {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(CommonUtil.class);
@@ -30,10 +36,9 @@ public class CommonUtil {
 			SimpleDateFormat dateFormatOutput = new SimpleDateFormat(dateFormat);
 			outputDate = dateFormatOutput.format(inputDate);
 		}
-		
 		return outputDate;
 	}
-	
+
 	/**
 	 * Convert date to string with input format and locale
 	 * 
@@ -48,10 +53,8 @@ public class CommonUtil {
 			SimpleDateFormat dateFormatOutput = new SimpleDateFormat(dateFormat, locale);
 			outputDate = dateFormatOutput.format(inputDate);
 		}
-		
 		return outputDate;
 	}
-
 
 	/**
 	 * Convert string to date
@@ -67,13 +70,13 @@ public class CommonUtil {
 		try {
 			outputDate = simpleDateFormat.parse(dateStr);
 		} catch (ParseException e) {
-			LOGGER.error("Error when converting data: " + e.getMessage());
+			LOGGER.error("Error when converting data: {}", e.getMessage());
 		}
 		return outputDate;
 	}
 
 	/**
-	 * Read Properties
+	 * Read Properties with key and file name
 	 * 
 	 * @param key
 	 * @param fileName
@@ -87,7 +90,7 @@ public class CommonUtil {
 			prop.load(inputStream);
 			return prop.getProperty(key);
 		} catch (IOException e) {
-			e.printStackTrace();
+			LOGGER.error("Error when reading property from file {}: {}", fileName, e.getMessage());
 		}
 		return null;
 	}

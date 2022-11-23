@@ -16,6 +16,12 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+/**
+ * This class is used to declare properties and mapping them with BRAND table from database
+ * 
+ * @author Red Devil
+ * @since 2020-10-10
+ */
 @Entity
 @Table(name = "BRAND")
 public class BrandEntity {

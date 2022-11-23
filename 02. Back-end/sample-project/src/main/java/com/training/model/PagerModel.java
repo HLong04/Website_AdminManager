@@ -3,7 +3,12 @@ package com.training.model;
 import java.util.ArrayList;
 import java.util.List;
 
-
+/**
+ * This class is used to generate pagination information for tables
+ * 
+ * @author Red Devil
+ * @since 2020-10-10
+ */
 public class PagerModel {
 
 	public static final int DISABLE_PAGING_FLAG = 0;
@@ -50,9 +55,10 @@ public class PagerModel {
 	 */
 	private static List<Integer> getPageNumberList(int currentPage, int totalPage, int maxPageDisplay) {
 
-		List<Integer> pageNumberList = new ArrayList<Integer>();
+		List<Integer> pageNumberList = new ArrayList<>();
 
-		int pageMin, pageMax;
+		int pageMin;
+		int pageMax;
 		pageMin = currentPage - (maxPageDisplay - 1) / 2;
 		pageMax = currentPage + (maxPageDisplay - 1) / 2;
 

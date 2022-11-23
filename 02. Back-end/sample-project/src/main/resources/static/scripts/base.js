@@ -1,11 +1,11 @@
 $(document).ready(function() {
-	
+
 	// Add "active" class for link in Header
 	var pathName = window.location.pathname;
 	$("header .nav-link").each(function() {
-		$this = $(this);
-		if (pathName.includes($this.attr("href"))) {
-			$this.parent().addClass("active");
+		let _self = $(this);
+		if (pathName.includes(_self.attr("href"))) {
+			_self.parent().addClass("active");
 		}
 	});
 
@@ -29,7 +29,7 @@ $(document).ready(function() {
 		$parent.find('.preview-image-upload img').attr('src', fileUrl);
 	});
 
-	//Open image in full size
+	// Open image in full size
 	$(document).on('click', '[data-toggle="lightbox"]', function (event) {
 		event.preventDefault();
 		$(this).ekkoLightbox({

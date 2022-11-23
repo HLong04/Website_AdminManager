@@ -15,21 +15,21 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.training.common.constant.Constants;
-import com.training.dao.IProductDao;
+import com.training.dao.ProductDao;
 import com.training.dao.jpaspec.ProductJpaSpecification;
 import com.training.entity.ProductEntity;
 import com.training.model.PagerModel;
 import com.training.model.ResponseDataModel;
-import com.training.service.IProductService;
+import com.training.service.ProductService;
 
 @Service
 @Transactional
-public class ProductServiceImpl implements IProductService {
+public class ProductServiceImpl implements ProductService {
 
 	private final Logger LOGGER = LoggerFactory.getLogger(getClass());
 
 	@Autowired
-	IProductDao productDao;
+	ProductDao productDao;
 
 	@Override
 	public ResponseDataModel searchWithConditions(Map<String, Object> searchConditions, int pageNumber) {

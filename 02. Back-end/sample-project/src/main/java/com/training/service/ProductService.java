@@ -4,8 +4,7 @@ import java.util.Map;
 
 import com.training.model.ResponseDataModel;
 
-public interface IProductService {
+public interface ProductService {
 
 	ResponseDataModel searchWithConditions(Map<String, Object> searchConditions, int pageNumber);
-
 }
