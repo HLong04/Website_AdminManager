@@ -6,6 +6,19 @@
 		<div class="float-left sub-title">Brand Management</div>
 		<div class="float-right"><a class="btn btn-success add-btn" id="addBrandInfoModal"><i class="fas fa-plus-square"></i> Add Brand</a></div>
 	</div>
+	<div class="search-area">
+		<div class="search-area__search-fields">
+			<input type="text" id="keyword" class="search-area__search-fields--text" placeholder="Brand Name, Description">
+		</div>
+		<div class="search-area__btns">
+			<div class="search-area__btn">
+				<button class="btn btn-primary" id="searchBrandBtn"><i class="fas fa-search"></i>&nbsp;Search</button>
+			</div>
+			<div class="search-area__btn">
+				<button class="btn btn-secondary" id="clearSearchFieldBtn"><i class="fas fa-times"></i>&nbsp;Clear</button>
+			</div>
+		</div>
+	</div>
 	<table class="table table-bordered" id="brandInfoTable">
 		<thead>
 			<tr class="text-center">

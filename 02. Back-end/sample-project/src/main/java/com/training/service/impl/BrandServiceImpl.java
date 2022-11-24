@@ -20,6 +20,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.training.common.constant.Constants;
 import com.training.common.util.FileHelper;
 import com.training.dao.BrandDao;
+import com.training.dao.jpaspec.BrandJpaSpecification;
 import com.training.entity.BrandEntity;
 import com.training.model.PagerModel;
 import com.training.model.ResponseDataModel;
@@ -137,15 +138,16 @@ public class BrandServiceImpl implements BrandService {
 	}
 
 	@Override
-	public ResponseDataModel findAllWithPager(int pageNumber) {
+	public ResponseDataModel searchWithPager(Map<String, Object> searchDataMap) {
 
 		int responseCode = Constants.RESULT_CD_FAIL;
 		String responseMsg = StringUtils.EMPTY;
 		Map<String, Object> responseMap = new HashMap<>();
 		try {
+			int pageNumber = (int) searchDataMap.get("currentPage");
 			Sort sortInfo = Sort.by(Sort.Direction.DESC, "brandId");
 			Pageable pageable = PageRequest.of(pageNumber - 1, Constants.PAGE_SIZE, sortInfo);
-			Page<BrandEntity> brandEntitiesPage = brandDao.findAll(pageable);
+			Page<BrandEntity> brandEntitiesPage = brandDao.findAll(BrandJpaSpecification.getSearchCriteria(searchDataMap), pageable);
 			responseMap.put("brandsList", brandEntitiesPage.getContent());
 			responseMap.put("paginationInfo", new PagerModel(pageNumber, brandEntitiesPage.getTotalPages()));
 			responseCode = Constants.RESULT_CD_SUCCESS;

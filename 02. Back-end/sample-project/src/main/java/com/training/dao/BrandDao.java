@@ -1,6 +1,7 @@
 package com.training.dao;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;
 
 import com.training.entity.BrandEntity;
@@ -12,7 +13,7 @@ import com.training.entity.BrandEntity;
  * @since 2020-10-10
  */
 @Repository
-public interface BrandDao extends JpaRepository<BrandEntity, Long> {
+public interface BrandDao extends JpaRepository<BrandEntity, Long>, JpaSpecificationExecutor<BrandEntity> {
 
 	BrandEntity findByBrandId(Long brandId);
 

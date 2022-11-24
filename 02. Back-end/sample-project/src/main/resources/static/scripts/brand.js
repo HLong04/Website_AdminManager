@@ -1,32 +1,90 @@
+const DEFAULT_IMAGE_PREVIEW = "/images/common/image-demo.png";
+const TEMPLATE_BRAND_INFO_ROW = "<tr>"
+		+		"<td class='text-center'><%= brandId %></td>"
+		+		"<td><%= brandName %></td>"
+		+		"<td class='text-center'><a href='<%= logo %>' data-toggle='lightbox' data-max-width='1000'><img class='img-fluid' src='<%= logo %>'></td>"
+		+		"<td><%= description %></td>"
+		+		"<td class='action-btns'>"
+		+			"<a class='edit-btn' data-id='<%= brandId %>'><i class='fas fa-edit'></i></a> | <a class='delete-btn' data-name='<%= brandName %>' data-id='<%= brandId %>'><i class='fas fa-trash-alt'></i></a>"
+		+		"</td>"
+		+	"</tr>";
+const TEMPLATE_PAGINATOR = 
+		"	<li class='page-item <% if (firstPage == 0) { %> disabled <% } %>' data-index='<%= firstPage %>' title='First'> << </li>"
+		+ 	"<li class='page-item <% if (previousPage == 0) { %> disabled <% } %>' data-index='<%= previousPage %>' title='Previous'> < </li>"
+		+ 	"<% _.each(pageNumberList, function(item) { %>"
+		+ 	"<li class='page-item <% if (item == currentPage) { %> active <% } %>' data-index='<%= item %>'><%= item %></li>"
+		+ 	"<% }); %>"
+		+ 	"<li class='page-item <% if (nextPage == 0) { %> disabled <% } %>' data-index='<%= nextPage %>' title='Next'> > </li>"
+		+ 	"<li class='page-item <% if (lastPage == 0) { %> disabled <% } %>' data-index='<%= lastPage %>' title='Last'> >> </li>"
 var Brand = (function() {
 	return function() {
 		var _self = this;
-		var $brandInfoForm = $('#brandInfoForm');
-		var $brandInfoModal = $('#brandInfoModal');
-		this.add = function() { // Show add brand modal
+		_self.currentPageNumber = 1;
+		_self.$brandInfoForm = $("#brandInfoForm");
+		_self.$brandInfoModal = $("#brandInfoModal");
+		_self.$brandInfoTable = $("#brandInfoTable");
+		_self.$brandInfoTableBody = _self.$brandInfoTable.find("tbody");
+		_self.$paginator = $("ul.pagination");
+
+		_self.searchBrands = function() { // Search Brand by keyword
+			let searchData = {
+				keyword: $("#keyword").val(),
+				currentPage: Number(_self.currentPageNumber)
+			}
+
+			$.ajax({
+				url : "/brand/api/search",
+				type : 'POST',
+				dataType : 'json',
+				data: JSON.stringify(searchData),
+				contentType : 'application/json',
+				success : function(responseData) {
+					if (responseData.responseCode == 100) {
+						_self.drawBrandTableContent(responseData.data);
+					}
+				}
+			});
+		};
+		_self.drawBrandTableContent = function(data) {
+
+			_self.$brandInfoTableBody.empty();
+			_self.$paginator.empty();
+
+			// Render table content
+			$.each(data.brandsList, function(key, value) {
+				_self.$brandInfoTableBody.append(_self.templateList.brandInfoRowTemplate(value));
+			});
+
+			// Render paginator
+			let paginationInfo = data.paginationInfo;
+			if (paginationInfo.pageNumberList.length > 0) {
+				_self.$paginator.append(_self.templateList.paginatorTemplate(paginationInfo));
+			}
+		};
+		_self.add = function() { // Show add brand modal
 			$('#addBrandInfoModal').on('click', function() {
-				resetFormModal($brandInfoForm);
-				showModalWithCustomizedTitle($brandInfoModal, "Add Brand");
-				$('#logoImg img').attr('src', '/images/common/image-demo.png');
+				resetFormModal(_self.$brandInfoForm);
+				showModalWithCustomizedTitle(_self.$brandInfoModal, "Add Brand");
+				$('#logoImg img').attr('src', DEFAULT_IMAGE_PREVIEW);
 				$('#brandId').closest(".form-group").addClass("d-none");
 				$("#brandLogo .required-mask").removeClass("d-none");
 			});
 		};
-		this.edit = function() { // Show update brand modal
-			$("#brandInfoTable").on('click', '.edit-btn', function() {
+		_self.edit = function() { // Show update brand modal
+			_self.$brandInfoTable.on('click', '.edit-btn', function() {
 				$("#brandLogo .required-mask").addClass("d-none");
 
 				// Get brand info by brand ID
 				$.ajax({
-					url : "/brand/api/find?id=" + $(this).data("id"),
+					url : "/brand/api/findById?id=" + $(this).data("id"),
 					type : 'GET',
 					dataType : 'json',
 					contentType : 'application/json',
 					success : function(responseData) {
 						if (responseData.responseCode == 100) {
 							var brandInfo = responseData.data;
-							resetFormModal($brandInfoForm);
-							showModalWithCustomizedTitle($brandInfoModal, "Edit Brand");
+							resetFormModal(_self.$brandInfoForm);
+							showModalWithCustomizedTitle(_self.$brandInfoModal, "Edit Brand");
 
 							$('#brandId').val(brandInfo.brandId);
 							$('#brandName').val(brandInfo.brandName);
@@ -34,7 +92,7 @@ var Brand = (function() {
 
 							var brandLogo = brandInfo.logo;
 							if (brandLogo == null || brandLogo == "") {
-								brandLogo = "/images/image-demo.png";
+								brandLogo = DEFAULT_IMAGE_PREVIEW;
 							}
 							$("#logoImg img").attr("src", brandLogo);
 							$("#logo").val(brandLogo);
@@ -44,16 +102,16 @@ var Brand = (function() {
 				});
 			});
 		};
-		this.save = function () {
-			// Submit add and update brand
+		_self.save = function () { // Submit add and update brand
+
 			$('#saveBrandBtn').on('click', function (event) {
 
 				event.preventDefault();
-				var formData = new FormData($brandInfoForm[0]);
+				var formData = new FormData(_self.$brandInfoForm[0]);
 				var brandId = formData.get("brandId");
 				var isAddAction = brandId == undefined || brandId == "";
-			
-				$brandInfoForm.validate({
+
+				_self.$brandInfoForm.validate({
 					ignore: [],
 					rules: {
 						brandName: {
@@ -77,7 +135,7 @@ var Brand = (function() {
 					errorClass: "error-message-invalid"
 				});
 
-				if ($brandInfoForm.valid()) {
+				if (_self.$brandInfoForm.valid()) {
 
 					// POST data to server-side by AJAX
 					$.ajax({
@@ -94,21 +152,24 @@ var Brand = (function() {
 							// Hide modal and show success message when save successfully
 							// Else show error message in modal
 							if (responseData.responseCode == 100) {
-								$brandInfoModal.modal('hide');
-								findAllBrands(1);
+								_self.$brandInfoModal.modal('hide');
+								if(isAddAction) {
+									_self.currentPageNumber = 1;
+								}
+								_self.searchBrands();
 								showNotification(true, responseData.responseMsg);
 							} else {
-								showMsgOnField($brandInfoForm.find("#brandName"), responseData.responseMsg);
+								showMsgOnField(_self.$brandInfoForm.find("#brandName"), responseData.responseMsg);
 							}
 						}
 					});
 				}
 			});
 		};
-		this.remove = function () {
+		_self.remove = function () {
 
 			// Show delete brand confirmation modal
-			$("#brandInfoTable").on('click', '.delete-btn', function() {
+			_self.$brandInfoTable.on('click', '.delete-btn', function() {
 				$("#deletedBrandName").text($(this).data("name"));
 				$("#deleteSubmitBtn").attr("data-id", $(this).data("id"));
 				$('#confirmDeleteModal').modal('show');
@@ -124,61 +185,51 @@ var Brand = (function() {
 					success : function(responseData) {
 						$('#confirmDeleteModal').modal('hide');
 						showNotification(responseData.responseCode == 100, responseData.responseMsg);
-						findAllBrands(1);
+						_self.searchBrands();
 					}
 				});
 			});
 		};
-		this.getValidationInfo = function (isAddNewMode) {
-			return {
-				rules: {
-					match: {
-						required: true,
-					},
-					startTime: {
-						required: true,
-					},
-					leagueName: {
-						required: true
-					},
-					orderNumber: {
-						required: true
-					}
-				},
-				errorMessages: {
-					match: {
-						required: "Vui lòng nhập trận đấu",
-					},
-					startTime: {
-						required: "Vui lòng nhập thời gian thi đấu",
-					},
-					leagueName: {
-						required: "Vui lòng nhập tên giải đấu",
-					},
-					orderNumber: {
-						required: "Vui lòng nhập thứ tự ưu tiên",
-					},
-				}
-			};
-		}
-
-		this.bindEvent = function() {
+		_self.bindEvent = function() {
 			_self.add();
 			_self.edit();
 			_self.remove();
 			_self.save();
 
-			// Show brands list when opening page
-			findAllBrands(1);
-
 			// Show brands list when clicking pagination button
-			$('.pagination').on('click', '.page-link', function() {
-				var pagerNumber = $(this).attr("data-index");
-				findAllBrands(pagerNumber);
-			})
-		}
-		this.initialize = function() {
-			_self.initDataTable();
+			$('.pagination').on('click', '.page-item', function() {
+				_self.currentPageNumber = $(this).attr("data-index");
+				_self.searchBrands();
+			});
+
+			// Search brand with search fields when click search button
+			$('#searchBrandBtn').on('click', function() {
+				_self.currentPageNumber = 1;
+				_self.searchBrands();
+			});
+			$('#keyword').on('keydown', function (e) {
+				if (e.key === 'Enter' || e.keyCode === '13') {
+					_self.currentPageNumber = 1;
+					_self.searchBrands();
+				}
+			});
+
+			// Search brand after search fields when click clear search field button
+			$('#clearSearchFieldBtn').on('click', function() {
+				$("#keyword").val("");
+				_self.currentPageNumber = 1;
+				_self.searchBrands();
+			});
+		};
+		_self.templateList = {
+			brandInfoRowTemplate: _.template(TEMPLATE_BRAND_INFO_ROW),
+			paginatorTemplate: _.template(TEMPLATE_PAGINATOR)
+		};
+		_self.initialize = function() {
+
+			// Show brands list when opening page
+			_self.searchBrands();
+
 			_self.bindEvent();
 		};
 	};
@@ -188,68 +239,3 @@ var Brand = (function() {
 		brand.initialize();
 	});
 })(new Brand());
-
-/**
- * Find brands list with pager
- * 
- * @param pagerNumber
- */
-function findAllBrands(pagerNumber) {
-	$.ajax({
-		url : "/brand/api/findAll/" + pagerNumber,
-		type : 'GET',
-		dataType : 'json',
-		contentType : 'application/json',
-		success : function(responseData) {
-			if (responseData.responseCode == 100) {
-				renderBrandsTable(responseData.data.brandsList);
-				renderPagination(responseData.data.paginationInfo);
-			}
-		}
-	});
-}
-
-/**
- * Render HTML for brand table
- * 
- * @param brandsList
- */
-function renderBrandsTable(brandsList) {
-
-	var rowHtml = "";
-	$("#brandInfoTable tbody").empty();
-	$.each(brandsList, function(key, value) {
-		rowHtml = "<tr>"
-				+		"<td>" + value.brandId + "</td>"
-				+		"<td>" + value.brandName + "</td>"
-				+		"<td class='text-center'><a href='" + value.logo + "' data-toggle='lightbox' data-max-width='1000'><img class='img-fluid' src='" + value.logo + "'></td>"
-				+		"<td>" + value.description + "</td>"
-				+		"<td class='action-btns'>"
-				+			"<a class='edit-btn' data-id='" + value.brandId + "'><i class='fas fa-edit'></i></a> | <a class='delete-btn' data-name='" + value.brandName + "' data-id='" + value.brandId + "'><i class='fas fa-trash-alt'></i></a>"
-				+		"</td>"
-				+	"</tr>";
-		$("#brandInfoTable tbody").append(rowHtml);
-	});
-}
-
-/**
- * Render HTML for pagination bar
- * 
- * @param paginationInfo
- */
-function renderPagination(paginationInfo) {
-
-	var paginationInnerHtml = "";
-	if (paginationInfo.pageNumberList.length > 0) {
-		$("ul.pagination").empty();
-		paginationInnerHtml += '<li class="page-item"><a class="page-link ' + (paginationInfo.firstPage == 0 ? 'disabled' : '') + '" href="javascript:void(0)" data-index="'+ paginationInfo.firstPage + '">First</a></li>'
-		paginationInnerHtml += '<li class="page-item"><a class="page-link ' + (paginationInfo.previousPage == 0 ? 'disabled' : '') + '" href="javascript:void(0)" data-index="'+ paginationInfo.previousPage + '">Previous</a></li>'
-		$.each(paginationInfo.pageNumberList, function(key, value) {
-			paginationInnerHtml += '<li class="page-item"><a class="page-link '+ (value == paginationInfo.currentPage ? 'active' : '') +'" href="javascript:void(0)" data-index="' + value +'">' + value + '</a></li>';
-		});
-		paginationInnerHtml += '<li class="page-item"><a class="page-link ' + (paginationInfo.nextPage == 0 ? 'disabled' : '') + '" href="javascript:void(0)" data-index="'+ paginationInfo.nextPage + '">Next</a></li>'
-		paginationInnerHtml += '<li class="page-item"><a class="page-link ' + (paginationInfo.lastPage == 0 ? 'disabled' : '') + '" href="javascript:void(0)" data-index="'+ paginationInfo.lastPage + '">Last</a></li>'
-		$("ul.pagination").append(paginationInnerHtml);
-	}
-}
-

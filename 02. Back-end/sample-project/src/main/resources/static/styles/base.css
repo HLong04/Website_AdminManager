@@ -49,6 +49,30 @@ header .nav-link.active {
 	font-size: 20px;
 	padding-top: 3px;
 }
+.search-area {
+	display: flex;
+	float: right;
+	margin-bottom: 10px;
+}
+.search-area__search-fields--text {
+	height: calc(1.5em + 0.75rem + 2px);
+    padding: 0.375rem 0.75rem 0.385rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #495057;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+.search-area__btns {
+	display: flex;
+}
+.search-area__btns .btn {
+	margin-left: 10px;
+}
 
 .action-btns {
 	text-align: center;
@@ -94,21 +118,22 @@ div.error-message-invalid, div.error, label.error-message-invalid, label.error {
 .pagination {
 	margin-bottom: 30px;
 }
-.pagination a {
+.pagination .page-item {
 	display: block;
 	color: #000000;
 	float: left;
-	margin: 0px 7px 0px 0;
-	padding: 6px 14px 9px;
-	text-decoration: none;
+	padding: 6px 14px 7px;
+	margin-right: 10px;
 	transition: background-color .3s;
 	min-width: 36px;
+	cursor: pointer;
+	border: 1px solid #ccc;
 }
-.pagination a.active {
+.pagination .page-item.active {
 	color: white;
 	background-color: #000000;
 }
-.pagination a.disabled {
+.pagination .page-item.disabled {
 	pointer-events: none;
 	color: #ccc;
 }

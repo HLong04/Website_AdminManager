@@ -1,6 +1,7 @@
 package com.training.service;
 
 import java.util.List;
+import java.util.Map;
 
 import com.training.entity.BrandEntity;
 import com.training.model.ResponseDataModel;
@@ -27,5 +28,5 @@ public interface BrandService {
 
 	BrandEntity findByBrandName(String brandName);
 
-	ResponseDataModel findAllWithPager(int pageNumber);
+	ResponseDataModel searchWithPager(Map<String, Object> searchDataMap);
 }
