@@ -1,20 +1,14 @@
 package com.training.entity;
 
-import java.util.Set;
-
 import javax.persistence.Column;
 import javax.persistence.Entity;
-import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 
 import org.springframework.web.multipart.MultipartFile;
-
-import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
  * This class is used to declare properties and mapping them with BRAND table from database
@@ -42,10 +36,6 @@ public class BrandEntity {
 
 	@Transient
 	private MultipartFile[] logoFiles;
-
-	@JsonIgnore
-	@OneToMany(mappedBy = "brandEntity", fetch = FetchType.LAZY)
-	private Set<ProductEntity> productSet;
 
 	/**
 	 * @return the brandId
@@ -115,19 +105,5 @@ public class BrandEntity {
 	 */
 	public void setLogoFiles(MultipartFile[] logoFiles) {
 		this.logoFiles = logoFiles;
-	}
-
-	/**
-	 * @return the productSet
-	 */
-	public Set<ProductEntity> getProductSet() {
-		return productSet;
-	}
-
-	/**
-	 * @param productSet the productSet to set
-	 */
-	public void setProductSet(Set<ProductEntity> productSet) {
-		this.productSet = productSet;
 	}
 }
