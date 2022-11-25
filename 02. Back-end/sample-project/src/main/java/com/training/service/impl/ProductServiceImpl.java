@@ -16,7 +16,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.training.common.constant.Constants;
 import com.training.dao.ProductDao;
-import com.training.dao.jpaspec.ProductJpaSpecification;
 import com.training.entity.ProductEntity;
 import com.training.model.PagerModel;
 import com.training.model.ResponseDataModel;
@@ -41,7 +40,7 @@ public class ProductServiceImpl implements ProductService {
 
 			Sort sortInfo = Sort.by(Sort.Direction.DESC, "productId");
 			Pageable pageable = PageRequest.of(pageNumber - 1, Constants.PAGE_SIZE, sortInfo);
-			Page<ProductEntity> productEntitiesPage = productDao.findAll(ProductJpaSpecification.getSearchCriteria(searchConditions), pageable);
+			Page<ProductEntity> productEntitiesPage = productDao.findAll(ProductDao.getSearchCriteria(searchConditions), pageable);
 			responseMap.put("productList", productEntitiesPage.getContent());
 			responseMap.put("paginationInfo", new PagerModel(pageNumber, productEntitiesPage.getTotalPages()));
 			responseCode = Constants.RESULT_CD_SUCCESS;

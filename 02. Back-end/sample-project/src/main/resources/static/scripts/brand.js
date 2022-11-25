@@ -1,4 +1,3 @@
-const DEFAULT_IMAGE_PREVIEW = "/images/common/image-demo.png";
 const TEMPLATE_BRAND_INFO_ROW = "<tr>"
 		+		"<td class='text-center'><%= brandId %></td>"
 		+		"<td><%= brandName %></td>"
@@ -8,14 +7,6 @@ const TEMPLATE_BRAND_INFO_ROW = "<tr>"
 		+			"<a class='edit-btn' data-id='<%= brandId %>'><i class='fas fa-edit'></i></a> | <a class='delete-btn' data-name='<%= brandName %>' data-id='<%= brandId %>'><i class='fas fa-trash-alt'></i></a>"
 		+		"</td>"
 		+	"</tr>";
-const TEMPLATE_PAGINATOR = 
-		"	<li class='page-item <% if (firstPage == 0) { %> disabled <% } %>' data-index='<%= firstPage %>' title='First'> << </li>"
-		+ 	"<li class='page-item <% if (previousPage == 0) { %> disabled <% } %>' data-index='<%= previousPage %>' title='Previous'> < </li>"
-		+ 	"<% _.each(pageNumberList, function(item) { %>"
-		+ 	"<li class='page-item <% if (item == currentPage) { %> active <% } %>' data-index='<%= item %>'><%= item %></li>"
-		+ 	"<% }); %>"
-		+ 	"<li class='page-item <% if (nextPage == 0) { %> disabled <% } %>' data-index='<%= nextPage %>' title='Next'> > </li>"
-		+ 	"<li class='page-item <% if (lastPage == 0) { %> disabled <% } %>' data-index='<%= lastPage %>' title='Last'> >> </li>"
 var Brand = (function() {
 	return function() {
 		var _self = this;

@@ -1,3 +1,12 @@
+const DEFAULT_IMAGE_PREVIEW = "/images/common/image-demo.png";
+const TEMPLATE_PAGINATOR = 
+		"	<li class='page-item <% if (firstPage == 0) { %> disabled <% } %>' data-index='<%= firstPage %>' title='First'> << </li>"
+		+ 	"<li class='page-item <% if (previousPage == 0) { %> disabled <% } %>' data-index='<%= previousPage %>' title='Previous'> < </li>"
+		+ 	"<% _.each(pageNumberList, function(item) { %>"
+		+ 	"<li class='page-item <% if (item == currentPage) { %> active <% } %>' data-index='<%= item %>'><%= item %></li>"
+		+ 	"<% }); %>"
+		+ 	"<li class='page-item <% if (nextPage == 0) { %> disabled <% } %>' data-index='<%= nextPage %>' title='Next'> > </li>"
+		+ 	"<li class='page-item <% if (lastPage == 0) { %> disabled <% } %>' data-index='<%= lastPage %>' title='Last'> >> </li>"
 $(document).ready(function() {
 
 	// Add "active" class for link in Header
