@@ -8,9 +8,12 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.Properties;
 
+import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import com.training.common.constant.Constants;
 
 /**
  * This class is used to implement common functions for project
@@ -93,5 +96,15 @@ public class CommonUtil {
 			LOGGER.error("Error when reading property from file {}: {}", fileName, e.getMessage());
 		}
 		return null;
+	}
+
+	/**
+	 * Encrypt String to MD5
+	 * 
+	 * @param inputStr
+	 * @return Encrypt Code String
+	 */
+	public static String ecryptMD5(String inputStr) {
+		return DigestUtils.md5Hex(DigestUtils.md5Hex(inputStr + Constants.SALT_CONST));
 	}
 }

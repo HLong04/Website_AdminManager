@@ -28,4 +28,7 @@ public class Constants {
 	public static final int RESULT_CD_FAIL = 0;
 	public static final int RESULT_CD_DUPL = 1;
 	public static final int RESULT_CD_SUCCESS = 100;
+
+	/** SALT CONST */
+	public static final String SALT_CONST = "!#$%^&*!#$%^&*";
 }
