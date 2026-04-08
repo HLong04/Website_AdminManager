@@ -1,0 +1,97 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #eee;
+  padding: 20px;
+}
+
+.header-content {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  border: 1px solid #999;
+  padding: 20px;
+  background: #dcdcdc;
+}
+
+.logo {
+  width: 120px;
+  background: #e8dcb5;
+  border: 1px solid #999;
+  text-align: center;
+  padding: 10px;
+}
+
+.menu-bar {
+  flex: 1;
+  background: #e8dcb5;
+  border: 1px solid #999;
+  text-align: center;
+  padding: 10px;
+}
+
+
+.sidebar {
+  display: flex;
+  gap: 20px;
+  border: 1px solid #999;
+  padding: 20px;
+  background: #dcdcdc;
+  margin-bottom: 20px;
+}
+
+.navigation {
+  width: 30%;
+  background: #e8dcb5;
+  border: 1px solid #999;
+  padding: 20px;
+}
+
+.navigation ul {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.navigation li {
+  margin: 5px 0;
+}
+
+.hot-products-slide {
+  flex: 1;
+  background: #e8dcb5;
+  border: 1px solid #999;
+  padding: 20px;
+}
+
+.list-products {
+  border: 1px solid #999;
+  padding: 20px;
+  background: #dcdcdc;
+}
+
+.products {
+  display: grid;
+
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.product {
+  background: #e8dcb5;
+  border: 1px solid #999;
+  padding: 30px;
+  text-align: center;
+}
+
+.footerM {
+  border: 1px solid #999;
+  background: #dcdcdc;
+  padding: 30px;
+  text-align: center;
+}
