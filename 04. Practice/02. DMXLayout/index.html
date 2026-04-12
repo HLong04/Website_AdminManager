@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/base.css">
+    <title>Điện máy xanh - Bản nháp cấu trúc</title>
+</head>
+
+<body>
+
+    <!-- header -->
+    <header class="navbar p-0 d-block border-0 sticky-top" style="z-index: 1030; background-color: #fff;">
+
+        <div class="navbar-img w-100">
+            <img src="images/orange-top-banner.png" alt="Banner Top" class="img-fluid w-100" style="object-fit: cover;">
+        </div>
+
+        <div class="navbar-content text-white">
+            <div class="logo">
+                <img src="/images/logo.png" alt="Điện máy Xanh" height="90">
+            </div>
+
+            <div class="menu-category position-relative d-inline-block">
+                <button class="danhmuc btn btn-outline-white bg-while text-white px-4 py-2">
+                    <i class="bi bi-list"></i> Danh mục
+                </button>
+
+                <div class="mega-menu shadow rounded">
+                    <div class="d-flex h-100">
+
+                        <ul class="nav flex-column nav-pills menu-left list-unstyled m-0" id="v-pills-tab"
+                            role="tablist" aria-orientation="vertical">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active w-100 text-start" id="menu-hot-tab" data-bs-toggle="pill"
+                                    data-bs-target="#menu-hot" type="button" role="tab">
+                                    Chương trình hot
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link w-100 text-start" id="menu-chuan-tab" data-bs-toggle="pill"
+                                    data-bs-target="#menu-chuan" type="button" role="tab">
+                                    Hàng chuẩn, giá mê
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link w-100 text-start" id="menu-dientu-tab" data-bs-toggle="pill"
+                                    data-bs-target="#menu-dientu" type="button" role="tab">
+                                    Điện tử, điện máy
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link w-100 text-start" id="menu-giadung-tab" data-bs-toggle="pill"
+                                    data-bs-target="#menu-giadung" type="button" role="tab">
+                                    Điện gia dụng
+                                </button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content menu-right p-4" id="v-pills-tabContent">
+                            <div class="tab-pane fade show active" id="menu-hot" role="tabpanel">
+                                <h6 class="text-uppercase fw-bold text-dark mb-4">CHƯƠNG TRÌNH HOT</h6>
+
+                                <ul class="grid-mega-icons list-unstyled p-0 m-0">
+                                    <li class="text-center">
+                                        <img src="images/muaonline/153ad3af76a4cd9accae090eb9dac81a.png"
+                                            class="img-fluid mb-2" alt="">
+                                        <p class="small text-dark mb-0">Flash sale giảm đến 50%</p>
+                                    </li>
+                                    <li class="text-center">
+                                        <img src="images/muaonline/153ad3af76a4cd9accae090eb9dac81a.png"
+                                            class="img-fluid mb-2" alt="">
+                                        <p class="small text-dark mb-0">Flash sale giảm đến 50%</p>
+                                    </li>
+                                    <li class="text-center">
+                                        <img src="images/muaonline/153ad3af76a4cd9accae090eb9dac81a.png"
+                                            class="img-fluid mb-2" alt="">
+                                        <p class="small text-dark mb-0">Flash sale giảm đến 50%</p>
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group search-bar">
+                <span class="input-group-text bg-white border-0 text-muted ps-3">
+                    <i class="bi bi-search"></i>
+                </span>
+                <input type="text" class="form-control border-0 shadow-none" aria-label="Tìm kiếm">
+            </div>
+
+            <ul class="navbar-actions d-flex gap-4 list-unstyled m-0 p-0 align-items-center">
+                <li class="login action-item d-flex align-items-center cursor-pointer">
+                    <i class="bi bi-person fs-4 me-1"></i>
+                    <span class="text-white text-decoration-none">Đăng nhập</span>
+                </li>
+                <li class="cart action-item d-flex align-items-center cursor-pointer">
+                    <i class="bi bi-cart fs-4 me-1"></i>
+                    <span class="text-white text-decoration-none">Giỏ hàng</span>
+                </li>
+            </ul>
+
+            <div class="province py-1 px-3 rounded-pill d-flex align-items-center">
+                <i class="bi bi-geo-alt me-1"></i> Hồ Chí Minh <i class="bi bi-chevron-right ms-2 fs-7"></i>
+            </div>
+        </div>
+
+        <nav class="navbar-a bg-white border-bottom py-2">
+            <ul class="d-flex justify-content-center flex-wrap gap-3 list-unstyled m-0 p-0">
+                <li><a href="" class="text-decoration-none text-dark small">Máy lạnh giá tốt</a></li>
+                <li><a href="" class="text-decoration-none text-dark small">Tủ lạnh</a></li>
+                <li><a href="" class="text-decoration-none text-dark small">Quạt điều hòa</a></li>
+                <li><a href="" class="text-decoration-none text-dark small">Máy sấy quần áo</a></li>
+                <li><a href="" class="text-decoration-none text-dark small">Smart tivi</a></li>
+                <li><a href="" class="text-decoration-none text-dark small">Máy lọc nước</a></li>
+                <li><a href="" class="text-decoration-none text-dark small">Nồi cơm điện</a></li>
+                <li><a href="" class="text-decoration-none text-dark small">Máy lọc không khí</a></li>
+                <li><a href="" class="text-decoration-none text-dark small">Quạt mát</a></li>
+                <li><a href="" class="text-decoration-none text-dark small">Tủ đông</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- end-header -->
+
+    <!-- body -->
+    <div class="main-body custom-container mt-4">
+        <div class="banner-section text-center mb-3">
+            <div class="banner-img">
+                <img src="images/bigbanner.jpg" alt="Sale Sập Sàn" class="img-fluid rounded">
+            </div>
+        </div>
+
+        <div class="category-grid bg-white rounded p-4 shadow-sm">
+            <div class="grid-8-cols">
+                <div class="category-item text-center">
+                    <img src="images/midea-ac120-16ar-13-300x300.jpg" height="50" alt="">
+                    <div class="small mt-2">Máy lạnh</div>
+                </div>
+                <div class="category-item text-center">
+                    <img src="images/may-giat-samsung-ww90j54e0bw-sv-dd-300x300.jpg" height="50" alt="">
+                    <div class="small mt-2">Quạt điều hòa</div>
+                </div>
+                <div class="category-item text-center">
+                    <img src="images/midea-ac120-16ar-13-300x300.jpg" height="50" alt="">
+                    <div class="small mt-2">Tivi</div>
+                </div>
+                <div class="category-item text-center">
+                    <img src="images/midea-ac120-16ar-13-300x300.jpg" height="50" alt="">
+                    <div class="small mt-2">Máy lọc nước</div>
+                </div>
+                <div class="category-item text-center">
+                    <img src="images/midea-ac120-16ar-13-300x300.jpg" height="50" alt="">
+                    <div class="small mt-2">Tủ đông mát</div>
+                </div>
+                <div class="category-item text-center">
+                    <img src="images/may-giat-samsung-ww90j54e0bw-sv-dd-300x300.jpg" height="50" alt="">
+                    <div class="small mt-2">Quạt</div>
+                </div>
+                <div class="category-item text-center">
+                    <img src="images/panasonic-nr-ba229pkvn-300x300.jpg" height="50" alt="">
+                    <div class="small mt-2">Loa</div>
+                </div>
+                <div class="category-item text-center">
+                    <img src="images/main-menu-categories/fan.png" height="50" alt="">
+                    <div class="small mt-2">Quạt</div>
+                </div>
+
+                <div class="category-item text-center">
+                    <img src="images/main-menu-categories/vacuuming.png" height="50" alt="">
+                    <div class="small mt-2">Hút bụi</div>
+                </div>
+                <div class="category-item text-center">
+                    <img src="images/main-menu-categories/electric-cooker.png" height="50" alt="">
+                    <div class="small mt-2">Nồi cơm điện</div>
+                </div>
+                <div class="category-item text-center">
+                    <img src="images/panasonic-nr-ba229pkvn-300x300.jpg" height="50" alt="">
+                    <div class="small mt-2">Gia dụng</div>
+                </div>
+                <div class="category-item text-center">
+                    <img src="images/panasonic-nr-ba229pkvn-300x300.jpg" height="50" alt="">
+                    <div class="small mt-2">Máy sấy</div>
+                </div>
+                <div class="category-item text-center">
+                    <img src="images/panasonic-nr-ba229pkvn-300x300.jpg" height="50" alt="">
+                    <div class="small mt-2">Lọc không khí</div>
+                </div>
+                <div class="category-item text-center">
+                    <img src="images/panasonic-nr-ba229pkvn-300x300.jpg" height="50" alt="">
+                    <div class="small mt-2">Nồi cơm điện</div>
+                </div>
+                <div class="category-item text-center">
+                    <img src="images/may-giat-samsung-ww90j54e0bw-sv-dd-300x300.jpg" height="50" alt="">
+                    <div class="small mt-2">Sức khỏe</div>
+                </div>
+                <div class="category-item text-center text-primary pt-2">
+                    <i class="bi bi-list fs-2"></i>
+                    <div class="small mt-1">Tất cả</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Khuyến mãi onlne -->
+        <div class="sale-section mt-5 custom-container">
+
+            <h2 class="text-uppercase fw-bold fs-3 mb-4 text-dark"> <img src="images/icon.png" alt="">
+                Khuyến mãi online
+            </h2>
+
+            <div class="sale-wrapper bg-dmx-blue rounded overflow-hidden shadow-sm">
+
+                <div class="sale-tabs bg-white border-bottom overflow-auto">
+                    <ul class="nav nav-pills d-flex flex-nowrap mb-0 p-0 active" id="sale-tab" role="tablist">
+
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link tab-item w-100 rounded-0" id="tab-flash-btn" data-bs-toggle="pill"
+                                data-bs-target="#tab-flash" type="button" role="tab">
+                                <img src="images/online-promotion/tags/flash-sale.png" alt="Flash Sale" height="40">
+                            </button>
+                        </li>
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link tab-item w-100 rounded-0" id="tab-1to1-btn" data-bs-toggle="pill"
+                                data-bs-target="#tab-1to1" type="button" role="tab">
+                                <img src="images/online-promotion/tags/1-to-1.png" alt="1 đổi 1" height="40">
+                            </button>
+                        </li>
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link tab-item w-100 rounded-0" id="tab-50off-btn" data-bs-toggle="pill"
+                                data-bs-target="#tab-50off" type="button" role="tab">
+                                <img src="images/online-promotion/tags/50-percent.png" alt="Giảm 50%" height="40">
+                            </button>
+                        </li>
+
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link tab-item  w-100 rounded-0" id="tab-tulanh-btn" data-bs-toggle="pill"
+                                data-bs-target="#tab-tulanh" type="button" role="tab">
+                                Tủ lạnh
+                            </button>
+                        </li>
+
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link tab-item w-100 rounded-0" id="tab-tivi-btn" data-bs-toggle="pill"
+                                data-bs-target="#tab-tivi" type="button" role="tab">
+                                Tivi
+                            </button>
+                        </li>
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link tab-item w-100 rounded-0" id="tab-maygiat-btn" data-bs-toggle="pill"
+                                data-bs-target="#tab-maygiat" type="button" role="tab">
+                                Máy giặt
+                            </button>
+                        </li>
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link tab-item w-100 rounded-0" id="tab-mayxayep-btn"
+                                data-bs-toggle="pill" data-bs-target="#tab-mayxay" type="button" role="tab">
+                                Máy xay ép
+                            </button>
+                        </li>
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link tab-item w-100 rounded-0" id="tab-mayruachen-btn"
+                                data-bs-toggle="pill" data-bs-target="#tab-mayruachen" type="button" role="tab">
+                                Máy rửa chén
+                            </button>
+                        </li>
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link tab-item w-100 rounded-0" id="tab-dungcunhabep-btn"
+                                data-bs-toggle="pill" data-bs-target="#tab-dungcu" type="button" role="tab">
+                                Dụng cụ nhà bếp
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tab-content mt-3" id="sale-tabContent">
+
+                    <div class="tab-pane fade show active" id="tab-tulanh" role="tabpanel">
+
+                        <ul class="sale-products-grid p-2 list-unstyled m-0" id="danh-sach-tu-lanh">
+                        </ul>
+
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-tivi" role="tabpanel">
+                        <ul class="sale-products-grid p-2 list-unstyled m-0" id="danh-sach-tivi">
+                        </ul>
+                    </div>
+
+                </div>
+                <div class="text-center pb-3">
+                    <button class="btn btn-light text-primary fw-bold px-4 rounded-pill border-0 shadow-sm">Xem thêm Tủ
+                        lạnh <i class="bi bi-chevron-right"></i></button>
+                </div>
+
+            </div>
+        </div>
+        <!-- banner và các thương hiểu -->
+        <section class="sale-section custom-container mt-4 mb-5">
+            <div class="banner2 position-relative mb-3" id="banner-next">
+                <div class="row g-2">
+                    <div class="col-6">
+                        <img src="images/top-10-quat-dieu-hoa-ban-chay-nhat-thang-05-2020-t-665x320.jpg"
+                            class="img-fluid rounded w-100 banner-200" alt="Deal Khủng Nửa Giá">
+                    </div>
+                    <div class="col-6">
+                        <img src="images/top-5-may-giat-cua-tren-ban-chay-nhat-thang-05-202-2-665x320.jpg"
+                            class="img-fluid rounded w-100 banner-200" alt="Đẹp tự nhiên">
+                    </div>
+                </div>
+                <button class="slider-btn prev-btn shadow" id="btn-next"><i class="bi bi-chevron-left"></i></button>
+                <button class="slider-btn next-btn shadow" id="btn-prev"><i class="bi bi-chevron-right"></i></button>
+            </div>
+
+            <div class="banner2-content bg-white rounded p-3 shadow-sm position-relative">
+
+                <div class="d-flex align-items-center mb-3">
+                    <h4 class="mb-0 fw-bold fs-5 text-dark">Mua Online - Hàng chuẩn, giá mê</h4>
+                </div>
+
+                <div class="small-promo-list d-flex gap-3 overflow-hidden px-1 pb-2">
+                    <div class="small-promo-card rounded text-center position-relative">
+                        <img src="images/muaonline/153ad3af76a4cd9accae090eb9dac81a.png" alt="">
+                        <div class="small-promo-text">Mua ngay kẻo lỡ</div>
+                    </div>
+
+                    <div class="small-promo-card rounded text-center">
+                        <img src="images/muaonline/1d2f3c213de7e9db457e590b0feda85f.png" alt="">
+                        <div class=" small-promo-text">Deal sốc Giảm đến 54%
+                        </div>
+                    </div>
+
+                    <div class="small-promo-card rounded text-center">
+                        <img src="images/muaonline/37b8e09d276c3ecd1c77a90ac87ccc6f.png" alt="">
+                        <div class="small-promo-text">Hàng mới giá tốt<br>Giảm đến 50%</div>
+                    </div>
+
+                    <div class="small-promo-card rounded text-center">
+                        <img src="images/muaonline/6a342fd5b8a3586976315ebd4855df14.png" alt="">
+                        <div class="small-promo-text">Giảm đến 50%<br>Bảo hành 1 đổi 1</div>
+                    </div>
+
+                    <div class="small-promo-card rounded text-center">
+                        <img src="images/muaonline/4948a0aa2363256a40ca6b750060ba37.png" alt="">
+                        <div class="small-promo-text">Nhà đẹp bếp xinh<br>Giảm đến 50%</div>
+                    </div>
+
+                    <div class="small-promo-card rounded text-center">
+                        <img src="images/muaonline/7667e819fb1ef5398dd3e362c6aac1b1.png" alt="">
+                        <div class="small-promo-text">Deal hời Gaabor<br>Giảm đến 38%</div>
+                    </div>
+
+                    <div class="small-promo-card rounded text-center">
+                        <img src="images/muaonline/886a8b1047f3e5a02abf46c0c2c52c4b.png" alt="">
+                        <div class="small-promo-text">Đầu năm sắm mới<br>Ưu đãi đến 50%</div>
+                    </div>
+
+                    <div class="small-promo-card rounded text-center">
+                        <img src="images/muaonline/8f093bfe0c53b8cf16474d6480af6c21.png" alt="">
+                        <div class="small-promo-text">Gia dụng hiện đại<br>GIẢM ĐẾN 44%</div>
+                    </div>
+                    <div class="small-promo-card rounded text-center">
+                        <img src="images/muaonline/95acb0ff6a336174dc728e342980fe6b.png" alt="">
+                        <div class="small-promo-text">Gia dụng hiện đại<br>GIẢM ĐẾN 44%</div>
+                    </div>
+                    <div class="small-promo-card rounded text-center">
+                        <img src="images/muaonline/9888ff0401ebaf1d360ef77aeb94a087.png" alt="">
+                        <div class="small-promo-text">Gia dụng hiện đại<br>GIẢM ĐẾN 44%</div>
+                    </div>
+                    <div class="small-promo-card rounded text-center">
+                        <img src="images/muaonline/deal.png" alt="">
+                        <div class="small-promo-text">Gia dụng hiện đại<br>GIẢM ĐẾN 44%</div>
+                    </div>
+                    <div class="small-promo-card rounded text-center">
+                        <img src="images/muaonline/e54d491b7ea588478e3424dce764eced.png" alt="">
+                        <div class="small-promo-text">Gia dụng hiện đại<br>GIẢM ĐẾN 44%</div>
+                    </div>
+                    <div class="small-promo-card rounded text-center">
+                        <img src="images/muaonline/muahe.png" alt="">
+                        <div class="small-promo-text">Gia dụng hiện đại<br>GIẢM ĐẾN 44%</div>
+                    </div>
+                </div>
+
+                <button class="slider-btn prev-btn-small shadow"><i class="bi bi-chevron-left"></i></button>
+                <button class="slider-btn next-btn-small shadow"><i class="bi bi-chevron-right"></i></button>
+            </div>
+        </section>
+        <!-- gợi ý cho bạn -->
+        <section class="recommendation mt-5 custom-container">
+            <h2 class="text-uppercase fw-bold fs-3 mb-4 text-dark">
+                <img src="images/icon.png" alt="">Gợi ý cho bạn
+            </h2>
+
+            <div class="sale-wrapper bg-dmx-blue rounded overflow-hidden shadow-sm">
+
+                <ul class="sale-products-grid p-2 list-unstyled m-0" id="goi-y-list">
+                </ul>
+
+                <div class="text-center pb-3 mt-3">
+                    <button class="btn btn-light text-primary fw-bold px-4 rounded-pill border-0 shadow-sm">
+                        Xem thêm 12 sản phẩm <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- Trạm dừng mát lạnh - Sale mạnh giải nhiệt -->
+        <section class="banner-product-combo custom-container mt-5 mb-5">
+
+            <div class="d-flex align-items-center mb-3">
+                <img src="images/icon.png" alt="">
+                <h2 class="text-uppercase fw-bold fs-4 text-dark mb-0">Trạm dừng mát lạnh - Sale mạnh giải nhiệt</h2>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-lg-4 col-md-5">
+                    <div class="background-banner h-100 rounded overflow-hidden shadow-sm">
+                        <a href="#" class="d-block h-100">
+                            <img src="images/ddf2f8a8a1fc8d877788707013a4e8b5.png" class="img-fluid w-100 h-100"
+                                style="object-fit: cover;" alt="Banner giải nhiệt">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-8 col-md-7 position-relative">
+                    <div class="product-slider-wrapper position-relative h-100">
+
+                        <ul class="product-list d-flex gap-2 pb-2 h-100 list-unstyled m-0 p-0" id="cooling-slider">
+                        </ul>
+
+                        <button id="btn-prev-cooling" class="slider-btn prev-btn shadow">
+                            <i class=" bi bi-chevron-left"></i>
+                        </button>
+
+                        <button id="btn-next-cooling" class="slider-btn next-btn shadow">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="brand-week-section custom-container mt-5 mb-5">
+
+            <div class="banner-3 mb-5">
+                <div class="d-flex align-items-center mb-3">
+                    <img src="images/icon.png" alt="">
+                    <h2 class="text-uppercase fw-bold fs-4 text-dark mb-0">TUẦN LỄ THƯƠNG HIỆU SUNHOUSE - 60 NGÀY DÙNG
+                        THỬ MIỄN PHÍ</h2>
+                </div>
+                <div class="banner-3-img rounded overflow-hidden shadow-sm">
+                    <img src="images/d0abc362a27536a7bd61323474bd7fa1.jpg" class="img-fluid w-100"
+                        alt="Tuần lễ Sunhouse">
+                </div>
+            </div>
+
+            <div class="banner-4">
+                <div class="d-flex align-items-center mb-3">
+                    <h2 class="text-uppercase fw-bold fs-4 text-dark mb-0">Gian hàng ưu đãi</h2>
+                </div>
+
+                <div class="discount-booth-grid">
+                    <div class="booth-item rounded overflow-hidden shadow-sm">
+                        <img src="images/gianhanguudai1.png" class="img-fluid w-100" alt="Gian hàng 1">
+                    </div>
+                    <div class="booth-item rounded overflow-hidden shadow-sm">
+                        <img src="images/gianhanguudai2.png" class="img-fluid w-100" alt="Gian hàng 2">
+                    </div>
+                    <div class="booth-item rounded overflow-hidden shadow-sm">
+                        <img src="images/gianhanguudai3.png" class="img-fluid w-100" alt="Gian hàng 3">
+                    </div>
+                    <div class="booth-item rounded overflow-hidden shadow-sm">
+                        <img src="images/gianhanguudai4.png" class="img-fluid w-100" alt="Gian hàng 4">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <section class="topic-section custom-container mt-5 mb-5 bg-white">
+
+            <div class="d-flex align-items-center mb-3 ">
+                <img src="images/icon.png" width="32" class="me-2" alt="Chủ đề icon">
+                <h2 class="text-uppercase fw-bold fs-4 text-dark mb-0">#CHỦ ĐỀ</h2>
+            </div>
+
+            <ul class="topic-tags d-flex gap-2 mb-4 list-unstyled p-0 m-0">
+                <li>
+                    <a href="#" class="btn btn-outline-primary px-3 py-1 rounded">Khuyến mãi</a>
+                </li>
+                <li>
+                    <a href="#" class="btn btn-outline-secondary text-dark border px-3 py-1 rounded">Mạng xã hội Điện
+                        máy XANH</a>
+                </li>
+            </ul>
+
+            <ul class="row g-3 list-unstyled m-0 p-0">
+
+                <li class="col-lg-3 col-md-6 col-12">
+                    <a href="#" class="text-decoration-none d-block topic-card hover-effect">
+                        <img src="images/sale.png" class="img-fluid rounded w-100 mb-2" alt="Sale to giá rẻ">
+                        <p class="text-dark small mb-0">SALE TO GIÁ RẺ. Duy nhất 17H ngày 04/04 Cơ hội Trúng Máy lạnh 1
+                            HP/ Quạt hộp trị giá lên đến 5,49 triệu</p>
+                    </a>
+                </li>
+
+                <li class="col-lg-3 col-md-6 col-12">
+                    <a href="#" class="text-decoration-none d-block topic-card hover-effect">
+                        <img src="images/sale2..jpg" class="img-fluid rounded w-100 mb-2" alt="Tivi Samsung">
+                        <p class="text-dark small mb-0">Đặt Trước Bộ Đôi Xuất Sắc Tivi Samsung Mini LED M8X & OLED S85H
+                            Mới 2026: Nhận Quà Tặng Khủng, Trả chậm 0%</p>
+                    </a>
+                </li>
+
+                <li class="col-lg-3 col-md-6 col-12">
+                    <a href="#" class="text-decoration-none d-block topic-card hover-effect">
+                        <img src="images/sale3.jpg" class="img-fluid rounded w-100 mb-2" alt="Âm thanh Sony">
+                        <p class="text-dark small mb-0">Mua dàn âm thanh Sony HT-S60 tặng bộ chân đế loa rear System 6
+                            chính hãng</p>
+                    </a>
+                </li>
+
+                <li class="col-lg-3 col-md-6 col-12">
+                    <a href="#" class="text-decoration-none d-block topic-card hover-effect">
+                        <img src="images/sale4.jpg" class="img-fluid rounded w-100 mb-2" alt="Bảo hành mở rộng">
+                        <p class="text-dark small mb-0">Tổng hợp các gói dịch vụ bảo hành mở rộng, bảo hành 1 đổi 1 và
+                            gói vệ sinh máy lạnh chuyên nghiệp từ thợ Điện máy XANH</p>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="text-center mt-4">
+                <a href="#" class="text-primary text-decoration-none fw-bold small">
+                    Xem thêm <i class="bi bi-chevron-right fs-7"></i>
+                </a>
+            </div>
+        </section>
+        <section class="popular-search-section bg-white rounded p-4 shadow-sm mt-5 mb-5 custom-container">
+
+            <div class="d-flex align-items-center mb-4">
+                <img src="images/icon.png" width="32" class="me-2" alt="Tìm kiếm">
+                <h2 class="text-dark fw-bold fs-4 mb-0">Mọi người cũng tìm kiếm</h2>
+            </div>
+
+            <ul class="d-flex flex-wrap gap-2 list-unstyled m-0 p-0">
+                <li><a href="#" class="keyword-pill">hút mùi hafele</a></li>
+                <li><a href="#" class="keyword-pill">bếp từ Chefs</a></li>
+                <li><a href="#" class="keyword-pill">nồi cơm điện Tiger</a></li>
+                <li><a href="#" class="keyword-pill">máy cạo râu Enchen</a></li>
+                <li><a href="#" class="keyword-pill">mũ bảo hiểm</a></li>
+                <li><a href="#" class="keyword-pill">ghế massage</a></li>
+                <li><a href="#" class="keyword-pill">iPhone 15</a></li>
+                <li><a href="#" class="keyword-pill">chảo chống dính Elmich</a></li>
+                <li><a href="#" class="keyword-pill">máy massage</a></li>
+
+                <li><a href="#" class="keyword-pill">máy pha cà phê</a></li>
+                <li><a href="#" class="keyword-pill">điều hòa Daikin</a></li>
+                <li><a href="#" class="keyword-pill">máy lọc nước Korihome</a></li>
+                <li><a href="#" class="keyword-pill">Kangen K8</a></li>
+                <li><a href="#" class="keyword-pill">tông đơ cắt tóc</a></li>
+                <li><a href="#" class="keyword-pill">điều hòa Hisense</a></li>
+                <li><a href="#" class="keyword-pill">Máy chạy bộ</a></li>
+                <li><a href="#" class="keyword-pill">MacBook Air M4</a></li>
+                <li><a href="#" class="keyword-pill">nồi Fivestar</a></li>
+
+                <li><a href="#" class="keyword-pill">chảo Tefal</a></li>
+                <li><a href="#" class="keyword-pill">nồi chiên không dầu Tefal</a></li>
+                <li><a href="#" class="keyword-pill">điều hòa Nagakawa</a></li>
+                <li><a href="#" class="keyword-pill">bếp Kaff</a></li>
+                <li><a href="#" class="keyword-pill">máy lọc nước</a></li>
+                <li><a href="#" class="keyword-pill">iPhone 16</a></li>
+                <li><a href="#" class="keyword-pill">xe đạp</a></li>
+
+            </ul>
+        </section>
+    </div>
+    <!-- end-body -->
+    <!-- footer -->
+    <footer class="mt-5 border-top">
+        <div class="footer-top bg-white pt-4 pb-3">
+            <div class="custom-container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h6 class="fw-bold mb-3">Tổng đài hỗ trợ</h6>
+                        <p class="mb-2 small">Gọi mua: <a href="tel:1900232461"
+                                class="text-primary fw-bold text-decoration-none">1900 232 461</a> (8:00 - 21:30)</p>
+                        <p class="mb-2 small">Khiếu nại: <a href="tel:18001063"
+                                class="text-primary fw-bold text-decoration-none">1800.1063</a> (8:00 - 21:30)</p>
+                        <p class="mb-2 small">Bảo hành: <a href="tel:1900232465"
+                                class="text-primary fw-bold text-decoration-none">1900 232 465</a> (8:00 - 21:00)</p>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 mb-4 footer-links">
+                        <h6 class="fw-bold mb-3">Về công ty</h6>
+                        <a href="#" class="d-block mb-2 small text-dark text-decoration-none">Giới thiệu công ty
+                            (MWG.vn)</a>
+                        <a href="#" class="d-block mb-2 small text-dark text-decoration-none">Tuyển dụng</a>
+                        <a href="#" class="d-block mb-2 small text-dark text-decoration-none">Gửi góp ý, khiếu nại</a>
+                        <a href="#" class="d-block mb-2 small text-dark text-decoration-none">Tìm siêu thị (2948
+                            shop)</a>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 mb-4 footer-links">
+                        <h6 class="fw-bold mb-3">Thông tin khác</h6>
+                        <a href="#" class="d-block mb-2 small text-dark text-decoration-none">Tích điểm Quà tặng VIP</a>
+                        <a href="#" class="d-block mb-2 small text-dark text-decoration-none">Lịch sử mua hàng</a>
+                        <a href="#" class="d-block mb-2 small text-dark text-decoration-none">Đăng ký bán hàng CTV chiết
+                            khấu cao</a>
+                        <a href="#" class="d-block mb-2 small text-dark text-decoration-none">Tìm hiểu về mua trả
+                            chậm</a>
+                        <a href="#" class="d-block mb-2 small text-dark text-decoration-none">Xem thêm <i
+                                class="bi bi-chevron-down"></i></a>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h6 class="fw-bold mb-3">Website cùng tập đoàn</h6>
+
+                        <div class="d-grid gap-2 mb-3" style="grid-template-columns: repeat(4, 1fr);">
+
+                            <a href="https://www.thegioididong.com/" target="_blank" class="d-block">
+                                <img src="images/tgdd.png" alt="TGDD" class="img-fluid rounded border">
+                            </a>
+
+                            <a href="https://www.topzone.vn/" target="_blank" class="d-block">
+                                <img src="images/topzone.png" alt="TopZone" class="img-fluid rounded border">
+                            </a>
+
+                            <a href="https://www.bachhoaxanh.com/" target="_blank" class="d-block">
+                                <img src="images/bhx.png" alt="BHX" class="img-fluid rounded border">
+                            </a>
+
+                            <a href="https://www.nhathuocankhang.com/" target="_blank" class="d-block">
+                                <img src="images/ankhang.png" alt="An Khang" class="img-fluid rounded border">
+                            </a>
+
+                            <a href="https://www.avakids.com/" target="_blank" class="d-block">
+                                <img src="images/avakids.png" alt="AvaKids" class="img-fluid rounded border">
+                            </a>
+
+                            <a href="https://vieclam.thegioididong.com/" target="_blank" class="d-block">
+                                <img src="images/vieclam.png" alt="Việc Làm" class="img-fluid rounded border">
+                            </a>
+
+                            <a href="https://www.erablue.id/" target="_blank" class="d-block">
+                                <img src="images/erablue.png" alt="EraBlue" class="img-fluid rounded border">
+                            </a>
+
+                            <a href="https://www.thodienmayxanh.com/" target="_blank" class="d-block">
+                                <img src="images/thoxanh.png" alt="Thợ Xanh" class="img-fluid rounded border">
+                            </a>
+
+                        </div>
+                        <div class="social-links mb-3 d-flex gap-3 align-items-center">
+                            <a href="#" class="text-decoration-none text-primary small"><i
+                                    class="bi bi-facebook fs-5 me-1"></i> 3886.8k Fan</a>
+                            <a href="#" class="text-decoration-none text-danger small"><i
+                                    class="bi bi-youtube fs-5 me-1"></i> 693k Đăng ký</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom bg-light py-4 border-top relative">
+            <div class="custom-container">
+                <p class="mb-1 text-muted copyright-text">© 2018. Công Ty Cổ Phần Đầu Tư Điện Máy Xanh. GPDKKD:
+                    0303217354 do sở KH & ĐT TP.HCM cấp ngày 02/01/2007. GPMXH: 21/GP-BTTTT do Bộ Thông Tin và Truyền
+                    Thông cấp ngày 11/01/2021.</p>
+                <p class="mb-1 text-muted copyright-text">Địa chỉ: 128 Trần Quang Khải, P.Tân Định, TP. Hồ Chí Minh. Địa
+                    chỉ liên hệ và gửi chứng từ: Lô T2-1.2, Đường D1, P.Tăng Nhơn Phú B, TP.Thủ Đức, TP.Hồ Chí Minh.
+                    Điện thoại: 028 38125960. Email: hotrotmdt@thegioididong.com.</p>
+                <p class="mb-0 text-muted copyright-text">Chịu trách nhiệm nội dung: Huỳnh Văn Tốt. Email:
+                    hotrotmdt@thegioididong.com. <a href="#" class="text-primary text-decoration-none">Xem chính sách sử
+                        dụng</a></p>
+            </div>
+        </div>
+    </footer>
+    <!-- end-footer -->
+    <script src="js/base.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
