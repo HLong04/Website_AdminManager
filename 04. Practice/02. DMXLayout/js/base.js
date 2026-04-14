@@ -1,88 +1,88 @@
-const sanPhamMoi = {
-    hinhAnh: "images/online-promotion/products/item1.jpg",
-    ten: "Sharp Inverter 401 lít SJ-FXP480VG-BK",
-    dacDiem: "Mặt kính",
-    giaMoi: "13.990.000₫",
-    giaCu: "20.080.000₫",
-    giamGia: "-30%",
-    sao: 4.2,
-    daBan: "12,8k"
-};
-
-function renderDanhSachChung(containerId, soLuong) {
-    const container = document.getElementById(containerId);
-
-    if (!container) return;
-
-    let htmlContent = '';
-    for (let i = 1; i <= soLuong; i++) {
-        htmlContent += `
-            <li class="product-item bg-white rounded p-2 position-relative">
-                <span class="badge bg-light text-dark border mb-2">Trả chậm 0%</span>
-                <div class="product-img text-center my-3">
-                    <img src="${sanPhamMoi.hinhAnh}" class="img-fluid" alt="${sanPhamMoi.ten}">
-                </div>
-                <div class="mb-1">
-                    <span class="badge bg-warning text-dark"><i class="bi bi-percent"></i> TRẢ TRƯỚC 0Đ</span>
-                </div>
-                <h6 class="product-name text-dark mb-1">${sanPhamMoi.ten} (${i})</h6>
-                <span class="small border bg-light px-1 text-muted">${sanPhamMoi.dacDiem}</span>
-                <div class="price-area mt-2">
-                    <div class="text-danger small">Online giá rẻ quá</div>
-                    <strong class="text-danger fs-5">${sanPhamMoi.giaMoi}</strong>
-                    <div class="old-price small text-muted text-decoration-line-through">
-                        ${sanPhamMoi.giaCu} <span class="text-danger ms-1">${sanPhamMoi.giamGia}</span>
-                    </div>
-                </div>
-                <div class="rating-area small text-muted mt-2">
-                    <i class="bi bi-star-fill text-warning"></i> ${sanPhamMoi.sao} • Đã bán ${sanPhamMoi.daBan}
-                </div>
-            </li>
+//tự động hiển thị list tên sản phẩm trên thanh tìm kiếm
+const listSearch = [
+    "Máy sấy áo quần",
+    "Tủ lanh Toshiba",
+    "Đặt trước tivi SamSung 2026",
+    "Máy giặt",
+    "Điều hoà",
+    "Nồi chiên không dầu"
+]
+let index = 0;
+const searchInput = document.getElementById('search-input');
+if (listSearch.length > 0) {
+    setInterval(() => {
+        searchInput.innerHTML = `
+        <i class="bi bi-search"></i> ${listSearch[index]}
         `;
-    }
-
-    container.innerHTML = htmlContent;
+        index++;
+        if (index === listSearch.length) {
+            index = 0;
+        }
+    }, 5000);
 }
 
-renderDanhSachChung('danh-sach-tu-lanh', 12);
-renderDanhSachChung('danh-sach-tivi', 8);
-renderDanhSachChung('goi-y-list', 12);
-renderDanhSachChung('cooling-slider', 12);
 
-const promoList = document.querySelector('.small-promo-list');
-const btnNext = document.querySelector('.next-btn-small');
-const btnPrev = document.querySelector('.prev-btn-small');
+function setupSmartSlider(trackSelector, prevSelector, nextSelector) {
+    const track = document.querySelector(trackSelector);
+    const btnPrev = document.querySelector(prevSelector);
+    const btnNext = document.querySelector(nextSelector);
 
-const scrollAmount = 300;
+    if (!track || !btnPrev || !btnNext) return;
 
-btnNext.addEventListener('click', () => {
-    promoList.scrollBy({
-        left: scrollAmount,
-        behavior: 'smooth'
+    btnPrev.addEventListener('click', () => {
+        track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+    });
+
+    btnNext.addEventListener('click', () => {
+        track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+    });
+}
+
+setupSmartSlider('.small-promo-list', '.prev-btn-small', '.next-btn-small');
+setupSmartSlider('#cooling-slider', '#btn-prev-cooling', '#btn-next-cooling');
+setupSmartSlider('#main-banner-slider', '#btn-prev-banner', '#btn-next-banner');
+setupSmartSlider('.sale-products-grid', '#btn-prev-listproduct', '#btn-next-listproduct');
+
+
+
+const danhSachCacTab = document.querySelectorAll('.menu-left .nav-link');
+
+danhSachCacTab.forEach((nutTab) => {
+    nutTab.addEventListener('mouseenter', () => {
+        const theHienThiTab = new bootstrap.Tab(nutTab);
+        theHienThiTab.show();
     });
 });
 
-btnPrev.addEventListener('click', () => {
-    promoList.scrollBy({
-        left: -scrollAmount,
-        behavior: 'smooth'
-    });
-});
 
-const sliderTrack = document.getElementById('cooling-slider');
-const productNext = document.getElementById('btn-next-cooling');
-const productPrev = document.getElementById('btn-prev-cooling');
+const btnAddress = document.getElementById('address');
+const boxAddress = document.getElementById('box-address');
+const btnCloseAddress = document.querySelector('.come-back');
 
-productPrev.addEventListener('click', () => {
-    sliderTrack.scrollBy({
-        left: -850,
-        behavior: 'smooth'
+if (btnAddress && boxAddress && btnCloseAddress) {
+    btnAddress.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (boxAddress.style.display === 'none') {
+            boxAddress.style.display = 'block';
+        } else {
+            boxAddress.style.display = 'none';
+        }
     });
-});
 
-productNext.addEventListener('click', () => {
-    sliderTrack.scrollBy({
-        left: 850,
-        behavior: 'smooth'
+    btnCloseAddress.addEventListener('click', () => {
+        boxAddress.style.display = 'none';
     });
-});
+
+    document.addEventListener('click', (e) => {
+        if (!boxAddress.contains(e.target) && e.target !== btnAddress) {
+            boxAddress.style.display = 'none';
+        }
+    });
+
+    boxAddress.addEventListener('click', (e) => {
+        e.stopPropagation();
+    });
+}
+
+
+

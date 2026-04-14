@@ -163,78 +163,232 @@ body {
     object-fit: contain;
 }
 
+/* =========================================
+   POPUP CHỌN ĐỊA CHỈ (Hồ Chí Minh)
+   ========================================= */
+
+.address-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+#box-address {
+    position: fixed;
+    top: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 600px;
+    height: 555px;
+
+    background-color: #fff;
+    z-index: 2000;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: default;
+
+    display: none;
+}
+
+#address-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* Màu đen mờ 50% */
+    z-index: 1999;
+    /* Nằm ngay dưới box địa chỉ */
+    display: none;
+}
+
+.search-location-wrapper input {
+    border: 0.8px solid #ccc !important;
+    padding: 8px 46px 8px 10px !important;
+    border-radius: 4px;
+}
+
+.search-location-wrapper .bi-search {
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+}
+
+.address-select-row {
+    width: 560px;
+    height: 40px;
+    padding: 10px 5px;
+    margin: 0 auto;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.address-select-row:hover {
+    background-color: #f8f9fa;
+}
+
+.address-map-img {
+    width: 245px;
+    height: 230px;
+    margin-top: 4px;
+    object-fit: contain;
+}
 
 /* =========================================
    04. DANH MỤC ICON (Category Grid)
    ========================================= */
+.banner-section {
+    position: relative;
+    width: 1200px;
+    margin: 0 auto;
+}
+
+.banner-img {
+    width: 1165px;
+    height: 240px;
+}
+
+#left,
+#right {
+    position: absolute;
+    top: -25px;
+    width: 168px;
+    height: 186px;
+    z-index: 0;
+}
+
+#left {
+    left: -175px;
+}
+
+#right {
+    right: -145px;
+}
+
+.category-grid {
+    width: 100%;
+    max-width: 1200px;
+    height: 212px;
+    margin: 0 auto;
+    padding: 0;
+    border: 3px solid rgb(190, 113, 6);
+
+}
+
+.category-grid:hover {
+    background-color: #007bf3;
+}
+
 .grid-8-cols {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
-    row-gap: 50px;
-    column-gap: 30px;
+    column-gap: 10px;
+    row-gap: 0;
+    height: 100%;
 }
 
 .category-item {
     cursor: pointer;
     transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
 }
 
-.category-item:hover {
-    transform: translateY(-3px);
-    color: #288ad6;
+.category-item-1:hover {
+    background-color: #FFF1BB;
+}
+
+
+.category-item:hover p,
+.category-item:hover .bi {
+    color: black;
+}
+
+.category-item-1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5px;
 }
 
 .category-item img {
+    width: 48px;
+    height: 48px;
     object-fit: contain;
 }
 
+.category-item p {
+    color: black;
+    font-size: 13px;
+    line-height: 1.3;
+    transition: color 0.2s;
+}
+
+#address {
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+}
 
 /* =========================================
    05. KHUNG SẢN PHẨM CHUNG (Product Item)
    ========================================= */
 .sale-products-grid {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: calc(16.666% - 8.333px);
     gap: 10px;
-    padding: 10px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 10px;
 }
 
-.product-item {
-    min-height: 460px;
-    display: flex;
-    flex-direction: column;
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
-    border: 1px solid #eaecf0;
+.sale-products-grid::-webkit-scrollbar {
+    display: none;
+}
+
+/* ===================================================
+   2. CHỈNH NÚT TRƯỢT CANH GIỮA ĐÚNG HÌNH SẢN PHẨM
+   =================================================== */
+.sale-wrapper .slider-btn {
+    position: absolute;
+    top: calc(50% + 30px);
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 40px;
+    height: 40px;
     background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: 0.2s;
 }
 
-.product-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) !important;
+.sale-wrapper .slider-btn:hover {
+    background-color: #f1f1f1;
 }
 
-.product-item img {
-    height: 190px;
-    width: auto;
-    object-fit: contain;
+#btn-prev-listproduct {
+    left: 10px;
 }
 
-.product-name {
-    font-size: 13px;
-    line-height: 1.4;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    /* Cắt chữ nếu dài quá 2 dòng */
-    -webkit-box-orient: vertical;
+#btn-next-listproduct {
+    right: 10px;
 }
-
-.price-area {
-    margin-top: auto;
-    /* Đẩy giá tiền xuống sát đáy card */
-}
-
 
 /* =========================================
    06. KHUYẾN MÃI ONLINE (Sale Tabs & Sản phẩm)
@@ -281,6 +435,53 @@ body {
     object-fit: contain;
 }
 
+.sale-wrapper .slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: 0.2s;
+}
+
+.sale-wrapper .slider-btn:hover {
+    background-color: #f1f1f1;
+}
+
+#btn-prev-listproduct {
+    left: 10px;
+}
+
+#btn-next-listproduct {
+    right: 10px;
+}
+
+.sale-products-grid {
+    display: grid;
+    grid-template-rows: repeat(2, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 50px) / 6);
+    gap: 10px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 10px;
+}
+
+/* Ẩn thanh cuộn */
+.sale-products-grid::-webkit-scrollbar {
+    display: none;
+}
 
 /* =========================================
    07. BANNER NHỎ & DANH SÁCH ƯU ĐÃI (Small Promo)
@@ -323,6 +524,26 @@ body {
     margin-top: 8px;
 }
 
+/* Đường ray chứa Banner */
+#main-banner-slider {
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    flex-wrap: nowrap !important;
+    /* Bắt buộc để không bị rớt dòng */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+#main-banner-slider::-webkit-scrollbar {
+    display: none;
+    /* Ẩn thanh cuộn */
+}
+
+/* Ép mỗi banner luôn chiếm đúng 50% bề ngang */
+.banner-item {
+    flex: 0 0 calc(50% - 5px);
+    max-width: calc(50% - 5px);
+}
 
 /* =========================================
    08. SLIDER SẢN PHẨM CUỘN NGANG (Trạm dừng mát lạnh)
@@ -502,3 +723,66 @@ body {
 .virtual-assistant:hover {
     transform: scale(1.05);
 }
+
+/* =========================================
+   13. FOOTER SPRITE LOGOS
+   ========================================= */
+
+.sprite-logo {
+    background-image: url('../images/selectlogo.png');
+    background-repeat: no-repeat;
+
+    width: 80px;
+    height: 25px;
+
+    border-radius: 4px;
+    margin: 0 auto;
+
+    background-size: 320px 50px;
+}
+
+/* Dịch chuyển tọa độ (X Y) để lấy đúng góc phần tư của ảnh */
+
+/* --- HÀNG 1 (Y = 0px) --- */
+.logo-tgdd {
+    background-position: 0px 0px;
+}
+
+/* Cột 1 */
+.logo-topzone {
+    background-position: -80px 0px;
+}
+
+/* Cột 2 (Dịch qua trái 80px) */
+.logo-bhx {
+    background-position: -160px 0px;
+}
+
+/* Cột 3 */
+.logo-ankhang {
+    background-position: -240px 0px;
+}
+
+/* Cột 4 */
+
+/* --- HÀNG 2 (Y = -25px) --- */
+.logo-avakids {
+    background-position: 0px -25px;
+}
+
+/* Cột 1, đẩy hình lên trên 25px */
+.logo-vieclam {
+    background-position: -80px -25px;
+}
+
+/* Cột 2 */
+.logo-erablue {
+    background-position: -160px -25px;
+}
+
+/* Cột 3 */
+.logo-thoxanh {
+    background-position: -240px -25px;
+}
+
+/* Cột 4 */
