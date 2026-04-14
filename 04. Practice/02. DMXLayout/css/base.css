@@ -8,6 +8,7 @@ body {
     background-position: center center;
     background-repeat: no-repeat;
     background-attachment: fixed;
+    overflow-x: hidden;
 }
 
 .custom-container {
@@ -21,6 +22,7 @@ body {
 .cursor-pointer {
     cursor: pointer;
 }
+
 
 /* =========================================
    02. HEADER & THANH ĐIỀU HƯỚNG (Navbar)
@@ -140,8 +142,8 @@ body {
 }
 
 .menu-left .nav-link.active {
-    background-color: #fff !important;
-    color: #288ad6 !important;
+    background-color: #fff;
+    color: #288ad6;
     font-weight: bold;
     border-right: 1px solid #fff;
     margin-right: -1px;
@@ -177,10 +179,8 @@ body {
     top: 140px;
     left: 50%;
     transform: translateX(-50%);
-
     width: 600px;
     height: 555px;
-
     background-color: #fff;
     z-index: 2000;
     border-radius: 8px;
@@ -204,8 +204,8 @@ body {
 }
 
 .search-location-wrapper input {
-    border: 0.8px solid #ccc !important;
-    padding: 8px 46px 8px 10px !important;
+    border: 0.8px solid #ccc;
+    padding: 8px 46px 8px 10px;
     border-radius: 4px;
 }
 
@@ -252,19 +252,19 @@ body {
 
 #left,
 #right {
-    position: absolute;
-    top: -25px;
+    position: fixed;
+    top: 170px;
     width: 168px;
     height: 186px;
-    z-index: 0;
+    z-index: 999;
 }
 
 #left {
-    left: -175px;
+    left: calc(50% - 775px);
 }
 
 #right {
-    right: -145px;
+    right: calc(50% - 775px);
 }
 
 .category-grid {
@@ -741,48 +741,172 @@ body {
     background-size: 320px 50px;
 }
 
-/* Dịch chuyển tọa độ (X Y) để lấy đúng góc phần tư của ảnh */
+.d-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
 
-/* --- HÀNG 1 (Y = 0px) --- */
 .logo-tgdd {
     background-position: 0px 0px;
 }
 
-/* Cột 1 */
 .logo-topzone {
     background-position: -80px 0px;
 }
 
-/* Cột 2 (Dịch qua trái 80px) */
 .logo-bhx {
     background-position: -160px 0px;
 }
 
-/* Cột 3 */
 .logo-ankhang {
     background-position: -240px 0px;
 }
 
-/* Cột 4 */
 
-/* --- HÀNG 2 (Y = -25px) --- */
 .logo-avakids {
     background-position: 0px -25px;
 }
 
-/* Cột 1, đẩy hình lên trên 25px */
 .logo-vieclam {
     background-position: -80px -25px;
 }
 
-/* Cột 2 */
 .logo-erablue {
     background-position: -160px -25px;
 }
 
-/* Cột 3 */
 .logo-thoxanh {
     background-position: -240px -25px;
 }
 
-/* Cột 4 */
+
+/* ===================================================
+   CHATBOX WIDGET
+   =================================================== */
+#chat-trigger-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #288ad6;
+    border: none;
+    z-index: 1050;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+#chat-trigger-btn:hover {
+    transform: scale(1.1);
+}
+
+#chat-trigger-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #288ad6;
+    border: none;
+    z-index: 1050;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+#chat-wrapper {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    z-index: 1050;
+}
+
+#chat-trigger-btn:hover {
+    transform: scale(1.1);
+}
+
+#chat-window-container {
+    width: 425px;
+    height: 532px;
+    background-color: #fff;
+}
+
+.chat-header {
+    height: 60px;
+    background-color: #1a94ff;
+    flex-shrink: 0;
+}
+
+.chat-body {
+    flex: 1;
+    background-color: #ffffff;
+}
+
+.chat-bubble {
+    font-size: 14px;
+    max-width: 80%;
+    line-height: 1.5;
+    background-color: #f2f4f5;
+}
+
+.bot-bubble {
+    border-radius: 16px;
+    border-top-left-radius: 4px !important;
+}
+
+.heart-reaction {
+    width: 22px;
+    height: 22px;
+    right: 15px;
+    bottom: -10px;
+    border: 1px solid #e0e0e0;
+}
+
+.input-group-chat {
+    width: 399px;
+    height: 50px;
+}
+
+.chat-footer {
+    flex-shrink: 0;
+}
+
+.chat-input::placeholder {
+    color: #999 !important;
+}
+
+.chat-input {
+    color: #333 !important;
+}
+
+.chat-avatar img {
+    width: 32px;
+    height: 32px;
+}
+
+.btn-send {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+#chat-trigger-btn img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+
+}
+
+.text-center {
+    font-size: 10px;
+}

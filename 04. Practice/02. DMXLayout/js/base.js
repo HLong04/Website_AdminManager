@@ -21,7 +21,6 @@ if (listSearch.length > 0) {
     }, 5000);
 }
 
-
 function setupSmartSlider(trackSelector, prevSelector, nextSelector) {
     const track = document.querySelector(trackSelector);
     const btnPrev = document.querySelector(prevSelector);
@@ -42,8 +41,6 @@ setupSmartSlider('.small-promo-list', '.prev-btn-small', '.next-btn-small');
 setupSmartSlider('#cooling-slider', '#btn-prev-cooling', '#btn-next-cooling');
 setupSmartSlider('#main-banner-slider', '#btn-prev-banner', '#btn-next-banner');
 setupSmartSlider('.sale-products-grid', '#btn-prev-listproduct', '#btn-next-listproduct');
-
-
 
 const danhSachCacTab = document.querySelectorAll('.menu-left .nav-link');
 
@@ -72,17 +69,22 @@ if (btnAddress && boxAddress && btnCloseAddress) {
     btnCloseAddress.addEventListener('click', () => {
         boxAddress.style.display = 'none';
     });
-
     document.addEventListener('click', (e) => {
         if (!boxAddress.contains(e.target) && e.target !== btnAddress) {
             boxAddress.style.display = 'none';
         }
     });
-
     boxAddress.addEventListener('click', (e) => {
         e.stopPropagation();
     });
 }
 
+$(document).ready(() => {
+    $('#chat-trigger-btn').on('click', () => {
+        $('#chat-wrapper').fadeToggle(200);
+    });
 
-
+    $('#close-chat-btn').on('click', () => {
+        $('#chat-wrapper').fadeOut(200);
+    });
+});

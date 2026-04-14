@@ -43,12 +43,11 @@ function renderDanhSachChung(containerId, soLuong) {
 
     container.innerHTML = htmlContent;
 }
-
-renderDanhSachChung('danh-sach-tu-lanh', 20);
-renderDanhSachChung('danh-sach-tivi', 8);
+renderDanhSachChung('danh-sach-tu-lanh', 15);
+renderDanhSachChung('danh-sach-tivi', 12);
+renderDanhSachChung('danh-sach-flash', 14);
 renderDanhSachChung('goi-y-list', 12);
 renderDanhSachChung('cooling-slider', 12);
-
 
 const duLieuTabHot = [
     { img: "images/muaonline/153ad3af76a4cd9accae090eb9dac81a.png", title: "Flash sale giảm đến 50%" },
@@ -63,9 +62,7 @@ const duLieuTabHot = [
 function renderDanhMuc(containerId) {
     const container = document.getElementById(containerId);
     if (!container) return;
-
     let htmlContent = '';
-
     duLieuTabHot.forEach((sanPham) => {
         htmlContent += `
             <li class="text-center">
