@@ -23,6 +23,14 @@ body {
     cursor: pointer;
 }
 
+.page-section {
+    margin-bottom: 24px;
+}
+
+.section-title {
+    font-weight: 600;
+    margin-bottom: 12px;
+}
 
 /* =========================================
    02. HEADER & THANH ĐIỀU HƯỚNG (Navbar)
@@ -236,6 +244,17 @@ body {
     object-fit: contain;
 }
 
+/* Sửa lỗi dư ảnh Banner 2 */
+#main-banner-slider {
+    scroll-snap-type: x mandatory;
+    /* Ép buộc trượt phải khớp mép */
+}
+
+#main-banner-slider .banner-item {
+    scroll-snap-align: start;
+    /* Khớp với lề trái */
+}
+
 /* =========================================
    04. DANH MỤC ICON (Category Grid)
    ========================================= */
@@ -275,6 +294,14 @@ body {
     padding: 0;
     border: 3px solid rgb(190, 113, 6);
 
+}
+
+.category-menu {
+    display: none;
+}
+
+.category-menu.is-active {
+    display: block;
 }
 
 .category-grid:hover {
@@ -390,6 +417,15 @@ body {
     right: 10px;
 }
 
+.product {
+    transition: 0.2s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
 /* =========================================
    06. KHUYẾN MÃI ONLINE (Sale Tabs & Sản phẩm)
    ========================================= */
@@ -486,9 +522,28 @@ body {
 /* =========================================
    07. BANNER NHỎ & DANH SÁCH ƯU ĐÃI (Small Promo)
    ========================================= */
+/* Sửa lỗi dư ảnh Banner 2 */
+#main-banner-slider {
+    scroll-snap-type: x mandatory;
+    /* Ép buộc trượt phải khớp mép */
+}
+
+#main-banner-slider .banner-item {
+    scroll-snap-align: start;
+    /* Khớp với lề trái */
+}
+
 .banner-200 {
     height: 200px;
     object-fit: cover;
+}
+
+.sale-wrapper .slider-btn {
+    position: absolute;
+    top: 45%;
+    /* Thử đổi thành 45% hoặc 50% để nó nhích lên giữa hình sản phẩm */
+    transform: translateY(-50%);
+    /* Các thuộc tính khác giữ nguyên... */
 }
 
 .small-promo-card {
@@ -524,6 +579,27 @@ body {
     margin-top: 8px;
 }
 
+/* =========================================
+   NÚT TRƯỢT CHO PROMO NHỎ (Đã căn giữa)
+   ========================================= */
+.banner2-content .prev-btn-small,
+.banner2-content .next-btn-small {
+    top: 50%;
+    /* Đẩy xuống đúng một nửa khối trắng */
+    transform: translateY(-50%);
+    /* Kéo ngược lên một nửa nút để chuẩn tâm */
+}
+
+/* Ép lề trái */
+.banner2-content .prev-btn-small {
+    left: -15px;
+}
+
+/* Ép lề phải */
+.banner2-content .next-btn-small {
+    right: -15px;
+}
+
 /* Đường ray chứa Banner */
 #main-banner-slider {
     overflow-x: auto;
@@ -543,6 +619,8 @@ body {
 .banner-item {
     flex: 0 0 calc(50% - 5px);
     max-width: calc(50% - 5px);
+    margin: 0 5px;
+
 }
 
 /* =========================================
@@ -628,6 +706,8 @@ body {
     top: 60%;
     left: -15px;
 }
+
+
 
 .banner2-content .next-btn-small {
     top: 60%;
@@ -836,6 +916,17 @@ body {
     width: 425px;
     height: 532px;
     background-color: #fff;
+}
+
+.chat-box {
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+.chat-box.show {
+    opacity: 1;
+    visibility: visible;
 }
 
 .chat-header {

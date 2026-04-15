@@ -1,5 +1,18 @@
 const sanPhamMoi = {
-    hinhAnh: "images/online-promotion/products/item1.jpg",
+    hinhAnh: [
+        "images/online-promotion/products/item1.jpg",
+        "images/online-promotion/products/item2.jpg",
+        "images/online-promotion/products/item3.png",
+        "images/online-promotion/products/item4.jpg",
+        "images/online-promotion/products/item5.jpg",
+        "images/online-promotion/products/item6.png",
+        "images/online-promotion/products/item7.jpg",
+        "images/online-promotion/products/item8.jpg",
+        "images/online-promotion/products/item9.jpg",
+        "images/online-promotion/products/item10.jpg",
+        "images/online-promotion/products/item11.jpg",
+        "images/online-promotion/products/item12.png"
+    ],
     ten: "Sharp Inverter 401 lít SJ-FXP480VG-BK",
     dacDiem: "Mặt kính",
     giaMoi: "13.990.000₫",
@@ -11,16 +24,13 @@ const sanPhamMoi = {
 
 function renderDanhSachChung(containerId, soLuong) {
     const container = document.getElementById(containerId);
-
-    if (!container) return;
-
-    let htmlContent = '';
     for (let i = 1; i <= soLuong; i++) {
-        htmlContent += `
+        const index = (i - 1) % sanPhamMoi.hinhAnh.length;
+        container.innerHTML += `
             <li class="product-item bg-white rounded p-2 position-relative">
                 <span class="badge bg-light text-dark border mb-2">Trả chậm 0%</span>
                 <div class="product-img text-center my-3">
-                    <img src="${sanPhamMoi.hinhAnh}" class="img-fluid" alt="${sanPhamMoi.ten}">
+                    <img src="${sanPhamMoi.hinhAnh[index]}" class="img-fluid" alt="${sanPhamMoi.ten}">
                 </div>
                 <div class="mb-1">
                     <span class="badge bg-warning text-dark"><i class="bi bi-percent"></i> TRẢ TRƯỚC 0Đ</span>
@@ -40,12 +50,11 @@ function renderDanhSachChung(containerId, soLuong) {
             </li>
         `;
     }
-
-    container.innerHTML = htmlContent;
 }
 renderDanhSachChung('danh-sach-tu-lanh', 15);
-renderDanhSachChung('danh-sach-tivi', 12);
-renderDanhSachChung('danh-sach-flash', 14);
+renderDanhSachChung('danh-sach-tivi', 15);
+renderDanhSachChung('danh-sach-flash', 15);
+renderDanhSachChung('danh-sach-50off', 15);
 renderDanhSachChung('goi-y-list', 12);
 renderDanhSachChung('cooling-slider', 12);
 
@@ -58,13 +67,10 @@ const duLieuTabHot = [
     { img: "images/sale3.jpg", title: "Dàn âm thanh cực chất" }
 ];
 
-
 function renderDanhMuc(containerId) {
     const container = document.getElementById(containerId);
-    if (!container) return;
-    let htmlContent = '';
     duLieuTabHot.forEach((sanPham) => {
-        htmlContent += `
+        container.innerHTML += `
             <li class="text-center">
                 <a href="#" class="text-decoration-none d-block">
                     <img src="${sanPham.img}" class="img-fluid mb-2" alt="">
@@ -73,8 +79,6 @@ function renderDanhMuc(containerId) {
             </li>
         `;
     });
-
-    container.innerHTML = htmlContent;
 }
 
 renderDanhMuc('list-hot');
