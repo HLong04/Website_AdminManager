@@ -4,34 +4,38 @@ import com.demo.dao.CustomerDAO;
 import com.demo.dao.CustomerDAOImpl;
 import com.demo.model.Customer;
 
-import java.sql.SQLException;
 import java.util.List;
 
 public class CustomerServiceImpl implements CustomerService {
 	private CustomerDAO customerDAO = new CustomerDAOImpl();
 	
 	@Override
-	public List<Customer> getAllCustomer() throws SQLException {
+	public List<Customer> getAllCustomer() {
 		return customerDAO.getAllCustomer();
 	}
 	
 	@Override
-	public Customer getCustomerById(int id) throws SQLException {
+	public Customer getCustomerById(int id) {
 		return customerDAO.getCustomerById(id);
 	}
 	
 	@Override
-	public boolean addNewCustomer(Customer newCustomer) throws SQLException {
+	public boolean addNewCustomer(Customer newCustomer) {
 		return customerDAO.addNewCustomer(newCustomer);
 	}
 	
 	@Override
-	public boolean updateCustomer(Customer customer) throws SQLException {
+	public boolean updateCustomer(Customer customer) {
 		return customerDAO.updateCustomer(customer);
 	}
 	
 	@Override
-	public boolean deleteCustomer(Customer customer) throws SQLException {
-		return customerDAO.deleteCustomer(customer);
+	public boolean deleteCustomer(int id) {
+		return customerDAO.deleteCustomer(id);
+	}
+	
+	@Override
+	public List<Customer> searchCustomer(String keyword) {
+		return customerDAO.searchCustomer(keyword);
 	}
 }
