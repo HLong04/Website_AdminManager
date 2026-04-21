@@ -1,25 +1,26 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Header from "./component/Header";
-import Footer from "./component/Footer";
-import ListCustomer from "./component/ListCustomer/ListCustomer";
-import CustomerForm from "./component/ListCustomer/CustomerForm";
-import CustomerDetail from "./component/ListCustomer/CustomerDetail";
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import ListCustomer from './components/customercomponent/CustomersList'
+import CustomerForm from './components/customercomponent/CustomerForm'
+import CustomerDetail from './components/customercomponent/CustomerDetail'
+import SearchCustomer from './components/customercomponent/SearchCustomer'
 
 function App() {
-    return (
-        <>
-            <BrowserRouter>
-                <Header />
-                <Routes>
-                    <Route path="/" element={<ListCustomer />} />
-                    <Route path="/add" element={<CustomerForm />} />
-                    <Route path="/edit/:id" element={<CustomerForm />} />
-                    <Route path="/detail/:id" element={<CustomerDetail />} />
-                </Routes>
-                <Footer />
-            </BrowserRouter>
-        </>
-    );
+  return (
+    <>
+      <BrowserRouter>
+        <Header />
+        <Routes>
+          <Route path='/' element={<SearchCustomer />} />
+          <Route path='/add' element={<CustomerForm />} />
+          <Route path='/edit/:id' element={<CustomerForm />} />
+          <Route path='/detail/:id' element={<CustomerDetail />} />
+        </Routes>
+        <Footer />
+      </BrowserRouter>
+    </>
+  )
 }
 
-export default App;
+export default App
