@@ -32,16 +32,15 @@ export default function CustomerForm() {
     if (id) {
       getCustomerById(id)
         .then((response) => {
-          const data = response.data
           //Định dạng lại ngày tháng năm của BirthDate
-          if (data.birthDate) {
-            const date = new Date(data.birthDate)
+          if (response.birthDate) {
+            const date = new Date(response.birthDate)
             const yyyy = date.getFullYear()
             const mm = String(date.getMonth() + 1).padStart(2, '0')
             const dd = String(date.getDate()).padStart(2, '0')
-            data.birthDate = `${yyyy}-${mm}-${dd}`
+            response.birthDate = `${yyyy}-${mm}-${dd}`
           }
-          setCustomer(data)
+          setCustomer(response)
         })
         .catch((error) => {
           console.error(error)
@@ -56,25 +55,25 @@ export default function CustomerForm() {
   const saveOrUpdateCustomer = (e) => {
     e.preventDefault()
     if (validateForm()) {
-      console.log(customer)
       if (id) {
         updateCustomer(customer)
-          .then((response) => {
-            console.log(response)
-            navigator('/')
-          })
-          .catch((error) => {
-            console.error(error)
-          })
+          .then(() =>
+            navigator('/', {
+              state: { message: 'Cập nhật thành công!', type: 'success' },
+            }),
+          )
+          .catch((error) => console.error(error))
       } else {
         addCustomer(customer)
-          .then((response) => {
-            console.log(response)
-            navigator('/')
-          })
-          .catch((error) => {
-            console.error(error)
-          })
+          .then(() =>
+            navigator('/', {
+              state: {
+                message: 'Thêm khách hàng thành công!',
+                type: 'success',
+              },
+            }),
+          )
+          .catch((error) => console.error(error))
       }
     }
   }
@@ -105,7 +104,12 @@ export default function CustomerForm() {
     }
 
     if (customer.email.trim()) {
-      errors.email = ''
+      if (customer.email.includes('@') && customer.email.includes('.')) {
+        errors.email = ''
+      } else {
+        errors.email = 'Email không hợp lệ'
+        isValid = false
+      }
     } else {
       errors.email = 'Email is required'
       isValid = false

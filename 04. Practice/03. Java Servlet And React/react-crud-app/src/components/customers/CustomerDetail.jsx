@@ -10,16 +10,15 @@ export default function CustomerDetail() {
   useEffect(() => {
     getCustomerById(id)
       .then((response) => {
-        const data = response.data
         // chuyển đổi birthDate về định dạng yyyy-MM-dd để hiển thị đúng trên form
-        if (data.birthDate) {
-          const date = new Date(data.birthDate)
+        if (response.birthDate) {
+          const date = new Date(response.birthDate)
           const yyyy = date.getFullYear()
           const mm = String(date.getMonth() + 1).padStart(2, '0')
           const dd = String(date.getDate()).padStart(2, '0')
-          data.birthDate = `${yyyy}-${mm}-${dd}`
+          response.birthDate = `${yyyy}-${mm}-${dd}`
         }
-        setCustomer(data)
+        setCustomer(response)
       })
       .catch((error) => {
         console.error(error)

@@ -1,5 +1,6 @@
 package com.demo.service;
 
+import com.demo.dto.PageCustomer;
 import com.demo.model.Customer;
 
 import java.sql.SQLException;
@@ -15,5 +16,8 @@ public interface CustomerService {
 	boolean updateCustomer(Customer customer) throws SQLException;
 	
 	boolean deleteCustomer(int id) throws SQLException;
-	List<Customer> searchCustomer(String keyword) throws SQLException;
+	
+	PageCustomer searchCustomerByPage(String keyword, int page, int limit) throws SQLException;
+	
+	PageCustomer getCustomersByPage(int page, int limit) throws SQLException;
 }
