@@ -8,6 +8,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "employees")
 @Getter
@@ -17,23 +19,35 @@ import lombok.Setter;
 public class Employee {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "EmployeeID")
 	private Integer employeeID;
 	
-	@Column(nullable = false)
+	@Column(name = "FullName", nullable = false)
 	private String fullName;
 	
-	private java.time.LocalDate birthDate;
+	@Column(name = "BirthDate")
+	private LocalDate birthDate;
+	
+	@Column(name = "Address")
 	private String address;
+	
+	@Column(name = "Phone")
 	private String phone;
 	
-	@Column(nullable = false, unique = true, length = 50)
+	@Column(name = "Email", nullable = false, unique = true, length = 50)
 	@NotBlank(message = "Email không được để trống")
 	@Email(message = "Định dạng email không đúng")
 	private String email;
 	
+	@Column(name = "Password")
 	private String password;
+	
+	@Column(name = "Photo")
 	private String photo;
+	
+	@Column(name = "IsWorking")
 	private Boolean isWorking = true;
 	
+	@Column(name = "RoleNames")
 	private String roleNames;
 }

@@ -26,6 +26,7 @@ public class ProductStock {
 	@JoinColumn(name = "BranchID")
 	private Branch branch;
 	
+	@Column(name = "StockQuantity")
 	private Integer stockQuantity = 0;
 	
 	@Embeddable
@@ -33,7 +34,11 @@ public class ProductStock {
 	@NoArgsConstructor
 	@AllArgsConstructor
 	public static class ProductStockId implements Serializable {
+		
+		@Column(name = "ProductID")
 		private Integer productID;
+		
+		@Column(name = "BranchID")
 		private Integer branchID;
 	}
 }

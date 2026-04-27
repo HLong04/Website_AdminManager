@@ -7,20 +7,24 @@ import lombok.*;
 @Table(name = "branches")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class Branch {
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "BranchID")
 	private Integer branchID;
 	
-	@Column(nullable = false)
+	@Column(name = "BranchName", nullable = false)
 	private String branchName;
 	
+	@Column(name = "Province")
 	private String province;
 	
-	@Column(nullable = false)
+	@Column(name = "Address", nullable = false)
 	private String address;
 	
+	@Column(name = "Phone")
 	private String phone;
 	
-	@Column(nullable = false)
+	@Column(name = "IsActive", nullable = false)
 	private Boolean isActive = true;
 }

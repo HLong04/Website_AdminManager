@@ -11,7 +11,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ProductPhotoDTO {
-	private Long photoId;
+	private Integer photoId;
 	private Integer productId;
 	private String photo;
 	private String description;

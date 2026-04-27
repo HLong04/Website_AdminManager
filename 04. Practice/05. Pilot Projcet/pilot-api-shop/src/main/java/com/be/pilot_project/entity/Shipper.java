@@ -13,12 +13,15 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Shipper {
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "ShipperID")
 	private Integer shipperID;
 	
-	@Column(nullable = false)
+	@Column(name = "ShipperName", nullable = false)
 	private String shipperName;
 	
+	@Column(name = "Phone")
 	private String phone;
 }

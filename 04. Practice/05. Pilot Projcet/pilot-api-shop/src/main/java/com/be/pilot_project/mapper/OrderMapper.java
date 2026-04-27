@@ -7,15 +7,13 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring", uses = {OrderDetailMapper.class})
 public interface OrderMapper {
-	@Mapping(source = "customer.customerId", target = "customerId")
-	@Mapping(source = "branch.branchId", target = "branchId")
-	@Mapping(source = "orderStatus.statusId", target = "statusId")
-	@Mapping(source = "voucher.voucherId", target = "voucherId")
+	@Mapping(source = "customer.customerID", target = "customerId")
+	@Mapping(source = "branch.branchID", target = "branchId")
+	@Mapping(source = "orderStatus.status", target = "statusId")
 	OrderDTO toDto(Order entity);
 	
-	@Mapping(source = "customerId", target = "customer.customerId")
-	@Mapping(source = "branchId", target = "branch.branchId")
-	@Mapping(source = "statusId", target = "orderStatus.statusId")
-	@Mapping(source = "voucherId", target = "voucher.voucherId")
+	@Mapping(source = "customerId", target = "customer.customerID")
+	@Mapping(source = "branchId", target = "branch.branchID")
+	@Mapping(source = "statusId", target = "orderStatus.status")
 	Order toEntity(OrderDTO dto);
 }

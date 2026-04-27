@@ -5,14 +5,13 @@ import lombok.*;
 
 @Entity
 @Table(name = "orderstatus")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class OrderStatus {
+	
 	@Id
+	@Column(name = "Status")
 	private Integer status;
 	
-	@Column(nullable = false)
+	@Column(name = "Description", nullable = false)
 	private String description;
 }

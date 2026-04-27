@@ -13,19 +13,22 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ProductAttribute {
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "AttributeID")
 	private Long attributeID;
 	
 	@ManyToOne
 	@JoinColumn(name = "ProductID", nullable = false)
 	private Product product;
 	
-	@Column(nullable = false)
+	@Column(name = "AttributeName", nullable = false)
 	private String attributeName;
 	
-	@Column(nullable = false)
+	@Column(name = "AttributeValue", nullable = false)
 	private String attributeValue;
 	
+	@Column(name = "DisplayOrder")
 	private Integer displayOrder;
 }

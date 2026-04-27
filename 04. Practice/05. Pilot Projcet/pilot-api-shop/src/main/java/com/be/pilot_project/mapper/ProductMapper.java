@@ -8,12 +8,12 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring", uses = {ProductPhotoMapper.class, ProductAttributeMapper.class})
 public interface ProductMapper {
 	
-	@Mapping(source = "category.categoryId", target = "categoryId")
-	@Mapping(source = "supplier.supplierId", target = "supplierId")
+	@Mapping(source = "category.categoryID", target = "categoryId")
+	@Mapping(source = "supplier.supplierID", target = "supplierId")
 	ProductDTO toDto(Product entity);
 	
-	@Mapping(source = "categoryId", target = "category.categoryId")
-	@Mapping(source = "supplierId", target = "supplier.supplierId")
+	@Mapping(source = "categoryId", target = "category.categoryID")
+	@Mapping(source = "supplierId", target = "supplier.supplierID")
 	@Mapping(target = "photos", ignore = true)
 	Product toEntity(ProductDTO dto);
 }

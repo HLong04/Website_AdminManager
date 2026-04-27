@@ -7,9 +7,9 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface ProductAttributeMapper {
-	@Mapping(source = "product.productId", target = "productId")
+	@Mapping(source = "product.productID", target = "productId")
 	ProductAttributeDTO toDto(ProductAttribute entity);
 	
-	@Mapping(source = "productId", target = "product.productId")
+	@Mapping(source = "productId", target = "product.productID")
 	ProductAttribute toEntity(ProductAttributeDTO dto);
 }

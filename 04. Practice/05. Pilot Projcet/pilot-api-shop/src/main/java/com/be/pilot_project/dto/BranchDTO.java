@@ -10,7 +10,6 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class BranchDTO {
-	
 	private Integer branchId;
 	private String branchName;
 	private String province;

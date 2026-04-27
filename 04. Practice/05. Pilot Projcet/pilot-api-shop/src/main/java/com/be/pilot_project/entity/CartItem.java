@@ -2,11 +2,15 @@ package com.be.pilot_project.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+
 import java.io.Serializable;
 
 @Entity
 @Table(name = "cartitems")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class CartItem {
 	
 	@EmbeddedId
@@ -22,13 +26,19 @@ public class CartItem {
 	@JoinColumn(name = "ProductID")
 	private Product product;
 	
-	@Column(nullable = false)
+	@Column(name = "Quantity", nullable = false)
 	private Integer quantity = 1;
 	
 	@Embeddable
-	@Data @NoArgsConstructor @AllArgsConstructor
+	@Data
+	@NoArgsConstructor
+	@AllArgsConstructor
 	public static class CartItemId implements Serializable {
+		
+		@Column(name = "CartID")
 		private Integer cartID;
+		
+		@Column(name = "ProductID")
 		private Integer productID;
 	}
 }

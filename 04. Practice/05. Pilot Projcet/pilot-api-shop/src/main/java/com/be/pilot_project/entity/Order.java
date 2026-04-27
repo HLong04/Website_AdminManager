@@ -16,16 +16,28 @@ import java.util.List;
 public class Order {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "OrderID")
 	private Integer orderID;
 	
+	@Column(name = "OrderTime")
 	private LocalDateTime orderTime;
+	
+	@Column(name = "DeliveryProvince")
 	private String deliveryProvince;
+	
+	@Column(name = "DeliveryAddress")
 	private String deliveryAddress;
+	
+	@Column(name = "AcceptTime")
 	private LocalDateTime acceptTime;
+	
+	@Column(name = "ShippedTime")
 	private LocalDateTime shippedTime;
+	
+	@Column(name = "FinishedTime")
 	private LocalDateTime finishedTime;
 	
-	@Column(nullable = false)
+	@Column(name = "DiscountAmount", nullable = false)
 	private BigDecimal discountAmount = BigDecimal.ZERO;
 	
 	@ManyToOne

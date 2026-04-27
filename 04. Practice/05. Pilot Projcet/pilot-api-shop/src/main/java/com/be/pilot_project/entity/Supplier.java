@@ -15,21 +15,29 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Supplier {
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "SupplierID")
 	private Integer supplierID;
 	
-	@Column(nullable = false)
+	@Column(name = "SupplierName", nullable = false)
 	private String supplierName;
 	
-	@Column(nullable = false)
+
+	@Column(name = "ContactName", nullable = false)
 	private String contactName;
 	
+	@Column(name = "Province")
 	private String province;
+	
+	@Column(name = "Address")
 	private String address;
+	
+	@Column(name = "Phone")
 	private String phone;
 	
-	@Column(nullable = false, unique = true, length = 50)
+	@Column(name = "Email", nullable = false, unique = true, length = 50)
 	@NotBlank(message = "Email không được để trống")
 	@Email(message = "Định dạng email không đúng")
 	private String email;

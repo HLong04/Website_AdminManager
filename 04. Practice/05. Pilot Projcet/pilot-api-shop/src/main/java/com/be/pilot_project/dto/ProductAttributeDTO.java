@@ -11,7 +11,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ProductAttributeDTO {
-	private Long attributeId;
+	private Integer attributeId;
 	private Integer productId;
 	private String attributeName;
 	private String attributeValue;

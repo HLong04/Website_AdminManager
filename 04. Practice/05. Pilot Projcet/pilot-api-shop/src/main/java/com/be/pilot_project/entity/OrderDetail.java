@@ -3,12 +3,12 @@ package com.be.pilot_project.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.io.Serializable;
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "orderdetails")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class OrderDetail {
 	
 	@EmbeddedId
@@ -24,15 +24,19 @@ public class OrderDetail {
 	@JoinColumn(name = "ProductID")
 	private Product product;
 	
+	@Column(name = "Quantity")
 	private Integer quantity;
-	private java.math.BigDecimal salePrice;
+	
+	@Column(name = "SalePrice")
+	private BigDecimal salePrice;
 	
 	@Embeddable
-	@Data
-	@NoArgsConstructor
-	@AllArgsConstructor
-	public static class OrderDetailId implements java.io.Serializable {
+	@Data @NoArgsConstructor @AllArgsConstructor
+	public static class OrderDetailId implements Serializable {
+		@Column(name = "OrderID")
 		private Integer orderID;
+		
+		@Column(name = "ProductID")
 		private Integer productID;
 	}
 }

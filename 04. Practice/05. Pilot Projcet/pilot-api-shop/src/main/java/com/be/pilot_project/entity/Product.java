@@ -1,6 +1,5 @@
 package com.be.pilot_project.entity;
 
-import com.be.pilot_project.entity.*;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -14,19 +13,28 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Product {
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "ProductID")
 	private Integer productID;
 	
-	@Column(nullable = false)
+	@Column(name = "ProductName", nullable = false)
 	private String productName;
 	
-	@Column(columnDefinition = "TEXT")
+	@Column(name = "ProductDescription", columnDefinition = "TEXT")
 	private String productDescription;
 	
+	@Column(name = "Unit")
 	private String unit;
+	
+	@Column(name = "Price")
 	private BigDecimal price;
+	
+	@Column(name = "Photo")
 	private String photo;
+	
+	@Column(name = "IsSelling")
 	private Boolean isSelling;
 	
 	@ManyToOne

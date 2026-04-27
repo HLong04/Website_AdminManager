@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -13,7 +15,7 @@ import lombok.Setter;
 public class EmployeeDTO {
 	private Integer employeeId;
 	private String fullName;
-	private java.time.LocalDate birthDate;
+	private LocalDate birthDate;
 	private String address;
 	private String phone;
 	private String email;
