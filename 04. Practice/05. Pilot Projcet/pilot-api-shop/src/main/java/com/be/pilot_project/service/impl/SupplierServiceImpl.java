@@ -1,60 +1,77 @@
 package com.be.pilot_project.service.impl;
 
+import com.be.pilot_project.dto.SupplierDTO;
 import com.be.pilot_project.entity.Supplier;
+import com.be.pilot_project.mapper.SupplierMapper;
 import com.be.pilot_project.repository.SupplierRepository;
 import com.be.pilot_project.service.interfaces.ISupplierService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataIntegrityViolationException;
+import jakarta.persistence.EntityNotFoundException;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional
+@RequiredArgsConstructor
 public class SupplierServiceImpl implements ISupplierService {
 	
-	@Autowired
-	private SupplierRepository supplierRepository;
+	private final SupplierRepository supplierRepository;
+	private final SupplierMapper supplierMapper;
 	
 	@Override
-	public Page<Supplier> searchSuppliers(String keyword, int page, int size) {
-		Pageable pageable = PageRequest.of(page - 1, size);
-		String safeKeyword = (keyword == null) ? "" : keyword;
-		return supplierRepository.searchBySupplierNamePage(safeKeyword, pageable);
+	@Transactional(readOnly = true)
+	public Page<SupplierDTO> getAll(Pageable pageable) {
+		return supplierRepository.findAll(pageable)
+				.map(supplierMapper::toDto);
 	}
 	
 	@Override
-	public Supplier getSupplierById(Integer id) {
-		return supplierRepository.findById(id)
-				.orElseThrow(() -> new RuntimeException("Không tìm thấy Nhà cung cấp với ID: " + id));
+	@Transactional(readOnly = true)
+	public Page<SupplierDTO> searchByName(String keyword, Pageable pageable) {
+		return supplierRepository.searchBySupplierNamePage(keyword, pageable)
+				.map(supplierMapper::toDto);
 	}
 	
 	@Override
-	public Supplier createSupplier(Supplier supplier) {
-		supplier.setSupplierID(null);
-		return supplierRepository.save(supplier);
+	@Transactional(readOnly = true)
+	public SupplierDTO getById(Integer id) {
+		return supplierMapper.toDto(findOrThrow(id));
 	}
 	
 	@Override
-	public Supplier updateSupplier(Integer id, Supplier supplier) {
-		Supplier existingSupplier = getSupplierById(id);
-		
-		existingSupplier.setSupplierName(supplier.getSupplierName());
-		existingSupplier.setContactName(supplier.getContactName());
-		existingSupplier.setAddress(supplier.getAddress());
-		existingSupplier.setPhone(supplier.getPhone());
-		existingSupplier.setEmail(supplier.getEmail());
-		return supplierRepository.save(existingSupplier);
-	}
-	
-	@Override
-	public boolean deleteSupplier(Integer id) {
-		try {
-			Supplier existingSupplier = getSupplierById(id);
-			supplierRepository.delete(existingSupplier);
-			return true;
-		} catch (DataIntegrityViolationException e) {
-			return false;
+	public SupplierDTO create(SupplierDTO dto) {
+		if (supplierRepository.checkEmailExist(dto.getEmail(), 0)) {
+			throw new IllegalArgumentException("Email đã tồn tại: " + dto.getEmail());
 		}
+		
+		return supplierMapper.toDto(
+				supplierRepository.save(supplierMapper.toEntity(dto))
+		);
+	}
+	
+	@Override
+	public SupplierDTO update(Integer id, SupplierDTO dto) {
+		Supplier supplier = findOrThrow(id);
+		
+		if (supplierRepository.checkEmailExist(dto.getEmail(), id)) {
+			throw new IllegalArgumentException("Email đã tồn tại: " + dto.getEmail());
+		}
+		
+		supplierMapper.updateEntity(dto, supplier);
+		return supplierMapper.toDto(supplierRepository.save(supplier));
+	}
+	
+	@Override
+	public void delete(Integer id) {
+		findOrThrow(id);
+		supplierRepository.deleteById(id);
+	}
+	
+	private Supplier findOrThrow(Integer id) {
+		return supplierRepository.findById(id)
+				.orElseThrow(() -> new EntityNotFoundException(
+						"Nhà cung cấp không tồn tại với id: " + id));
 	}
 }

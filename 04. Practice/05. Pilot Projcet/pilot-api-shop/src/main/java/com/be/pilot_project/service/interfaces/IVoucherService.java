@@ -1,15 +1,29 @@
 package com.be.pilot_project.service.interfaces;
 
-import com.be.pilot_project.entity.Voucher;
+import com.be.pilot_project.dto.VoucherDTO;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface IVoucherService {
-	Page<Voucher> searchVouchers(String keyword, int page, int size);
-	Page<Voucher> getActiveVouchers(int page, int size);
-	Voucher getVoucherById(Integer id);
-	Voucher createVoucher(Voucher voucher);
-	Voucher updateVoucher(Integer id, Voucher voucher);
-	void toggleActiveStatus(Integer id);
+	Page<VoucherDTO> getAll(Pageable pageable);
 	
-	Voucher validateAndGetVoucher(String voucherCode);
+	Page<VoucherDTO> getActive(Pageable pageable);
+	
+	Page<VoucherDTO> searchByCode(String keyword, Pageable pageable);
+	
+	VoucherDTO getById(Integer id);
+	
+	VoucherDTO getByCode(String code);
+	
+	VoucherDTO create(VoucherDTO dto);
+	
+	VoucherDTO update(Integer id, VoucherDTO dto);
+	
+	void delete(Integer id);
+	
+	void activate(Integer id);
+	
+	void deactivate(Integer id);
+	
+	VoucherDTO apply(String code); // dùng khi khách áp mã ở checkout
 }

@@ -23,11 +23,11 @@ public class OrderDTO {
 	private LocalDateTime finishedTime;
 	private BigDecimal discountAmount = BigDecimal.ZERO;
 	private Integer customerId;
-	private Integer branchId;
+	private Integer brandId;
 	private Integer statusId;
 	private Integer voucherId;
 	private CustomerDTO customer;
 	private OrderStatusDTO orderStatus;
-	private BranchDTO branch;
+	private BrandDTO brandDTO;
 	private List<OrderDetailDTO> orderDetails;
 }

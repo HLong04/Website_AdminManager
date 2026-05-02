@@ -2,10 +2,12 @@ package com.be.pilot_project.exception;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 @Getter
+@Setter
 @AllArgsConstructor
 public class ApiErrorResponse {
 	private final int status;

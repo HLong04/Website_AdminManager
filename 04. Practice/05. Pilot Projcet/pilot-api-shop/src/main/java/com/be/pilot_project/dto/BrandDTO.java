@@ -9,9 +9,9 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class BranchDTO {
-	private Integer branchId;
-	private String branchName;
+public class BrandDTO {
+	private Integer brandId;
+	private String brandName;
 	private String province;
 	private String address;
 	private String phone;

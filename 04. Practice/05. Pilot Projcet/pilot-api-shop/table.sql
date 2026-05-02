@@ -320,26 +320,7 @@ CREATE TABLE `products` (
 ) ENGINE=InnoDB AUTO_INCREMENT=770 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Table structure for table `productstocks`
---
-
-DROP TABLE IF EXISTS `productstocks`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `productstocks` (
-  `ProductID` int NOT NULL,
-  `BranchID` int NOT NULL,
-  `StockQuantity` int NOT NULL DEFAULT '0',
-  `stock_quantity` int DEFAULT NULL,
-  PRIMARY KEY (`ProductID`,`BranchID`),
-  KEY `BranchID` (`BranchID`),
-  CONSTRAINT `productstocks_ibfk_1` FOREIGN KEY (`ProductID`) REFERENCES `products` (`ProductID`),
-  CONSTRAINT `productstocks_ibfk_2` FOREIGN KEY (`BranchID`) REFERENCES `branches` (`BranchID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
+-
 -- Table structure for table `provinces`
 --
 

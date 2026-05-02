@@ -1,21 +1,19 @@
 package com.be.pilot_project.service.interfaces;
 
-import com.be.pilot_project.entity.Shipper;
+import com.be.pilot_project.dto.ShipperDTO;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface IShipperService {
-	// Tìm kiếm và phân trang
-	Page<Shipper> searchShippers(String keyword, int page, int size);
+	Page<ShipperDTO> getAll(Pageable pageable);
 	
-	// Lấy chi tiết 1 Shipper
-	Shipper getShipperById(Integer id);
+	Page<ShipperDTO> searchByName(String keyword, Pageable pageable);
 	
-	// Thêm mới
-	Shipper createShipper(Shipper shipper);
+	ShipperDTO getById(Integer id);
 	
-	// Cập nhật
-	Shipper updateShipper(Integer id, Shipper shipper);
+	ShipperDTO create(ShipperDTO dto);
 	
-	// Xóa (Trả về true nếu thành công, false nếu dính khóa ngoại)
-	boolean deleteShipper(Integer id);
+	ShipperDTO update(Integer id, ShipperDTO dto);
+	
+	void delete(Integer id);
 }

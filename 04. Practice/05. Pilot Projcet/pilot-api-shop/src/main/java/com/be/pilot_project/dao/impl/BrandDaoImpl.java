@@ -1,7 +1,7 @@
 package com.be.pilot_project.dao.impl;
 
-import com.be.pilot_project.dao.BranchDao;
-import com.be.pilot_project.dto.BranchDTO;
+import com.be.pilot_project.dao.BrandDao;
+import com.be.pilot_project.dto.BrandDTO;
 import lombok.AllArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -14,11 +14,11 @@ import java.util.Optional;
 
 @Repository
 @AllArgsConstructor
-public class BranchDaoImpl implements BranchDao {
+public class BrandDaoImpl implements BrandDao {
 	private final NamedParameterJdbcTemplate jdbcTemplate;
 	
 	@Override
-	public List<BranchDTO> findAllWithProvince() {
+	public List<BrandDTO> findAllWithProvince() {
 		String sql = """
 			SELECT b.BranchID, b.BranchName, b.Province, b.Address, b.phone, b.IsActive
 			FROM branches b
@@ -29,7 +29,7 @@ public class BranchDaoImpl implements BranchDao {
 	}
 	
 	@Override
-	public List<BranchDTO> findActiveWithProvince() {
+	public List<BrandDTO> findActiveWithProvince() {
 		String sql = """
 			SELECT b.BranchID, b.BranchName, b.Province, b.Address, b.phone, b.IsActive
 			FROM branches b
@@ -41,14 +41,14 @@ public class BranchDaoImpl implements BranchDao {
 	}
 	
 	@Override
-	public Optional<BranchDTO> findByIdWithProvince(Integer branchId) {
+	public Optional<BrandDTO> findByIdWithProvince(Integer branchId) {
 		String sql = """
 			SELECT b.BranchID, b.BranchName, b.Province, b.Address, b.phone, b.IsActive
 			FROM branches b
 			LEFT JOIN provinces p ON p.ProvinceName = b.Province
 			WHERE b.BranchID = :branchId
 			""";
-		List<BranchDTO> rows = jdbcTemplate.query(
+		List<BrandDTO> rows = jdbcTemplate.query(
 			sql,
 			new MapSqlParameterSource("branchId", branchId),
 			(rs, rowNum) -> mapBranch(rs)
@@ -56,10 +56,10 @@ public class BranchDaoImpl implements BranchDao {
 		return rows.isEmpty() ? Optional.empty() : Optional.of(rows.get(0));
 	}
 	
-	private BranchDTO mapBranch(ResultSet rs) throws SQLException {
-		BranchDTO dto = new BranchDTO();
-		dto.setBranchId(rs.getInt("BranchID"));
-		dto.setBranchName(rs.getString("BranchName"));
+	private BrandDTO mapBranch(ResultSet rs) throws SQLException {
+		BrandDTO dto = new BrandDTO();
+		dto.setBrandId(rs.getInt("BranchID"));
+		dto.setBrandName(rs.getString("BranchName"));
 		dto.setProvince(rs.getString("Province"));
 		dto.setAddress(rs.getString("Address"));
 		dto.setPhone(rs.getString("phone"));

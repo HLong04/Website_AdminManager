@@ -50,4 +50,11 @@ public class Product {
 	
 	@OneToMany(mappedBy = "product", cascade = CascadeType.ALL)
 	private List<ProductAttribute> attributes;
+	
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "BrandID")
+	private Brand brand;
+	
+	@Column(name = "StockQuantity", nullable = false)   // thêm
+	private Integer stockQuantity = 0;
 }

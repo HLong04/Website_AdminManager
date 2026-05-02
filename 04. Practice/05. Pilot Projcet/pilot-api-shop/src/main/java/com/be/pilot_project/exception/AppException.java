@@ -1,7 +1,10 @@
 package com.be.pilot_project.exception;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 import org.springframework.http.HttpStatus;
 
+@Getter
 public class AppException extends RuntimeException {
 	private final HttpStatus status;
 	private final String code;
@@ -10,13 +13,5 @@ public class AppException extends RuntimeException {
 		super(message);
 		this.status = status;
 		this.code = code;
-	}
-	
-	public HttpStatus getStatus() {
-		return status;
-	}
-	
-	public String getCode() {
-		return code;
 	}
 }

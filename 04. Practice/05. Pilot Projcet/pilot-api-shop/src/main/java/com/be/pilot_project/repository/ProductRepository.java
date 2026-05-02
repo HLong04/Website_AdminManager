@@ -20,9 +20,6 @@ public interface ProductRepository extends JpaRepository<Product, Integer> {
 	Page<Product> findBySupplier_SupplierID(Integer supplierId, Pageable pageable);
 	Page<Product> findByIsSelling(Boolean isSelling, Pageable pageable);
 	
-	// =========================================================================
-	// TRÙM CUỐI TÌM KIẾM SẢN PHẨM (Đã thêm Khoảng giá và Nhà cung cấp)
-	// =========================================================================
 	@Query("SELECT p FROM Product p " +
 			"WHERE (:keyword IS NULL OR LOWER(p.productName) LIKE LOWER(CONCAT('%', :keyword, '%'))) " +
 			"AND (:categoryId IS NULL OR p.category.categoryID = :categoryId) " +
@@ -40,10 +37,7 @@ public interface ProductRepository extends JpaRepository<Product, Integer> {
 			Pageable pageable
 	);
 	
-	// =========================================================================
-	// LẤY CHI TIẾT SẢN PHẨM (Kèm Ảnh và Thuộc tính) - Chống lỗi N+1
-	// (Nhớ đổi List thành Set trong Entity như đã nhắc ở trên)
-	// =========================================================================
+	// LẤY CHI TIẾT SẢN PHẨM (Kèm Ảnh và Thuộc tính)
 	@Query("SELECT DISTINCT p FROM Product p " +
 			"LEFT JOIN FETCH p.photos " +
 			"LEFT JOIN FETCH p.attributes " +

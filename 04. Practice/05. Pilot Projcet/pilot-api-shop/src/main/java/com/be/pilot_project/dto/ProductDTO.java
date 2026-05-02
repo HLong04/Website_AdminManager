@@ -22,6 +22,8 @@ public class ProductDTO {
 	private String photo;
 	private String productDescription;
 	private Boolean isSelling;
+	private Integer brandId;
+	private Integer stockQuantity;
 	private CategoryDTO category;
 	private SupplierDTO supplier;
 	private List<ProductPhotoDTO> photos;

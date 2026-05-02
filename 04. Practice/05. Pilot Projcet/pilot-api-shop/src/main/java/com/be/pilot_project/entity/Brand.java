@@ -4,17 +4,20 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "branches")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor
-public class Branch {
+@Table(name = "brands")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class Brand {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "BranchID")
-	private Integer branchID;
+	@Column(name = "BrandID")
+	private Integer brandID;
 	
-	@Column(name = "BranchName", nullable = false)
-	private String branchName;
+	@Column(name = "BrandName", nullable = false)
+	private String brandName;
 	
 	@Column(name = "Province")
 	private String province;

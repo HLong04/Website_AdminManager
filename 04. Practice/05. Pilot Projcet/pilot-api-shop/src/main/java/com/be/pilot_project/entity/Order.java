@@ -50,7 +50,7 @@ public class Order {
 	
 	@ManyToOne
 	@JoinColumn(name = "BranchID")
-	private Branch branch;
+	private Brand brand;
 	
 	@OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
 	private List<OrderDetail> orderDetails;

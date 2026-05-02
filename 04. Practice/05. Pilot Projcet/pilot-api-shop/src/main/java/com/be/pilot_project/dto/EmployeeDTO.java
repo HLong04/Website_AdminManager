@@ -1,6 +1,7 @@
 package com.be.pilot_project.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -20,6 +21,7 @@ public class EmployeeDTO {
 	private String phone;
 	private String email;
 	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+	@Size(min = 6, message = "Password must be at least 8 characters")
 	private String password;
 	private String photo;
 	private Boolean isWorking = true;

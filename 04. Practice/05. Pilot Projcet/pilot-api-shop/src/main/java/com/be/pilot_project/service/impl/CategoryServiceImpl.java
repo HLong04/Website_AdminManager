@@ -1,58 +1,68 @@
 package com.be.pilot_project.service.impl;
 
+import com.be.pilot_project.dto.CategoryDTO;
 import com.be.pilot_project.entity.Category;
+import com.be.pilot_project.mapper.CategoryMapper;
 import com.be.pilot_project.repository.CategoryRepository;
 import com.be.pilot_project.service.interfaces.ICategoryService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataIntegrityViolationException;
+import jakarta.persistence.EntityNotFoundException;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional
+@RequiredArgsConstructor
 public class CategoryServiceImpl implements ICategoryService {
 	
-	@Autowired
-	private CategoryRepository categoryRepository;
+	private final CategoryRepository categoryRepository;
+	private final CategoryMapper categoryMapper;
 	
 	@Override
-	public Page<Category> searchCategories(String keyword, int page, int size) {
-		Pageable pageable = PageRequest.of(page - 1, size);
-		String safeKeyword = (keyword == null) ? "" : keyword;
-		return categoryRepository.searchByCategoryNamePage(safeKeyword, pageable);
+	@Transactional(readOnly = true)
+	public Page<CategoryDTO> getAll(Pageable pageable) {
+		return categoryRepository.findAll(pageable)
+				.map(categoryMapper::toDto);
 	}
 	
 	@Override
-	public Category getCategoryById(Integer id) {
+	@Transactional(readOnly = true)
+	public Page<CategoryDTO> searchByName(String keyword, Pageable pageable) {
+		return categoryRepository.searchByCategoryNamePage(keyword, pageable)
+				.map(categoryMapper::toDto);
+	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public CategoryDTO getById(Integer id) {
+		return categoryMapper.toDto(findOrThrow(id));
+	}
+	
+	@Override
+	public CategoryDTO create(CategoryDTO dto) {
+		return categoryMapper.toDto(
+				categoryRepository.save(categoryMapper.toEntity(dto))
+		);
+	}
+	
+	@Override
+	public CategoryDTO update(Integer id, CategoryDTO dto) {
+		Category category = findOrThrow(id);
+		categoryMapper.updateEntity(dto, category);
+		return categoryMapper.toDto(categoryRepository.save(category));
+	}
+	
+	@Override
+	public void delete(Integer id) {
+		findOrThrow(id);
+		categoryRepository.deleteById(id);
+	}
+	
+	private Category findOrThrow(Integer id) {
 		return categoryRepository.findById(id)
-				.orElseThrow(() -> new RuntimeException("Không tìm thấy Danh mục với ID: " + id));
-	}
-	
-	@Override
-	public Category createCategory(Category category) {
-		category.setCategoryID(null);
-		return categoryRepository.save(category);
-	}
-	
-	@Override
-	public Category updateCategory(Integer id, Category category) {
-		Category existingCategory = getCategoryById(id);
-		
-		existingCategory.setCategoryName(category.getCategoryName());
-		existingCategory.setDescription(category.getDescription());
-		
-		return categoryRepository.save(existingCategory);
-	}
-	
-	@Override
-	public boolean deleteCategory(Integer id) {
-		try {
-			Category existingCategory = getCategoryById(id);
-			categoryRepository.delete(existingCategory);
-			return true;
-		} catch (DataIntegrityViolationException e) {
-			return false;
-		}
+				.orElseThrow(() -> new EntityNotFoundException(
+						"Danh mục không tồn tại với id: " + id));
 	}
 }

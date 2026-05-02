@@ -1,12 +1,19 @@
 package com.be.pilot_project.service.interfaces;
 
-import com.be.pilot_project.entity.Category;
+import com.be.pilot_project.dto.CategoryDTO;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface ICategoryService {
-	Page<Category> searchCategories(String keyword, int page, int size);
-	Category getCategoryById(Integer id);
-	Category createCategory(Category category);
-	Category updateCategory(Integer id, Category category);
-	boolean deleteCategory(Integer id);
+	Page<CategoryDTO> getAll(Pageable pageable);
+	
+	Page<CategoryDTO> searchByName(String keyword, Pageable pageable);
+	
+	CategoryDTO getById(Integer id);
+	
+	CategoryDTO create(CategoryDTO dto);
+	
+	CategoryDTO update(Integer id, CategoryDTO dto);
+	
+	void delete(Integer id);
 }

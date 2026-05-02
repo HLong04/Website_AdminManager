@@ -54,21 +54,21 @@ public class OrderDaoImpl implements OrderDao {
 	
 	private String baseSql() {
 		return """
-			SELECT o.OrderID, o.OrderTime, o.DeliveryProvince, o.DeliveryAddress, o.AcceptTime, o.ShippedTime, o.FinishedTime,
-			       o.DiscountAmount, o.CustomerID, o.BranchID, o.Status, o.VoucherID,
-			       c.CustomerName, c.ContactName, c.Address AS CustomerAddress, c.Phone AS CustomerPhone, c.Email,
-			       b.BranchName,
-			       os.description AS StatusDescription,
-			       od.ProductID, od.Quantity, od.SalePrice,
-			       p.ProductName, p.Photo
-			FROM orders o
-			LEFT JOIN customers c ON c.CustomerID = o.CustomerID
-			LEFT JOIN branches b ON b.BranchID = o.BranchID
-			LEFT JOIN orderstatus os ON os.Status = o.Status
-			LEFT JOIN orderdetails od ON od.OrderID = o.OrderID
-			LEFT JOIN products p ON p.ProductID = od.ProductID
-			WHERE 1 = 1
-			""";
+				SELECT o.OrderID, o.OrderTime, o.DeliveryProvince, o.DeliveryAddress, o.AcceptTime, o.ShippedTime, o.FinishedTime,
+				       o.DiscountAmount, o.CustomerID, o.BranchID, o.Status, o.VoucherID,
+				       c.CustomerName, c.ContactName, c.Address AS CustomerAddress, c.Phone AS CustomerPhone, c.Email,
+				       b.BranchName,
+				       os.description AS StatusDescription,
+				       od.ProductID, od.Quantity, od.SalePrice,
+				       p.ProductName, p.Photo
+				FROM orders o
+				LEFT JOIN customers c ON c.CustomerID = o.CustomerID
+				LEFT JOIN branches b ON b.BranchID = o.BranchID
+				LEFT JOIN orderstatus os ON os.Status = o.Status
+				LEFT JOIN orderdetails od ON od.OrderID = o.OrderID
+				LEFT JOIN products p ON p.ProductID = od.ProductID
+				WHERE 1 = 1
+				""";
 	}
 	
 	private List<OrderDTO> mapOrders(ResultSet rs) throws SQLException {
@@ -89,7 +89,7 @@ public class OrderDaoImpl implements OrderDao {
 				dto.setFinishedTime(toLocalDateTime(rs.getTimestamp("FinishedTime")));
 				dto.setDiscountAmount(rs.getBigDecimal("DiscountAmount"));
 				dto.setCustomerId((Integer) rs.getObject("CustomerID"));
-				dto.setBranchId((Integer) rs.getObject("BranchID"));
+				dto.setBrandId((Integer) rs.getObject("BranchID"));
 				dto.setStatusId((Integer) rs.getObject("Status"));
 				dto.setVoucherId((Integer) rs.getObject("VoucherID"));
 				dto.setOrderDetails(new ArrayList<>());
@@ -108,10 +108,10 @@ public class OrderDaoImpl implements OrderDao {
 				
 				Integer branchId = (Integer) rs.getObject("BranchID");
 				if (branchId != null) {
-					BranchDTO branchDTO = new BranchDTO();
-					branchDTO.setBranchId(branchId);
-					branchDTO.setBranchName(rs.getString("BranchName"));
-					dto.setBranch(branchDTO);
+					BrandDTO brandDTO = new BrandDTO();
+					brandDTO.setBrandId(branchId);
+					brandDTO.setBrandName(rs.getString("BranchName"));
+					dto.setBrandDTO(brandDTO);
 				}
 				
 				Integer status = (Integer) rs.getObject("Status");

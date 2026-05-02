@@ -6,12 +6,13 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
-public interface CustomerMapper {
+public interface CustomerMapper extends BaseMapper<Customer, CustomerDTO> {
 	
+	@Override
 	@Mapping(source = "province.provinceName", target = "provinceName")
-	CustomerDTO toDto(Customer customer);
+	CustomerDTO toDto(Customer entity);
 	
-	@Mapping(source = "provinceName", target = "province.provinceName")
-	@Mapping(target = "password", ignore = true)
-	Customer toEntity(CustomerDTO customerDTO);
+	@Override
+	@Mapping(source = "password", target = "password")
+	Customer toEntity(CustomerDTO dto);
 }
