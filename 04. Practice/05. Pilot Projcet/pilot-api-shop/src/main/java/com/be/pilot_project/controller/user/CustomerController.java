@@ -2,7 +2,6 @@ package com.be.pilot_project.controller.user;
 
 import com.be.pilot_project.dto.CustomerDTO;
 import com.be.pilot_project.service.interfaces.ICustomerService;
-import com.be.pilot_project.utils.FormChangePassword;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,19 +26,7 @@ class CustomerController {
 	 */
 	@PutMapping("/{id}")
 	public ResponseEntity<CustomerDTO> update(
-			@PathVariable Integer id,
-			@RequestBody CustomerDTO dto) {
+			@PathVariable Integer id, @RequestBody CustomerDTO dto) {
 		return ResponseEntity.ok(customerService.update(id, dto));
-	}
-	
-	/**
-	 * Đổi mật khẩu
-	 */
-	@PatchMapping("/{id}/change-password")
-	public ResponseEntity<Void> changePassword(
-			@PathVariable Integer id,
-			@RequestBody FormChangePassword form) {
-		customerService.changePassword(id, form);
-		return ResponseEntity.ok().build();
 	}
 }

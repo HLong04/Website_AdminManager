@@ -11,9 +11,13 @@ public interface IOrderService {
 	// Đọc
 	Page<OrderDTO> getAll(Pageable pageable);
 	
-	Page<OrderDTO> search(String keyword, Integer customerId, Integer status,
-						  LocalDateTime fromDate, LocalDateTime toDate,
-						  Pageable pageable);
+	Page<OrderDTO> search(
+			String keyword,
+			Integer customerId,
+			Integer status,
+			LocalDateTime fromDate,
+			LocalDateTime toDate,
+			Pageable pageable);
 	
 	OrderDTO getById(Integer id);
 	
@@ -22,9 +26,8 @@ public interface IOrderService {
 	List<OrderDTO> getByCustomer(Integer customerId);
 	
 	// Nghiệp vụ tạo/hủy
-	OrderDTO createFromCart(Integer customerId,
-							String deliveryProvince, String deliveryAddress,
-							String voucherCode);
+	OrderDTO createFromCart(
+			Integer customerId, String deliveryProvince, String deliveryAddress, String voucherCode);
 	
 	OrderDTO cancel(Integer orderId);
 	

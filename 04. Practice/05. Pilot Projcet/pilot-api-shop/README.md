@@ -1,129 +1,221 @@
-# PLAN PROJECT
+# 🚀 PROJECT PLAN
 
-## Day 1
+---
 
-### Các công cụ hỗ trợ:
+## 📅 Day 1 — Setup & Planning
 
-#### BE
+### 🔧 Tech Stack
 
-- Java version 21
-- framework:
-    - Lombok
-- RESTful API
+#### Backend (BE)
 
-#### FE
+* Java 21
+* Spring Boot
+* Lombok
+* RESTful API
 
-- ReactJS
-- framework:
-    - Boostrap 5
+#### Frontend (FE)
 
-### Lên plan api and db.
+* React
+* Bootstrap 5
 
-* Plan API:
+---
 
-## 1. Phân hệ PUBLIC & AUTH (Dùng chung, không cần đăng nhập)
+### 📌 API Design
 
-    Phương thức,Endpoint,Chức năng (Mô tả)
-    POST,/api/auth/login,Đăng nhập (Customer/Employee). Trả về JWT Token.
-    POST,/api/auth/register,Khách hàng đăng ký tài khoản mới.
-    POST,/api/auth/refresh,(Mới) Xin cấp lại JWT Token mới khi token cũ hết hạn.
-    GET,/api/products,"Lấy danh sách sản phẩm."
-    GET,/api/products/{id},Xem chi tiết 1 sản phẩm.
-    GET,/api/categories,Lấy danh sách danh mục.
-    GET,/api/provinces,Lấy danh sách Tỉnh/Thành phố.
+#### 1. Public & Auth (Không cần đăng nhập)
 
-## 2. Phân hệ ADMIN (Yêu cầu JWT Token & Quyền Admin/Employee)
+| Method | Endpoint             | Description            |
+| ------ | -------------------- | ---------------------- |
+| POST   | `/api/auth/login`    | Đăng nhập → trả về JWT |
+| POST   | `/api/auth/register` | Đăng ký user           |
+| POST   | `/api/auth/refresh`  | Refresh token          |
+| GET    | `/api/products`      | Danh sách sản phẩm     |
+| GET    | `/api/products/{id}` | Chi tiết sản phẩm      |
+| GET    | `/api/categories`    | Danh mục               |
+| GET    | `/api/provinces`     | Tỉnh/Thành             |
 
-    Phương thức,Endpoint,Chức năng (Mô tả)
-    GET,/api/admin/profile,Lấy thông tin cá nhân của Employee.
-    PUT,/api/admin/profile,Cập nhật thông tin cá nhân.
-    PATCH,/api/admin/profile/password,(Tối ưu) Đổi mật khẩu.
-    GET / POST,/api/admin/employees,Lấy danh sách / Thêm mới Nhân viên.
-    PUT / DELETE,/api/admin/employees/{id},Cập nhật / Xóa Nhân viên.
-    GET / POST,/api/admin/customers,Lấy danh sách / Thêm mới Khách hàng.
-    PATCH,/api/admin/customers/{id}/lock,(Sửa PUT thành PATCH) Khóa tài khoản khách hàng.
-    PATCH,/api/admin/customers/{id}/unlock,(Mới) Mở khóa tài khoản khách hàng.
-    GET / POST,/api/admin/brands,Lấy danh sách / Thêm mới Thương hiệu.
-    PUT / DELETE,/api/admin/brands/{id},Cập nhật / Xóa Thương hiệu.
+---
 
-## Nhóm Quản lý Kho & Sản phẩm
+#### 2. Admin (Yêu cầu JWT + Role)
 
-    Phương thức,Endpoint,Chức năng (Mô tả)
-    GET / POST,/api/admin/categories,Quản lý Danh mục (CRUD).
-    GET / POST,/api/admin/suppliers,Quản lý Nhà cung cấp (CRUD).
-    GET / POST,/api/admin/products,Lấy danh sách / Thêm mới Sản phẩm.
-    PUT / DELETE,/api/admin/products/{id},Cập nhật / Xóa Sản phẩm.
-    GET / POST,/api/admin/products/{id}/photos,Xem / Thêm ảnh gallery cho 1 sản phẩm.
-    DELETE,/api/admin/product-photos/{photoId},Xóa 1 bức ảnh cụ thể.
-    GET / POST,/api/admin/products/{id}/attributes,Xem / Thêm thuộc tính cho sản phẩm.
-    PUT / DELETE,/api/admin/product-attributes/{attrId},Sửa / Xóa 1 thuộc tính.
+##### 👤 Profile
 
-## Nhóm Quản lý Đơn hàng & Khuyến mãi
+| Method | Endpoint                      | Description  |
+| ------ | ----------------------------- | ------------ |
+| GET    | `/api/admin/profile`          | Xem info     |
+| PUT    | `/api/admin/profile`          | Update info  |
+| PATCH  | `/api/admin/profile/password` | Đổi password |
 
-    Phương thức,Endpoint,Chức năng (Mô tả)
-    GET,/api/admin/orders,Lấy danh sách đơn hàng.
-    GET,/api/admin/orders/{id},Xem chi tiết 1 đơn hàng.
-    PATCH,/api/admin/orders/{id}/status,Cập nhật trạng thái đơn hàng.
-    GET / POST,/api/admin/vouchers,Quản lý Mã giảm giá (CRUD).
-    GET / POST,/api/admin/shippers,Quản lý Đơn vị vận chuyển (CRUD).
+##### 👥 Employee & Customer
 
-## 3. Phân hệ USER (Yêu cầu JWT Token của Customer)
+| Method       | Endpoint                           | Description     |
+| ------------ | ---------------------------------- | --------------- |
+| GET / POST   | `/api/admin/employees`             | List / Create   |
+| PUT / DELETE | `/api/admin/employees/{id}`        | Update / Delete |
+| GET / POST   | `/api/admin/customers`             | List / Create   |
+| PATCH        | `/api/admin/customers/{id}/lock`   | Lock            |
+| PATCH        | `/api/admin/customers/{id}/unlock` | Unlock          |
 
-    Phương thức,Endpoint,Chức năng (Mô tả)
-    GET,/api/user/profile,Xem hồ sơ cá nhân.
-    PUT,/api/user/profile,"Cập nhật thông tin (Địa chỉ, SDT)."
-    PATCH,/api/user/profile/password,(Tối ưu) Đổi mật khẩu.
-    GET,/api/user/cart,Lấy giỏ hàng của user hiện tại.
-    POST,/api/user/cart/items,Thêm 1 sản phẩm vào giỏ hàng.
-    PUT,/api/user/cart/items/{productId},Cập nhật số lượng của 1 sản phẩm trong giỏ.
-    DELETE,/api/user/cart/items/{productId},Xóa 1 sản phẩm khỏi giỏ hàng.
-    DELETE,/api/user/cart,(Mới) Xóa sạch giỏ hàng.
-    POST,/api/user/orders,Chốt đơn (Checkout).
-    GET,/api/user/orders,Xem lịch sử đơn hàng của bản thân.
-    GET,/api/user/orders/{id},Xem chi tiết 1 đơn hàng đã đặt.
+##### 🏷️ Brand
 
-* Database: DBShop...
-    - Customer
-    - Employee
-    - Product
-    - ProductPhoto
-    - ProductAttribute
-    - Brand
-    - Category
-    - Order
-    - OrderDetail
-    - OrderStatus
-    - Cart
-    - CartItem
-    - Voucher
-    - Province
-    - Shipper
-    - Supplier
+| Method       | Endpoint                 | Description     |
+| ------------ | ------------------------ | --------------- |
+| GET / POST   | `/api/admin/brands`      | List / Create   |
+| PUT / DELETE | `/api/admin/brands/{id}` | Update / Delete |
 
-## Day 2: Hoàn thành CRUD Category, Customer, Supplier, Shipper, VouCher
+---
 
-- Tích hợp MapStruct để tự động ánh xạ dữ liệu (Mapping) giữa Entity và DTO.
-- Xây dựng BaseMapper dùng chung để tối ưu code tái sử dụng.
-- Áp dụng Java Record để thiết kế DTO siêu gọn, kết hợp Validation (@NotBlank, @Email, @Min,...).
-- Tạo file AppConstants quản lý hằng số (phân trang, sắp xếp) tránh lỗi Magic Strings.
-- Fix triệt để lỗi Hibernate tự động đẻ thêm cột (Cấu hình ddl-auto=none và PhysicalNamingStrategyStandardImpl).
-- Cấu hình SecurityConfigmcơ bản (Tích hợp BCrypt & Tắt chặn CSRF).
+### 📦 Product & Inventory
 
-## Day 3: Cấu trúc Database & Hoàn thiện các Controller Vệ tinh (Customer, Employee, Product...)
+| Method       | Endpoint                   | Description     |
+| ------------ | -------------------------- | --------------- |
+| GET / POST   | `/api/admin/categories`    | CRUD Category   |
+| GET / POST   | `/api/admin/suppliers`     | CRUD Supplier   |
+| GET / POST   | `/api/admin/products`      | List / Create   |
+| PUT / DELETE | `/api/admin/products/{id}` | Update / Delete |
 
-- Chuẩn hóa RESTful API: Xây dựng thành công bộ Form chuẩn cho các Controller (SupplierController, CategoryController,
-  VoucherController, CartController) với đầy đủ các tiêu chuẩn:
-- Phân trang chuẩn (Pageable, PageRequest).
-- Trả về đúng HTTP Status Code (201 CREATED, 204 NO CONTENT, 200 OK).
-- Bảo mật & Phân quyền (Security): Tích hợp cứng cáp @PreAuthorize để phân tách quyền hạn rõ ràng (ADMIN được
-  Thêm/Sửa/Xóa, EMPLOYEE chỉ được Xem/Tìm kiếm). Tách biệt rõ ràng API của Admin và User (đặc biệt ở module Voucher và
-  Cart) để phục vụ UI Frontend.
-- Tái cấu trúc Database (Refactoring):
-    + Xử lý thành công pha nhầm lẫn nghiệp vụ: Refactor toàn diện từ Branch (Chi nhánh) sang Brand (Thương hiệu) xuyên
-      suốt từ Entity, DTO, Mapper, Service đến Controller.
-    + Chốt phương án thiết kế kho: Lựa chọn mô hình Shop 1 kho tập trung, loại bỏ bảng ProductStock dư thừa và tích hợp
-      trực tiếp cột stockQuantity vào bảng Product.
+##### 📷 Product Media
 
-## Day 4: Clean Code, Fix Configuration, Tối ưu hóa hệ thống & Update API
+| Method     | Endpoint                              | Description  |
+| ---------- | ------------------------------------- | ------------ |
+| GET / POST | `/api/admin/products/{id}/photos`     | Gallery      |
+| DELETE     | `/api/admin/product-photos/{photoId}` | Delete photo |
 
-## Days 5: Security and jwt (Jave web token)
+##### ⚙️ Product Attributes
+
+| Method       | Endpoint                                 | Description     |
+| ------------ | ---------------------------------------- | --------------- |
+| GET / POST   | `/api/admin/products/{id}/attributes`    | Attributes      |
+| PUT / DELETE | `/api/admin/product-attributes/{attrId}` | Update / Delete |
+
+---
+
+### 🧾 Order & Promotion
+
+| Method     | Endpoint                        | Description   |
+| ---------- | ------------------------------- | ------------- |
+| GET        | `/api/admin/orders`             | List orders   |
+| GET        | `/api/admin/orders/{id}`        | Order detail  |
+| PATCH      | `/api/admin/orders/{id}/status` | Update status |
+| GET / POST | `/api/admin/vouchers`           | CRUD Voucher  |
+| GET / POST | `/api/admin/shippers`           | CRUD Shipper  |
+
+---
+
+#### 3. User (Customer)
+
+| Method | Endpoint                     | Description     |
+| ------ | ---------------------------- | --------------- |
+| GET    | `/api/user/profile`          | Profile         |
+| PUT    | `/api/user/profile`          | Update          |
+| PATCH  | `/api/user/profile/password` | Change password |
+
+##### 🛒 Cart
+
+| Method | Endpoint                           | Description     |
+| ------ | ---------------------------------- | --------------- |
+| GET    | `/api/user/cart`                   | Get cart        |
+| POST   | `/api/user/cart/items`             | Add item        |
+| PUT    | `/api/user/cart/items/{productId}` | Update quantity |
+| DELETE | `/api/user/cart/items/{productId}` | Remove item     |
+| DELETE | `/api/user/cart`                   | Clear cart      |
+
+##### 📦 Orders
+
+| Method | Endpoint                | Description   |
+| ------ | ----------------------- | ------------- |
+| POST   | `/api/user/orders`      | Checkout      |
+| GET    | `/api/user/orders`      | Order history |
+| GET    | `/api/user/orders/{id}` | Order detail  |
+
+---
+
+### 🗄️ Database
+
+* Customer
+* Employee
+* Product
+* ProductPhoto
+* ProductAttribute
+* Brand
+* Category
+* Order
+* OrderDetail
+* OrderStatus
+* Cart
+* CartItem
+* Voucher
+* Province
+* Shipper
+* Supplier
+
+---
+
+## 📅 Day 2 — Core CRUD + Optimization
+
+* CRUD:
+
+  * Category, Customer, Supplier, Shipper, Voucher
+* Mapping:
+
+  * MapStruct + BaseMapper
+* DTO:
+
+  * Java Record + Validation
+* Constants:
+
+  * AppConstants (pagination, sorting)
+* Fix Hibernate config:
+
+  * `ddl-auto=none`
+  * Naming strategy chuẩn
+* Security:
+
+  * Basic config + BCrypt + disable CSRF
+
+---
+
+## 📅 Day 3 — Controller & Database Refactor
+
+### 🔹 RESTful chuẩn
+
+* Pagination (`Pageable`)
+* HTTP Status chuẩn:
+
+  * 200, 201, 204
+
+### 🔐 Security
+
+* `@PreAuthorize`:
+
+  * ADMIN: full quyền
+  * EMPLOYEE: read-only
+
+### 🔄 Refactor DB
+
+* Branch → Brand (fix toàn hệ thống)
+* Bỏ `ProductStock` → dùng `stockQuantity`
+
+---
+
+## 📅 Day 4 — Clean Code & Optimization
+
+* Refactor code
+* Fix config
+* Optimize system
+
+---
+
+## 📅 Day 5 — Security & JWT
+
+* Login + JWT
+* Logout + revoke token
+* Role-based authorization
+
+---
+
+## 📅 Day 6 — UI Design
+
+* Thiết kế giao diện
+* Kết nối API
+

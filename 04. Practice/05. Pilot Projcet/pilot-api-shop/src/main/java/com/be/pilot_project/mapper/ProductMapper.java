@@ -5,7 +5,9 @@ import com.be.pilot_project.entity.Product;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-@Mapper(componentModel = "spring", uses = {ProductPhotoMapper.class, ProductAttributeMapper.class})
+@Mapper(
+		componentModel = "spring",
+		uses = {ProductPhotoMapper.class, ProductAttributeMapper.class})
 public interface ProductMapper {
 	
 	@Mapping(source = "category.categoryID", target = "categoryId")

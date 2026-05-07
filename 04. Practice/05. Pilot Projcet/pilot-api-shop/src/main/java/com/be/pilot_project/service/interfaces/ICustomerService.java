@@ -1,7 +1,6 @@
 package com.be.pilot_project.service.interfaces;
 
 import com.be.pilot_project.dto.CustomerDTO;
-import com.be.pilot_project.utils.FormChangePassword;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -25,6 +24,4 @@ public interface ICustomerService {
 	void lockAccount(Integer id);
 	
 	void unlockAccount(Integer id);
-	
-	void changePassword(Integer id, FormChangePassword form);
 }

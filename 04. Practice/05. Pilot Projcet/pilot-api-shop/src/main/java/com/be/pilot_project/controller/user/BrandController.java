@@ -1,13 +1,8 @@
 package com.be.pilot_project.controller.user;
 
 import com.be.pilot_project.dto.BrandDTO;
-import com.be.pilot_project.dto.CategoryDTO;
-import com.be.pilot_project.dto.CustomerDTO;
 import com.be.pilot_project.service.interfaces.IBrandService;
-import com.be.pilot_project.service.interfaces.ICategoryService;
-import com.be.pilot_project.service.interfaces.ICustomerService;
 import com.be.pilot_project.utils.AppConstants;
-import com.be.pilot_project.utils.FormChangePassword;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;

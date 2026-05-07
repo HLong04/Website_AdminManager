@@ -12,7 +12,6 @@ import java.util.Optional;
 
 @Repository
 public interface VoucherRepository extends JpaRepository<Voucher, Integer> {
-	
 	// 1. Tìm mã Voucher
 	Optional<Voucher> findByVoucherCode(String voucherCode);
 	

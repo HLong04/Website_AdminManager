@@ -1,7 +1,6 @@
 package com.be.pilot_project.service.interfaces;
 
 import com.be.pilot_project.dto.EmployeeDTO;
-import com.be.pilot_project.utils.FormChangePassword;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -24,5 +23,5 @@ public interface IEmployeeService {
 	
 	void unlockAccount(Integer id);
 	
-	void changePassword(Integer id, FormChangePassword form);
+	void changeRole(Integer id, String role);
 }

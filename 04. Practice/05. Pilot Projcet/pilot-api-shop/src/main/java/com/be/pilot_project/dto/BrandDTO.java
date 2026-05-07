@@ -16,4 +16,5 @@ public class BrandDTO {
 	private String address;
 	private String phone;
 	private Boolean isActive = true;
+	private boolean canDelete;
 }

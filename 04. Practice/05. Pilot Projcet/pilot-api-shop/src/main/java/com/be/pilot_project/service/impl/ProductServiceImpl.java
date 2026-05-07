@@ -37,16 +37,21 @@ public class ProductServiceImpl implements IProductService {
 	@Override
 	@Transactional(readOnly = true)
 	public Page<ProductDTO> getAll(Pageable pageable) {
-		return productRepository.findAll(pageable)
-				.map(productMapper::toDto);
+		return productRepository.findAll(pageable).map(productMapper::toDto);
 	}
 	
 	@Override
 	@Transactional(readOnly = true)
-	public Page<ProductDTO> search(String keyword, Integer categoryId, Integer supplierId,
-								   BigDecimal minPrice, BigDecimal maxPrice,
-								   Boolean isSelling, Pageable pageable) {
-		return productRepository.searchProductsWithFilters(
+	public Page<ProductDTO> search(
+			String keyword,
+			Integer categoryId,
+			Integer supplierId,
+			BigDecimal minPrice,
+			BigDecimal maxPrice,
+			Boolean isSelling,
+			Pageable pageable) {
+		return productRepository
+				.searchProductsWithFilters(
 						keyword, categoryId, supplierId, minPrice, maxPrice, isSelling, pageable)
 				.map(productMapper::toDto);
 	}
@@ -60,14 +65,14 @@ public class ProductServiceImpl implements IProductService {
 	@Override
 	@Transactional(readOnly = true)
 	public ProductDTO getDetail(Integer id) {
-		Product product = productRepository.findByIdWithDetails(id)
-				.orElseThrow(() -> new EntityNotFoundException(
-						"Sản phẩm không tồn tại với id: " + id));
+		Product product =
+				productRepository
+						.findByIdWithDetails(id)
+						.orElseThrow(() -> new EntityNotFoundException("Sản phẩm không tồn tại với id: " + id));
 		return productMapper.toDto(product);
 	}
 	
 	// CRUD SẢN PHẨM
-	
 	@Override
 	public ProductDTO create(ProductDTO dto) {
 		Product product = productMapper.toEntity(dto);
@@ -118,7 +123,6 @@ public class ProductServiceImpl implements IProductService {
 	}
 	
 	// PHOTOS
-	
 	@Override
 	public ProductPhotoDTO addPhoto(Integer productId, ProductPhotoDTO dto) {
 		Product product = findOrThrow(productId);
@@ -140,15 +144,15 @@ public class ProductServiceImpl implements IProductService {
 	
 	@Override
 	public void togglePhotoVisibility(Long photoId) {
-		ProductPhoto photo = productPhotoRepository.findById(photoId)
-				.orElseThrow(() -> new EntityNotFoundException(
-						"Ảnh không tồn tại với id: " + photoId));
+		ProductPhoto photo =
+				productPhotoRepository
+						.findById(photoId)
+						.orElseThrow(() -> new EntityNotFoundException("Ảnh không tồn tại với id: " + photoId));
 		photo.setIsHidden(!photo.getIsHidden());
 		productPhotoRepository.save(photo);
 	}
 	
 	// ATTRIBUTES
-	
 	@Override
 	public ProductAttributeDTO addAttribute(Integer productId, ProductAttributeDTO dto) {
 		Product product = findOrThrow(productId);
@@ -161,9 +165,12 @@ public class ProductServiceImpl implements IProductService {
 	
 	@Override
 	public ProductAttributeDTO updateAttribute(Long attributeId, ProductAttributeDTO dto) {
-		ProductAttribute attribute = productAttributeRepository.findById(attributeId)
-				.orElseThrow(() -> new EntityNotFoundException(
-						"Attribute không tồn tại với id: " + attributeId));
+		ProductAttribute attribute =
+				productAttributeRepository
+						.findById(attributeId)
+						.orElseThrow(
+								() ->
+										new EntityNotFoundException("Attribute không tồn tại với id: " + attributeId));
 		
 		attribute.setAttributeName(dto.getAttributeName());
 		attribute.setAttributeValue(dto.getAttributeValue());
@@ -180,25 +187,24 @@ public class ProductServiceImpl implements IProductService {
 		productAttributeRepository.deleteById(attributeId);
 	}
 	
-	// =========================================================================
 	// HELPER
-	// =========================================================================
-	
 	private Product findOrThrow(Integer id) {
-		return productRepository.findById(id)
-				.orElseThrow(() -> new EntityNotFoundException(
-						"Sản phẩm không tồn tại với id: " + id));
+		return productRepository
+				.findById(id)
+				.orElseThrow(() -> new EntityNotFoundException("Sản phẩm không tồn tại với id: " + id));
 	}
 	
 	private Category findCategoryOrThrow(Integer categoryId) {
-		return categoryRepository.findById(categoryId)
-				.orElseThrow(() -> new EntityNotFoundException(
-						"Danh mục không tồn tại với id: " + categoryId));
+		return categoryRepository
+				.findById(categoryId)
+				.orElseThrow(
+						() -> new EntityNotFoundException("Danh mục không tồn tại với id: " + categoryId));
 	}
 	
 	private Supplier findSupplierOrThrow(Integer supplierId) {
-		return supplierRepository.findById(supplierId)
-				.orElseThrow(() -> new EntityNotFoundException(
-						"Nhà cung cấp không tồn tại với id: " + supplierId));
+		return supplierRepository
+				.findById(supplierId)
+				.orElseThrow(
+						() -> new EntityNotFoundException("Nhà cung cấp không tồn tại với id: " + supplierId));
 	}
 }

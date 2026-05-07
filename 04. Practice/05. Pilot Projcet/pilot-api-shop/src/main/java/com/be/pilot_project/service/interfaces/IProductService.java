@@ -12,9 +12,14 @@ public interface IProductService {
 	// Đọc
 	Page<ProductDTO> getAll(Pageable pageable);
 	
-	Page<ProductDTO> search(String keyword, Integer categoryId, Integer supplierId,
-							BigDecimal minPrice, BigDecimal maxPrice,
-							Boolean isSelling, Pageable pageable);
+	Page<ProductDTO> search(
+			String keyword,
+			Integer categoryId,
+			Integer supplierId,
+			BigDecimal minPrice,
+			BigDecimal maxPrice,
+			Boolean isSelling,
+			Pageable pageable);
 	
 	ProductDTO getById(Integer id);
 	

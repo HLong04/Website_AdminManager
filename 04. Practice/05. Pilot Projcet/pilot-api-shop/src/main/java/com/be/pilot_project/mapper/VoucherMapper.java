@@ -5,5 +5,5 @@ import com.be.pilot_project.entity.Voucher;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
-public interface VoucherMapper extends BaseMapper<Voucher, VoucherDTO>{
+public interface VoucherMapper extends BaseMapper<Voucher, VoucherDTO> {
 }

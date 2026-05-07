@@ -12,12 +12,11 @@ import java.util.Optional;
 
 @Repository
 public interface SupplierRepository extends JpaRepository<Supplier, Integer> {
-	Optional<Supplier> findByEmail(String email);
-	
 	@Query("SELECT s FROM Supplier s WHERE s.supplierName LIKE %:keyword%")
 	Page<Supplier> searchBySupplierNamePage(@Param("keyword") String keyword, Pageable pageable);
 	
-	@Query("SELECT CASE WHEN COUNT(s) > 0 THEN true ELSE false END " +
-			"FROM Supplier s WHERE s.email = :email AND (:id = 0 OR s.supplierID != :id)")
+	@Query(
+			"SELECT CASE WHEN COUNT(s) > 0 THEN true ELSE false END "
+			+ "FROM Supplier s WHERE s.email = :email AND (:id = 0 OR s.supplierID != :id)")
 	boolean checkEmailExist(@Param("email") String email, @Param("id") Integer id);
 }

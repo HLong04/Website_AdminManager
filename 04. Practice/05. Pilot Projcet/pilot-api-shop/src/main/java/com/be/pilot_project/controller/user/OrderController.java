@@ -54,8 +54,9 @@ public class OrderController {
 			@RequestParam String deliveryAddress,
 			@RequestParam(required = false) String voucherCode) {
 		return ResponseEntity.status(HttpStatus.CREATED)
-				.body(orderService.createFromCart(
-						customerId, deliveryProvince, deliveryAddress, voucherCode));
+				.body(
+						orderService.createFromCart(
+								customerId, deliveryProvince, deliveryAddress, voucherCode));
 	}
 	
 	/**

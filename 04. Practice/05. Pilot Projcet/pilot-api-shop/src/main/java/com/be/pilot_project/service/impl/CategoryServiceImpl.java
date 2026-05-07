@@ -23,14 +23,14 @@ public class CategoryServiceImpl implements ICategoryService {
 	@Override
 	@Transactional(readOnly = true)
 	public Page<CategoryDTO> getAll(Pageable pageable) {
-		return categoryRepository.findAll(pageable)
-				.map(categoryMapper::toDto);
+		return categoryRepository.findAll(pageable).map(categoryMapper::toDto);
 	}
 	
 	@Override
 	@Transactional(readOnly = true)
 	public Page<CategoryDTO> searchByName(String keyword, Pageable pageable) {
-		return categoryRepository.searchByCategoryNamePage(keyword, pageable)
+		return categoryRepository
+				.searchByCategoryNamePage(keyword, pageable)
 				.map(categoryMapper::toDto);
 	}
 	
@@ -42,9 +42,7 @@ public class CategoryServiceImpl implements ICategoryService {
 	
 	@Override
 	public CategoryDTO create(CategoryDTO dto) {
-		return categoryMapper.toDto(
-				categoryRepository.save(categoryMapper.toEntity(dto))
-		);
+		return categoryMapper.toDto(categoryRepository.save(categoryMapper.toEntity(dto)));
 	}
 	
 	@Override
@@ -61,8 +59,8 @@ public class CategoryServiceImpl implements ICategoryService {
 	}
 	
 	private Category findOrThrow(Integer id) {
-		return categoryRepository.findById(id)
-				.orElseThrow(() -> new EntityNotFoundException(
-						"Danh mục không tồn tại với id: " + id));
+		return categoryRepository
+				.findById(id)
+				.orElseThrow(() -> new EntityNotFoundException("Danh mục không tồn tại với id: " + id));
 	}
 }

@@ -5,7 +5,9 @@ import com.be.pilot_project.entity.Order;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-@Mapper(componentModel = "spring", uses = {OrderDetailMapper.class})
+@Mapper(
+		componentModel = "spring",
+		uses = {OrderDetailMapper.class})
 public interface OrderMapper {
 	@Mapping(source = "customer.customerID", target = "customerId")
 	@Mapping(source = "brand.brandID", target = "brandId")

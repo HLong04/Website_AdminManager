@@ -25,5 +25,5 @@ public interface IVoucherService {
 	
 	void deactivate(Integer id);
 	
-	VoucherDTO apply(String code); // dùng khi khách áp mã ở checkout
+	VoucherDTO apply(String code);
 }

@@ -10,7 +10,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ShipperRepository extends JpaRepository<Shipper, Integer> {
-	
 	@Query("SELECT s FROM Shipper s WHERE s.shipperName LIKE %:keyword%")
 	Page<Shipper> searchByShipperNamePage(@Param("keyword") String keyword, Pageable pageable);
 }

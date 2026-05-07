@@ -1,7 +1,10 @@
 package com.be.pilot_project.entity;
 
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -55,6 +58,6 @@ public class Product {
 	@JoinColumn(name = "BrandID")
 	private Brand brand;
 	
-	@Column(name = "StockQuantity", nullable = false)   // thêm
+	@Column(name = "StockQuantity", nullable = false) // thêm
 	private Integer stockQuantity = 0;
 }

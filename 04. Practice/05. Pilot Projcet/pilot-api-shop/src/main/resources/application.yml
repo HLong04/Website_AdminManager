@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: pilot-api-shop
+  datasource:
+    url: jdbc:mysql://localhost:3306/db_managementshop?allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: admin
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+
+server:
+  port: 8080
+
+jwt:
+  secret: 2LDiGsCKcCrM1462spJxz9vsUVL27an7MXQkrTCz0mDwy7KBrb9mYuoQx121ITbH

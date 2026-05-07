@@ -26,22 +26,19 @@ public class VoucherServiceImpl implements IVoucherService {
 	@Override
 	@Transactional(readOnly = true)
 	public Page<VoucherDTO> getAll(Pageable pageable) {
-		return voucherRepository.findAll(pageable)
-				.map(voucherMapper::toDto);
+		return voucherRepository.findAll(pageable).map(voucherMapper::toDto);
 	}
 	
 	@Override
 	@Transactional(readOnly = true)
 	public Page<VoucherDTO> getActive(Pageable pageable) {
-		return voucherRepository.findByIsActiveTrue(pageable)
-				.map(voucherMapper::toDto);
+		return voucherRepository.findByIsActiveTrue(pageable).map(voucherMapper::toDto);
 	}
 	
 	@Override
 	@Transactional(readOnly = true)
 	public Page<VoucherDTO> searchByCode(String keyword, Pageable pageable) {
-		return voucherRepository.searchByVoucherCodePage(keyword, pageable)
-				.map(voucherMapper::toDto);
+		return voucherRepository.searchByVoucherCodePage(keyword, pageable).map(voucherMapper::toDto);
 	}
 	
 	@Override
@@ -54,10 +51,9 @@ public class VoucherServiceImpl implements IVoucherService {
 	@Transactional(readOnly = true)
 	public VoucherDTO getByCode(String code) {
 		return voucherMapper.toDto(
-				voucherRepository.findByVoucherCode(code)
-						.orElseThrow(() -> new EntityNotFoundException(
-								"Voucher không tồn tại: " + code))
-		);
+				voucherRepository
+						.findByVoucherCode(code)
+						.orElseThrow(() -> new EntityNotFoundException("Voucher không tồn tại: " + code)));
 	}
 	
 	@Override
@@ -81,13 +77,15 @@ public class VoucherServiceImpl implements IVoucherService {
 		Voucher voucher = findOrThrow(id);
 		
 		// Kiểm tra trùng code với voucher khác
-		voucherRepository.findByVoucherCode(dto.getVoucherCode())
-				.ifPresent(existing -> {
-					if (!existing.getVoucherID().equals(id)) {
-						throw new IllegalArgumentException(
-								"Mã voucher đã tồn tại: " + dto.getVoucherCode());
-					}
-				});
+		voucherRepository
+				.findByVoucherCode(dto.getVoucherCode())
+				.ifPresent(
+						existing -> {
+							if (!existing.getVoucherID().equals(id)) {
+								throw new IllegalArgumentException(
+										"Mã voucher đã tồn tại: " + dto.getVoucherCode());
+							}
+						});
 		
 		validateVoucher(dto);
 		voucherMapper.updateEntity(dto, voucher);
@@ -116,9 +114,10 @@ public class VoucherServiceImpl implements IVoucherService {
 	
 	@Override
 	public VoucherDTO apply(String code) {
-		Voucher voucher = voucherRepository.findByVoucherCode(code)
-				.orElseThrow(() -> new EntityNotFoundException(
-						"Mã voucher không tồn tại: " + code));
+		Voucher voucher =
+				voucherRepository
+						.findByVoucherCode(code)
+						.orElseThrow(() -> new EntityNotFoundException("Mã voucher không tồn tại: " + code));
 		
 		// Kiểm tra còn hiệu lực không
 		if (!voucher.getIsActive()) {
@@ -147,10 +146,10 @@ public class VoucherServiceImpl implements IVoucherService {
 	
 	private void validateVoucher(VoucherDTO dto) {
 		// Phải có ít nhất 1 trong 2: discountPercent hoặc discountAmount
-		boolean hasPercent = dto.getDiscountPercent() != null
-				&& dto.getDiscountPercent().compareTo(BigDecimal.ZERO) > 0;
-		boolean hasAmount = dto.getDiscountAmount() != null
-				&& dto.getDiscountAmount().compareTo(BigDecimal.ZERO) > 0;
+		boolean hasPercent =
+				dto.getDiscountPercent() != null && dto.getDiscountPercent().compareTo(BigDecimal.ZERO) > 0;
+		boolean hasAmount =
+				dto.getDiscountAmount() != null && dto.getDiscountAmount().compareTo(BigDecimal.ZERO) > 0;
 		
 		if (!hasPercent && !hasAmount) {
 			throw new IllegalArgumentException(
@@ -164,8 +163,8 @@ public class VoucherServiceImpl implements IVoucherService {
 	}
 	
 	private Voucher findOrThrow(Integer id) {
-		return voucherRepository.findById(id)
-				.orElseThrow(() -> new EntityNotFoundException(
-						"Voucher không tồn tại với id: " + id));
+		return voucherRepository
+				.findById(id)
+				.orElseThrow(() -> new EntityNotFoundException("Voucher không tồn tại với id: " + id));
 	}
 }

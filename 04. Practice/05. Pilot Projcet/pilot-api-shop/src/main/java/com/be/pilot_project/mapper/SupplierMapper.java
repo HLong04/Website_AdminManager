@@ -5,5 +5,5 @@ import com.be.pilot_project.entity.Supplier;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
-public interface SupplierMapper extends BaseMapper<Supplier, SupplierDTO>{
+public interface SupplierMapper extends BaseMapper<Supplier, SupplierDTO> {
 }

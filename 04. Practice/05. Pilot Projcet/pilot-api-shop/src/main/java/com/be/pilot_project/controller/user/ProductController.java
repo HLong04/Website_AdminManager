@@ -54,8 +54,8 @@ public class ProductController {
 			@RequestParam(defaultValue = AppConstants.DEFAULT_PAGE_NUMBER) int page,
 			@RequestParam(defaultValue = AppConstants.DEFAULT_PAGE_SIZE) int size) {
 		Pageable pageable = PageRequest.of(page - 1, size);
-		return ResponseEntity.ok(productService.search(
-				keyword, categoryId, null, minPrice, maxPrice, true, pageable));
+		return ResponseEntity.ok(
+				productService.search(keyword, categoryId, null, minPrice, maxPrice, true, pageable));
 	}
 	
 	/**

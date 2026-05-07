@@ -4,7 +4,6 @@ import com.be.pilot_project.dto.BrandDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-
 public interface IBrandService {
 	Page<BrandDTO> getAll(Pageable pageable);
 	
@@ -17,4 +16,6 @@ public interface IBrandService {
 	void activate(Integer id);
 	
 	void deactivate(Integer id);
+	
+	void delete(Integer id);
 }

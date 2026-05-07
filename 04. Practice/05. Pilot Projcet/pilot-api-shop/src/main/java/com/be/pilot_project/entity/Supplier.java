@@ -24,7 +24,6 @@ public class Supplier {
 	@Column(name = "SupplierName", nullable = false)
 	private String supplierName;
 	
-
 	@Column(name = "ContactName", nullable = false)
 	private String contactName;
 	

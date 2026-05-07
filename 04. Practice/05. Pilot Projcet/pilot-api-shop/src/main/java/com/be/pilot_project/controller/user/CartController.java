@@ -14,8 +14,8 @@ public class CartController {
 	private final ICartService cartService;
 	
 	/**
-	 * Lấy thông tin giỏ hàng của khách hàng.
-	 * Nếu khách hàng chưa có giỏ hàng, hệ thống sẽ tự động tạo mới (nhờ logic ở Service).
+	 * Lấy thông tin giỏ hàng của khách hàng. Nếu khách hàng chưa có giỏ hàng, hệ thống sẽ tự động tạo
+	 * mới (nhờ logic ở Service).
 	 *
 	 * @param customerId ID của khách hàng
 	 * @return CartDTO thông tin giỏ hàng và danh sách sản phẩm, kèm tổng tiền
@@ -66,8 +66,7 @@ public class CartController {
 	 */
 	@DeleteMapping("/{customerId}/items/{productId}")
 	public ResponseEntity<CartDTO> removeItem(
-			@PathVariable Integer customerId,
-			@PathVariable Integer productId) {
+			@PathVariable Integer customerId, @PathVariable Integer productId) {
 		return ResponseEntity.ok(cartService.removeItem(customerId, productId));
 	}
 	

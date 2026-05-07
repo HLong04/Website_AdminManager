@@ -10,7 +10,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface CategoryRepository extends JpaRepository<Category, Integer> {
-	
 	@Query("SELECT c FROM Category c WHERE c.categoryName LIKE %:keyword%")
 	Page<Category> searchByCategoryNamePage(@Param("keyword") String keyword, Pageable pageable);
 }

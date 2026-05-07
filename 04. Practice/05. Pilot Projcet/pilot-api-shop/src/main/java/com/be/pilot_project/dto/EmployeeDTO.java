@@ -20,9 +20,11 @@ public class EmployeeDTO {
 	private String address;
 	private String phone;
 	private String email;
+	
 	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
 	@Size(min = 6, message = "Password must be at least 8 characters")
 	private String password;
+	
 	private String photo;
 	private Boolean isWorking = true;
 	private String roleNames;

@@ -23,14 +23,14 @@ public class SupplierServiceImpl implements ISupplierService {
 	@Override
 	@Transactional(readOnly = true)
 	public Page<SupplierDTO> getAll(Pageable pageable) {
-		return supplierRepository.findAll(pageable)
-				.map(supplierMapper::toDto);
+		return supplierRepository.findAll(pageable).map(supplierMapper::toDto);
 	}
 	
 	@Override
 	@Transactional(readOnly = true)
 	public Page<SupplierDTO> searchByName(String keyword, Pageable pageable) {
-		return supplierRepository.searchBySupplierNamePage(keyword, pageable)
+		return supplierRepository
+				.searchBySupplierNamePage(keyword, pageable)
 				.map(supplierMapper::toDto);
 	}
 	
@@ -46,9 +46,7 @@ public class SupplierServiceImpl implements ISupplierService {
 			throw new IllegalArgumentException("Email đã tồn tại: " + dto.getEmail());
 		}
 		
-		return supplierMapper.toDto(
-				supplierRepository.save(supplierMapper.toEntity(dto))
-		);
+		return supplierMapper.toDto(supplierRepository.save(supplierMapper.toEntity(dto)));
 	}
 	
 	@Override
@@ -70,8 +68,8 @@ public class SupplierServiceImpl implements ISupplierService {
 	}
 	
 	private Supplier findOrThrow(Integer id) {
-		return supplierRepository.findById(id)
-				.orElseThrow(() -> new EntityNotFoundException(
-						"Nhà cung cấp không tồn tại với id: " + id));
+		return supplierRepository
+				.findById(id)
+				.orElseThrow(() -> new EntityNotFoundException("Nhà cung cấp không tồn tại với id: " + id));
 	}
 }

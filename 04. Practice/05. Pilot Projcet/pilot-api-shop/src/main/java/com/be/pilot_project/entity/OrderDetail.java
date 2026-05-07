@@ -8,7 +8,10 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "orderdetails")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class OrderDetail {
 	
 	@EmbeddedId
@@ -31,7 +34,9 @@ public class OrderDetail {
 	private BigDecimal salePrice;
 	
 	@Embeddable
-	@Data @NoArgsConstructor @AllArgsConstructor
+	@Data
+	@NoArgsConstructor
+	@AllArgsConstructor
 	public static class OrderDetailId implements Serializable {
 		@Column(name = "OrderID")
 		private Integer orderID;

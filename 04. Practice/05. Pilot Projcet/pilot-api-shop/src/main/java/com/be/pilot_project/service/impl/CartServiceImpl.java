@@ -51,15 +51,18 @@ public class CartServiceImpl implements ICartService {
 		
 		// Nếu sản phẩm đã có trong giỏ thì cộng thêm số lượng
 		CartItem.CartItemId itemId = new CartItem.CartItemId(cart.getCartID(), productId);
-		CartItem item = cartItemRepository.findById(itemId)
-				.orElseGet(() -> {
-					CartItem newItem = new CartItem();
-					newItem.setId(itemId);
-					newItem.setCart(cart);
-					newItem.setProduct(product);
-					newItem.setQuantity(0);
-					return newItem;
-				});
+		CartItem item =
+				cartItemRepository
+						.findById(itemId)
+						.orElseGet(
+								() -> {
+									CartItem newItem = new CartItem();
+									newItem.setId(itemId);
+									newItem.setCart(cart);
+									newItem.setProduct(product);
+									newItem.setQuantity(0);
+									return newItem;
+								});
 		
 		item.setQuantity(item.getQuantity() + quantity);
 		cartItemRepository.save(item);
@@ -76,9 +79,12 @@ public class CartServiceImpl implements ICartService {
 		
 		Cart cart = findCartOrThrow(customerId);
 		CartItem.CartItemId itemId = new CartItem.CartItemId(cart.getCartID(), productId);
-		CartItem item = cartItemRepository.findById(itemId)
-				.orElseThrow(() -> new EntityNotFoundException(
-						"Sản phẩm không có trong giỏ hàng: " + productId));
+		CartItem item =
+				cartItemRepository
+						.findById(itemId)
+						.orElseThrow(
+								() ->
+										new EntityNotFoundException("Sản phẩm không có trong giỏ hàng: " + productId));
 		
 		item.setQuantity(quantity);
 		cartItemRepository.save(item);
@@ -93,8 +99,7 @@ public class CartServiceImpl implements ICartService {
 		CartItem.CartItemId itemId = new CartItem.CartItemId(cart.getCartID(), productId);
 		
 		if (!cartItemRepository.existsById(itemId)) {
-			throw new EntityNotFoundException(
-					"Sản phẩm không có trong giỏ hàng: " + productId);
+			throw new EntityNotFoundException("Sản phẩm không có trong giỏ hàng: " + productId);
 		}
 		
 		cartItemRepository.deleteById(itemId);
@@ -115,55 +120,59 @@ public class CartServiceImpl implements ICartService {
 	
 	// Tìm giỏ hàng, nếu chưa có thì tạo mới — customer lần đầu vào giỏ
 	private Cart findOrCreateCart(Integer customerId) {
-		return cartRepository.findByCustomer_CustomerID(customerId)
-				.orElseGet(() -> {
-					Cart newCart = new Cart();
-					Customer customer = new Customer();
-					customer.setCustomerID(customerId);
-					newCart.setCustomer(customer);
-					newCart.setCreatedTime(LocalDateTime.now());
-					return cartRepository.save(newCart);
-				});
+		return cartRepository
+				.findByCustomer_CustomerID(customerId)
+				.orElseGet(
+						() -> {
+							Cart newCart = new Cart();
+							Customer customer = new Customer();
+							customer.setCustomerID(customerId);
+							newCart.setCustomer(customer);
+							newCart.setCreatedTime(LocalDateTime.now());
+							return cartRepository.save(newCart);
+						});
 	}
 	
 	private Cart findCartOrThrow(Integer customerId) {
-		return cartRepository.findByCustomer_CustomerID(customerId)
-				.orElseThrow(() -> new EntityNotFoundException(
-						"Giỏ hàng không tồn tại cho customer: " + customerId));
+		return cartRepository
+				.findByCustomer_CustomerID(customerId)
+				.orElseThrow(
+						() ->
+								new EntityNotFoundException("Giỏ hàng không tồn tại cho customer: " + customerId));
 	}
 	
 	private Product findProductOrThrow(Integer productId) {
-		return productRepository.findById(productId)
-				.orElseThrow(() -> new EntityNotFoundException(
-						"Sản phẩm không tồn tại: " + productId));
+		return productRepository
+				.findById(productId)
+				.orElseThrow(() -> new EntityNotFoundException("Sản phẩm không tồn tại: " + productId));
 	}
 	
 	// tính totalAmount và subTotal tại đây vì không lưu trong DB
 	private CartDTO toCartDTO(Cart cart) {
 		CartDTO dto = cartMapper.toDto(cart);
 		
-		List<CartItemDTO> itemDTOs = cartItemRepository
-				.findByCart_CartID(cart.getCartID())
-				.stream()
-				.map(item -> {
-					CartItemDTO itemDTO = cartItemMapper.toDto(item);
-					// subTotal = price × quantity
-					if (itemDTO.getPrice() != null) {
-						itemDTO.setSubTotal(
-								itemDTO.getPrice().multiply(
-										BigDecimal.valueOf(itemDTO.getQuantity())));
-					}
-					return itemDTO;
-				})
-				.toList();
+		List<CartItemDTO> itemDTOs =
+				cartItemRepository.findByCart_CartID(cart.getCartID()).stream()
+						.map(
+								item -> {
+									CartItemDTO itemDTO = cartItemMapper.toDto(item);
+									// subTotal = price × quantity
+									if (itemDTO.getPrice() != null) {
+										itemDTO.setSubTotal(
+												itemDTO.getPrice().multiply(BigDecimal.valueOf(itemDTO.getQuantity())));
+									}
+									return itemDTO;
+								})
+						.toList();
 		
 		dto.setItems(itemDTOs);
 		
 		// totalAmount = tổng tất cả subTotal
-		BigDecimal total = itemDTOs.stream()
-				.map(CartItemDTO::getSubTotal)
-				.filter(Objects::nonNull)
-				.reduce(BigDecimal.ZERO, BigDecimal::add);
+		BigDecimal total =
+				itemDTOs.stream()
+						.map(CartItemDTO::getSubTotal)
+						.filter(Objects::nonNull)
+						.reduce(BigDecimal.ZERO, BigDecimal::add);
 		dto.setTotalAmount(total);
 		
 		return dto;

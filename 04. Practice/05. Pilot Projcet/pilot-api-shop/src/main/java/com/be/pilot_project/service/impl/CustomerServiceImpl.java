@@ -7,12 +7,9 @@ import com.be.pilot_project.mapper.CustomerMapper;
 import com.be.pilot_project.repository.CustomerRepository;
 import com.be.pilot_project.repository.ProvinceRepository;
 import com.be.pilot_project.service.interfaces.ICustomerService;
-import com.be.pilot_project.utils.FormChangePassword;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -33,14 +30,14 @@ public class CustomerServiceImpl implements ICustomerService {
 	@Override
 	@Transactional(readOnly = true)
 	public Page<CustomerDTO> getAll(Pageable pageable) {
-		return customerRepository.findAll(pageable)
-				.map(customerMapper::toDto);
+		return customerRepository.findAll(pageable).map(customerMapper::toDto);
 	}
 	
 	@Override
 	@Transactional(readOnly = true)
 	public Page<CustomerDTO> searchByName(String keyword, Pageable pageable) {
-		return customerRepository.searchByCustomerNamePage(keyword, pageable)
+		return customerRepository
+				.searchByCustomerNamePage(keyword, pageable)
 				.map(customerMapper::toDto);
 	}
 	
@@ -53,10 +50,7 @@ public class CustomerServiceImpl implements ICustomerService {
 	@Override
 	@Transactional(readOnly = true)
 	public List<CustomerDTO> getByLockedStatus(boolean isLocked) {
-		return customerRepository.findByIsLocked(isLocked)
-				.stream()
-				.map(customerMapper::toDto)
-				.toList();
+		return customerRepository.findByIsLocked(isLocked).stream().map(customerMapper::toDto).toList();
 	}
 	
 	@Override
@@ -71,9 +65,13 @@ public class CustomerServiceImpl implements ICustomerService {
 		
 		// Gán province nếu có
 		if (dto.getProvinceName() != null) {
-			Province province = provinceRepository.findById(dto.getProvinceName())
-					.orElseThrow(() -> new EntityNotFoundException(
-							"Tỉnh/thành không tồn tại: " + dto.getProvinceName()));
+			Province province =
+					provinceRepository
+							.findById(dto.getProvinceName())
+							.orElseThrow(
+									() ->
+											new EntityNotFoundException(
+													"Tỉnh/thành không tồn tại: " + dto.getProvinceName()));
 			customer.setProvince(province);
 		}
 		
@@ -92,9 +90,13 @@ public class CustomerServiceImpl implements ICustomerService {
 		
 		// Cập nhật province nếu có thay đổi
 		if (dto.getProvinceName() != null) {
-			Province province = provinceRepository.findById(dto.getProvinceName())
-					.orElseThrow(() -> new EntityNotFoundException(
-							"Tỉnh/thành không tồn tại: " + dto.getProvinceName()));
+			Province province =
+					provinceRepository
+							.findById(dto.getProvinceName())
+							.orElseThrow(
+									() ->
+											new EntityNotFoundException(
+													"Tỉnh/thành không tồn tại: " + dto.getProvinceName()));
 			customer.setProvince(province);
 		}
 		
@@ -126,25 +128,9 @@ public class CustomerServiceImpl implements ICustomerService {
 		customerRepository.save(customer);
 	}
 	
-	@Override
-	public void changePassword(Integer id, FormChangePassword form) {
-		Customer customer = findOrThrow(id);
-		
-		if (!form.getNewPassword().equals(form.getConfirmPassword())) {
-			throw new IllegalArgumentException("Mật khẩu xác nhận không khớp");
-		}
-		
-		if (form.getNewPassword().length() < 6) {
-			throw new IllegalArgumentException("Mật khẩu mới phải có ít nhất 6 ký tự");
-		}
-		
-		customer.setPassword(passwordEncoder.encode(form.getNewPassword()));
-		customerRepository.save(customer);
-	}
-	
 	private Customer findOrThrow(Integer id) {
-		return customerRepository.findById(id)
-				.orElseThrow(() -> new EntityNotFoundException(
-						"Khách hàng không tồn tại với id: " + id));
+		return customerRepository
+				.findById(id)
+				.orElseThrow(() -> new EntityNotFoundException("Khách hàng không tồn tại với id: " + id));
 	}
 }

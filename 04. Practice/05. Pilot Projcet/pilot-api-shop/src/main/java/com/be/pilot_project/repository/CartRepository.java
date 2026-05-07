@@ -10,17 +10,15 @@ import java.util.Optional;
 
 @Repository
 public interface CartRepository extends JpaRepository<Cart, Integer> {
-	
 	// 1. Hàm cơ bản của bạn (Nên dùng Optional để tránh NullPointerException)
 	Optional<Cart> findByCustomer_CustomerID(Integer customerID);
 	
-	// =========================================================================
 	// 2. TỐI ƯU HIỆU NĂNG: LẤY GIỎ HÀNG KÈM THEO ITEM VÀ SẢN PHẨM (Chống N+1)
 	// Dùng cái này khi load trang "Giỏ hàng" cho User
-	// =========================================================================
-	@Query("SELECT c FROM Cart c " +
-			"LEFT JOIN FETCH c.items ci " +
-			"LEFT JOIN FETCH ci.product " + // Lấy luôn Tên, Giá, Ảnh của Product
-			"WHERE c.customer.customerID = :customerId")
+	@Query(
+			"SELECT c FROM Cart c "
+			+ "LEFT JOIN FETCH c.items ci "
+			+ "LEFT JOIN FETCH ci.product "
+			+ "WHERE c.customer.customerID = :customerId")
 	Optional<Cart> findByCustomerIdWithDetails(@Param("customerId") Integer customerId);
 }
