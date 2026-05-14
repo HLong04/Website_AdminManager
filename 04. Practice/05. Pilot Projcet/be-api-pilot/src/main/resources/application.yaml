@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: be-api-pilot
+  datasource:
+    url: jdbc:mysql://localhost:3306/db_manager
+    username: root
+    password: admin
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 8080
+
+jwt:
+  secretKey: "p94XitTN7IcgFdZv59T5jovl3e0bQEEFsJzNsCscRjEJCAEdXBwIZ5WURNXert5m"

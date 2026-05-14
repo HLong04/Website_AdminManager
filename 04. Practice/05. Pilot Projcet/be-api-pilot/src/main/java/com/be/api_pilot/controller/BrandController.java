@@ -1,0 +1,54 @@
+package com.be.api_pilot.controller;
+
+import com.be.api_pilot.dto.request.CreateBrandRequest;
+import com.be.api_pilot.dto.request.UpdateBrandRequest;
+import com.be.api_pilot.dto.response.BrandResponse;
+import com.be.api_pilot.service.IBrandService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("api/brands")
+public class BrandController {
+	
+	@Autowired
+	private IBrandService brandService;
+
+	@PostMapping
+	public ResponseEntity<BrandResponse> create(@RequestBody CreateBrandRequest request) {
+		BrandResponse brandResponse = brandService.create(request);
+		return new ResponseEntity<>(brandResponse, HttpStatus.CREATED);
+	}
+	
+	@GetMapping
+	public ResponseEntity<Page<BrandResponse>> getAll(Pageable pageable) {
+		Page<BrandResponse> brandResponses = brandService.getAll(pageable);
+		return new ResponseEntity<>(brandResponses, HttpStatus.OK);
+	}
+	
+	@GetMapping("search")
+	public ResponseEntity<Page<BrandResponse>> search(@RequestParam String brandName,Pageable pageable) {
+		Page<BrandResponse> brandResponses = brandService.search(brandName,pageable);
+		return new ResponseEntity<>(brandResponses, HttpStatus.OK);
+	}
+	
+	@GetMapping("{id}")
+	public ResponseEntity<BrandResponse> getById(@PathVariable("id") Integer id) {
+		return ResponseEntity.ok(brandService.getById(id));
+	}
+	
+	@PutMapping("{id}")
+	public ResponseEntity<BrandResponse> update(@PathVariable("id") Integer id, @RequestBody UpdateBrandRequest request) {
+		return ResponseEntity.ok(brandService.update(id, request));
+	}
+	
+	@DeleteMapping("{id}")
+	public ResponseEntity<Boolean> delete(@PathVariable Integer id) {
+		return ResponseEntity.ok(brandService.delete(id));
+	}
+	
+}

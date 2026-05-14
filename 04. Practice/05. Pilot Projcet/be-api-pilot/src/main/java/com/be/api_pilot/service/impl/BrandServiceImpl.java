@@ -1,0 +1,74 @@
+package com.be.api_pilot.service.impl;
+
+import com.be.api_pilot.dto.request.CreateBrandRequest;
+import com.be.api_pilot.dto.request.UpdateBrandRequest;
+import com.be.api_pilot.dto.response.BrandResponse;
+import com.be.api_pilot.entity.BrandEntity;
+import com.be.api_pilot.exception.AppException;
+import com.be.api_pilot.exception.ErrorCode;
+import com.be.api_pilot.mapper.BrandMapper;
+import com.be.api_pilot.repository.BrandRepository;
+import com.be.api_pilot.repository.ProductRepository;
+import com.be.api_pilot.service.IBrandService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+
+@Service
+public class BrandServiceImpl implements IBrandService {
+	@Autowired
+	private BrandRepository brandRepository;
+	@Autowired
+	private BrandMapper brandMapper;
+	@Autowired
+	private ProductRepository productRepository;
+	
+	@Override
+	public Page<BrandResponse> search(String brandName, Pageable pageable) {
+		Page<BrandEntity> brands = brandRepository.findByBrandNameContainingIgnoreCase(brandName,pageable);
+		return brands.map(brandMapper::toResponse);
+	}
+	
+	@Override
+	public Page<BrandResponse> getAll(Pageable pageable) {
+		Page<BrandEntity> brands = brandRepository.findAll(pageable);
+		return brands.map(brandMapper::toResponse);
+	}
+	
+	@Override
+	public BrandResponse getById(Integer brandId) {
+		BrandEntity brandEntity = brandRepository.findById(brandId).orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
+		return brandMapper.toResponse(brandEntity);
+	}
+	
+	@Override
+	public BrandResponse create(CreateBrandRequest request) {
+		BrandEntity brandEntity = brandMapper.toEntity(request);
+		return brandMapper.toResponse(brandRepository.save(brandEntity));
+	}
+	
+	@Override
+	public BrandResponse update(Integer brandId, UpdateBrandRequest request) {
+		BrandEntity brandEntity = brandRepository.findById(brandId).orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
+		brandEntity.setBrandName(request.getBrandName());
+		brandEntity.setDescription(request.getDescription());
+		brandEntity.setLogo(request.getLogo());
+		brandEntity.setStatus(request.getStatus());
+		
+		return brandMapper.toResponse(brandRepository.save(brandEntity));
+	}
+	
+	@Override
+	public Boolean delete(Integer brandId) {
+		BrandEntity brandEntity = brandRepository.findById(brandId).orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
+		if (productRepository.existsByBrand_BrandID(brandId))
+			throw new AppException(ErrorCode.PRODUCT_HAVE_BRAND);
+		brandRepository.deleteById(brandId);
+		return true;
+	}
+	
+}

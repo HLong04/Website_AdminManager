@@ -1,0 +1,26 @@
+package com.be.api_pilot.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "brands")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class BrandEntity {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "brandId")
+	private Integer brandID;
+	@Column(name = "brandName")
+	private String brandName;
+	@Column(name = "logo")
+	private String logo;
+	@Column(name = "description")
+	private String description;
+	@Column(name = "status")
+	private Boolean status;
+}
