@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import './register.css'
 import { useState } from 'react'
-import { createCustomer } from '../service/CustomerService'
+import { registerAuth } from '../service/AuthService'
 
 const Register = () => {
   const [account, setAccount] = useState({
@@ -34,7 +34,7 @@ const Register = () => {
   const createAccount = () => {
     console.log('button đã được kích hoạt')
     if (validateForm()) {
-      createCustomer(account)
+      registerAuth(account)
         .then(() => {
           navigator('/login')
         })

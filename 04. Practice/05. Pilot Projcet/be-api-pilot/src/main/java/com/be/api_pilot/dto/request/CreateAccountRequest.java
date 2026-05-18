@@ -1,9 +1,12 @@
 package com.be.api_pilot.dto.request;
 
+import com.be.api_pilot.enums.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.*;
+
+import java.util.Set;
 
 @Getter
 @Setter
@@ -23,6 +26,6 @@ public class CreateAccountRequest {
 	@NotBlank(message = "số điện thoại không được bỏ trống")
 	private String phone;
 	private String address;
-	private String role;
+	private Role role;
 	private Boolean isActive = true;
 }

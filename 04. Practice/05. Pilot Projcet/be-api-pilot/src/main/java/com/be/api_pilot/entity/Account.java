@@ -4,6 +4,8 @@ import com.be.api_pilot.enums.Role;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.Set;
+
 
 @Entity
 @Table(name = "accounts")

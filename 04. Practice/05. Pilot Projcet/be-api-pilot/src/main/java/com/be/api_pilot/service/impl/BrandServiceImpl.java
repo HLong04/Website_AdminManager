@@ -13,6 +13,7 @@ import com.be.api_pilot.service.IBrandService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -40,18 +41,21 @@ public class BrandServiceImpl implements IBrandService {
 	}
 	
 	@Override
+	@PreAuthorize("hasRole('ADMIN')")
 	public BrandResponse getById(Integer brandId) {
 		BrandEntity brandEntity = brandRepository.findById(brandId).orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
 		return brandMapper.toResponse(brandEntity);
 	}
 	
 	@Override
+	@PreAuthorize("hasRole('ADMIN')")
 	public BrandResponse create(CreateBrandRequest request) {
 		BrandEntity brandEntity = brandMapper.toEntity(request);
 		return brandMapper.toResponse(brandRepository.save(brandEntity));
 	}
 	
 	@Override
+	@PreAuthorize("hasRole('ADMIN')")
 	public BrandResponse update(Integer brandId, UpdateBrandRequest request) {
 		BrandEntity brandEntity = brandRepository.findById(brandId).orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
 		brandEntity.setBrandName(request.getBrandName());
@@ -63,6 +67,7 @@ public class BrandServiceImpl implements IBrandService {
 	}
 	
 	@Override
+	@PreAuthorize("hasRole('ADMIN')")
 	public Boolean delete(Integer brandId) {
 		BrandEntity brandEntity = brandRepository.findById(brandId).orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
 		if (productRepository.existsByBrand_BrandID(brandId))

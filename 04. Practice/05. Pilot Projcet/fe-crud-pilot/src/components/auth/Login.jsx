@@ -26,7 +26,7 @@ const Login = () => {
           if (role === 'ADMIN') {
             navigator('/admin')
           } else {
-            navigator('/')
+            navigator('/admin')
           }
         })
         .catch((error) => {

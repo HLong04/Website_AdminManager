@@ -14,7 +14,6 @@ import AdminChangePassword from './components/profile/AdminChangPassword'
 import ChangePassword from './components/customer/ChangPassWord'
 import AdminProfile from './components/profile/AdminProfile'
 import Register from './components/auth/Register'
-import Home from './components/user/Home'
 import ProtectedRoute from './components/router/ProtectedRoute'
 
 function App() {
@@ -24,10 +23,14 @@ function App() {
         <Routes>
           <Route path='/login' element={<Login />} />
           <Route path='/register' element={<Register />} />
-          <Route path='/' element={<Home />} />
+          <Route path='/' element={<Dashboard />} />
+
+          <Route path='/admin' element={<Dashboard />} />
+          <Route path='/admin/products' element={<ProductSearch />} />
+          <Route path='/admin/brands' element={<BrandSearch />} />
+          <Route path='/admin/customers' element={<CustomerSearch />} />
 
           <Route element={<ProtectedRoute />}>
-            <Route path='/admin' element={<Dashboard />} />
             <Route
               path='/admin/change-password'
               element={<AdminChangePassword />}
@@ -35,7 +38,6 @@ function App() {
             <Route path='/admin/profile' element={<AdminProfile />} />
 
             {/* Product */}
-            <Route path='/admin/products' element={<ProductSearch />} />
             <Route path='/admin/products/create' element={<ProductForm />} />
             <Route path='/admin/products/edit/:id' element={<ProductForm />} />
             <Route
@@ -44,13 +46,11 @@ function App() {
             />
 
             {/* Brand */}
-            <Route path='/admin/brands' element={<BrandSearch />} />
             <Route path='/admin/brands/create' element={<BrandForm />} />
             <Route path='/admin/brands/edit/:id' element={<BrandForm />} />
             <Route path='/admin/brands/delete/:id' element={<BrandDelete />} />
 
             {/* Customer */}
-            <Route path='/admin/customers' element={<CustomerSearch />} />
             <Route path='/admin/customers/create' element={<CustomerForm />} />
             <Route
               path='/admin/customers/edit/:id'

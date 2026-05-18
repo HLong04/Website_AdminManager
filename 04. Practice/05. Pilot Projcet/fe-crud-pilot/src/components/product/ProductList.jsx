@@ -1,3 +1,5 @@
+import { useNavigate } from 'react-router-dom'
+
 const ProductList = ({
   products,
   currentPage,
@@ -5,6 +7,7 @@ const ProductList = ({
   totalElements,
   onPageChange,
 }) => {
+  const navigator = useNavigate()
   const AddNewProduct = () => {
     navigator('/admin/products/create')
   }

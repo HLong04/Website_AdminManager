@@ -33,24 +33,6 @@ const AdminLayout = ({ children }) => {
             >
               <i className='bi bi-list fs-4'></i>
             </button>
-
-            <nav aria-label='breadcrumb'>
-              <ol className='breadcrumb mb-0'>
-                <li className='breadcrumb-item'>
-                  <a href='#' className='text-decoration-none'>
-                    Home
-                  </a>
-                </li>
-
-                <li
-                  className='breadcrumb-item active'
-                  aria-current='page'
-                  id='breadcrumb-current'
-                >
-                  Dashboard
-                </li>
-              </ol>
-            </nav>
           </div>
 
           {/* Avatar với dropdown menu */}

@@ -15,6 +15,8 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -44,12 +46,14 @@ public class AccountServiceImpl implements IAccountService {
 	}
 	
 	@Override
+	@PreAuthorize("hasRole('ADMIN')")
 	public AccountResponse getById(Integer id) {
 		Account account = accountRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
 		return accountMapper.toResponse(account);
 	}
 	
 	@Override
+	@PreAuthorize("hasRole('ADMIN')")
 	public AccountResponse create(CreateAccountRequest request) {
 		System.out.println("Request: " + request);
 		Account account = accountMapper.toEntity(request);
@@ -61,10 +65,12 @@ public class AccountServiceImpl implements IAccountService {
 		System.out.println("Product found: " + account);
 		
 		account.setRole(Role.USER);
+		
 		return accountMapper.toResponse(accountRepository.save(account));
 	}
 	
 	@Override
+	@PreAuthorize("hasRole('ADMIN')")
 	public AccountResponse update(Integer id, UpdateAccountRequest request) {
 		Account account = accountRepository.findById(id)
 				.orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
@@ -86,6 +92,7 @@ public class AccountServiceImpl implements IAccountService {
 	}
 	
 	@Override
+	@PreAuthorize("hasRole('ADMIN')")
 	public Boolean delete(Integer id) {
 		Account account = accountRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
 		accountRepository.delete(account);
@@ -93,6 +100,7 @@ public class AccountServiceImpl implements IAccountService {
 	}
 	
 	@Override
+	@PreAuthorize("hasRole('ADMIN')")
 	public AccountResponse changePassword(Integer id, ChangePasswordAccountRequest request) {
 		Account account = accountRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
 		
@@ -104,5 +112,14 @@ public class AccountServiceImpl implements IAccountService {
 		}
 		account.setPassword(passwordEncoder.encode(request.getNewPassword()));
 		return accountMapper.toResponse(accountRepository.save(account));
+	}
+	
+	@Override
+	public AccountResponse getMyInfo() {
+		var context = SecurityContextHolder.getContext();
+		String name = context.getAuthentication().getName();
+		Account account = accountRepository.findByEmail(name).orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
+		
+		return accountMapper.toResponse(account);
 	}
 }

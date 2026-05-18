@@ -17,7 +17,7 @@ public class BrandController {
 	
 	@Autowired
 	private IBrandService brandService;
-
+	
 	@PostMapping
 	public ResponseEntity<BrandResponse> create(@RequestBody CreateBrandRequest request) {
 		BrandResponse brandResponse = brandService.create(request);
@@ -31,8 +31,8 @@ public class BrandController {
 	}
 	
 	@GetMapping("search")
-	public ResponseEntity<Page<BrandResponse>> search(@RequestParam String brandName,Pageable pageable) {
-		Page<BrandResponse> brandResponses = brandService.search(brandName,pageable);
+	public ResponseEntity<Page<BrandResponse>> search(@RequestParam String brandName, Pageable pageable) {
+		Page<BrandResponse> brandResponses = brandService.search(brandName, pageable);
 		return new ResponseEntity<>(brandResponses, HttpStatus.OK);
 	}
 	

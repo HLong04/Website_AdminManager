@@ -14,6 +14,7 @@ import com.be.api_pilot.service.IProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -41,12 +42,14 @@ public class ProductServiceImpl implements IProductService {
 	}
 	
 	@Override
+	@PreAuthorize("hasRole('ADMIN')")
 	public ProductResponse getById(Integer id) {
 		ProductEntity productEntity = productRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND));
 		return productMapper.toResponse(productEntity);
 	}
 	
 	@Override
+	@PreAuthorize("hasRole('ADMIN')")
 	public ProductResponse create(CreateProductRequest request) {
 		System.out.println("Request: " + request);
 		BrandEntity brandId = brandRepository.findById(request.getBrandId()).orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
@@ -58,6 +61,7 @@ public class ProductServiceImpl implements IProductService {
 	}
 	
 	@Override
+	@PreAuthorize("hasRole('ADMIN')")
 	public ProductResponse update(Integer id, UpdateProductRequest request) {
 		System.out.println("ID: " + id);
 		System.out.println("Request: " + request);
@@ -77,6 +81,7 @@ public class ProductServiceImpl implements IProductService {
 	}
 	
 	@Override
+	@PreAuthorize("hasRole('ADMIN')")
 	public Boolean delete(Integer id) {
 		ProductEntity productEntity = productRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND));
 		productRepository.delete(productEntity);

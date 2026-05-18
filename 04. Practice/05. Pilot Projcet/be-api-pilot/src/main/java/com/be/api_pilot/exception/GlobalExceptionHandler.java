@@ -4,6 +4,7 @@ import com.be.api_pilot.dto.response.ApiResponse;
 import com.nimbusds.jose.JOSEException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -23,7 +24,11 @@ public class GlobalExceptionHandler {
 		return build(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_SERVER_ERROR", "Lỗi hệ thống!");
 	}
 	
-	// Thêm vào GlobalExceptionHandler
+	@ExceptionHandler(AccessDeniedException.class)
+	public ResponseEntity<ApiResponse> handleAccessDenied(AccessDeniedException ex) {
+		return build(HttpStatus.UNAUTHORIZED, "UNAUTHORIZED", "Bạn chưa được cấp quyền");
+	}
+	
 	@ExceptionHandler(JOSEException.class)
 	public ResponseEntity<ApiResponse> handleJOSEException(JOSEException ex) {
 		return build(HttpStatus.INTERNAL_SERVER_ERROR, "TOKEN_ERROR", "Lỗi tạo token: " + ex.getMessage());

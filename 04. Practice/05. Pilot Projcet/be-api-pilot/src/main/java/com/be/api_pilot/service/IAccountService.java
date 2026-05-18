@@ -15,4 +15,5 @@ public interface IAccountService {
 	AccountResponse update(Integer id, UpdateAccountRequest request);
 	Boolean delete(Integer id);
 	AccountResponse changePassword(Integer id, ChangePasswordAccountRequest request);
+	AccountResponse getMyInfo();
 }

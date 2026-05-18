@@ -1,17 +1,27 @@
 package com.be.api_pilot.service.impl;
 
 import com.be.api_pilot.dto.request.LoginRequest;
+import com.be.api_pilot.dto.request.RefreshRequest;
+import com.be.api_pilot.dto.response.AuthenticationResponse;
 import com.be.api_pilot.dto.response.LoginResponse;
 import com.be.api_pilot.entity.Account;
+import com.be.api_pilot.entity.InvalidatedToken;
 import com.be.api_pilot.exception.AppException;
 import com.be.api_pilot.exception.ErrorCode;
 import com.be.api_pilot.repository.AccountRepository;
+import com.be.api_pilot.repository.InvalidatedTokenRepository;
 import com.be.api_pilot.security.JwtService;
 import com.be.api_pilot.service.IAuthService;
 import com.nimbusds.jose.JOSEException;
+import com.nimbusds.jwt.SignedJWT;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.text.ParseException;
+import java.time.temporal.ChronoUnit;
+import java.util.Date;
 
 @Service
 public class AuthServiceImpl implements IAuthService {
@@ -21,6 +31,8 @@ public class AuthServiceImpl implements IAuthService {
 	private PasswordEncoder passwordEncoder;
 	@Autowired
 	private JwtService jwtService;
+	@Autowired
+	private InvalidatedTokenRepository invalidatedTokenRepository;
 	
 	@Override
 	public LoginResponse authenticate(LoginRequest loginRequest) throws JOSEException {
@@ -32,7 +44,51 @@ public class AuthServiceImpl implements IAuthService {
 		if (!passwordEncoder.matches(loginRequest.getPassword(), account.getPassword())) {
 			throw new AppException(ErrorCode.OLD_PASSWORD_INCORRECT);
 		}
-		String token = jwtService.generateToken(account);
-		return new LoginResponse(token, account.getEmail(), account.getRole().name(), account.getAccountID());
+		String accessToken  = jwtService.generateToken(account, false);
+		
+		return new LoginResponse(accessToken, account.getEmail(), account.getRole().toString(), account.getAccountID());
+	}
+	
+	@Override
+	public void logout(String token) throws ParseException {
+		SignedJWT signedJWT = SignedJWT.parse(token);
+		String jwtId = signedJWT.getJWTClaimsSet().getJWTID();
+		Date expiryTime = signedJWT.getJWTClaimsSet().getExpirationTime();
+		
+		InvalidatedToken invalidatedToken = InvalidatedToken.builder()
+				.jwtId(jwtId)
+				.expiryTime(expiryTime)
+				.build();
+		invalidatedTokenRepository.save(invalidatedToken);
+	}
+	
+	@Override
+	public AuthenticationResponse refresh(RefreshRequest request) throws ParseException, JOSEException {
+		SignedJWT signedJWT = SignedJWT.parse(request.getToken());
+		String jwtId = signedJWT.getJWTClaimsSet().getJWTID();
+		Date expiryTime = signedJWT.getJWTClaimsSet().getExpirationTime();
+		
+		if (expiryTime.before(new Date())) {
+			throw new AppException(ErrorCode.UNAUTHORIZED);
+		}
+		
+		if (invalidatedTokenRepository.existsById(jwtId)) {
+			throw new AppException(ErrorCode.UNAUTHORIZED);
+		}
+		
+		InvalidatedToken invalidatedToken = InvalidatedToken.builder()
+				.jwtId(jwtId)
+				.expiryTime(expiryTime)
+				.build();
+		invalidatedTokenRepository.save(invalidatedToken);
+		var email = signedJWT.getJWTClaimsSet().getSubject();
+		var user = accountRepository.findByEmail(email).orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
+		
+		var token = jwtService.generateToken(user, false);
+		var refreshToken = jwtService.generateToken(user, true);
+		return AuthenticationResponse.builder()
+				.token(token)
+				.refreshToken(refreshToken)
+				.build();
 	}
 }
