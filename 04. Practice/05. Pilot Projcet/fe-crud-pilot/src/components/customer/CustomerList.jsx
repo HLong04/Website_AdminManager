@@ -8,6 +8,8 @@ const CustomerList = ({
   onPageChange,
 }) => {
   const navigator = useNavigate()
+  const role = localStorage.getItem('role')
+  const token = localStorage.getItem('token')
 
   const EditCustomer = (id) => {
     navigator(`/admin/customers/edit/${id}`)
@@ -24,12 +26,14 @@ const CustomerList = ({
       <div className='card shadow-sm border-0'>
         <div className='card-header bg-white py-3 d-flex justify-content-between align-items-center'>
           <h5 className='mb-0 fw-bold text-dark'>Danh sách tài khoản</h5>
-          <button
-            className='btn btn-success btn-sm shadow-sm'
-            onClick={() => navigator('/admin/customers/create')}
-          >
-            <i className='bi bi-person-plus me-1'></i> Cấp tài khoản mới
-          </button>
+          {token && role === 'ADMIN' && (
+            <button
+              className='btn btn-success btn-sm shadow-sm'
+              onClick={() => navigator('/admin/customers/create')}
+            >
+              <i className='bi bi-person-plus me-1'></i> Cấp tài khoản mới
+            </button>
+          )}
         </div>
 
         <div className='card-body p-0'>
@@ -49,9 +53,11 @@ const CustomerList = ({
                   <th className='text-center d-none d-md-table-cell'>
                     Vai trò
                   </th>
-                  <th className='text-center pe-4' style={{ width: '120px' }}>
-                    Thao tác
-                  </th>
+                  {token && role === 'ADMIN' && (
+                    <th className='text-center pe-4' style={{ width: '120px' }}>
+                      Thao tác
+                    </th>
+                  )}
                 </tr>
               </thead>
               <tbody>
@@ -100,38 +106,40 @@ const CustomerList = ({
                           {customer.role}
                         </span>
                       </td>
-                      <td className='text-center pe-4'>
-                        <div className='btn-group shadow-sm'>
-                          <button
-                            className='btn btn-white btn-sm border'
-                            onClick={() => ChangePassword(customer.accountId)}
-                            title='Cấp lại mật khẩu'
-                          >
-                            <i className='bi bi-key text-warning'></i>
-                          </button>
-                          <button
-                            className='btn btn-white btn-sm border'
-                            onClick={() => EditCustomer(customer.accountId)}
-                            title='Sửa'
-                          >
-                            <i className='bi bi-pencil text-primary'></i>
-                          </button>
-                          <button
-                            className='btn btn-white btn-sm border'
-                            onClick={() => DeleteCustomer(customer.accountId)}
-                            title='Khóa/Xóa'
-                          >
-                            <i className='bi bi-trash text-danger'></i>
-                          </button>
-                        </div>
-                      </td>
+                      {token && role === 'ADMIN' && (
+                        <td className='text-center pe-4'>
+                          <div className='btn-group shadow-sm'>
+                            <button
+                              className='btn btn-white btn-sm border'
+                              onClick={() => ChangePassword(customer.accountId)}
+                              title='Cấp lại mật khẩu'
+                            >
+                              <i className='bi bi-key text-warning'></i>
+                            </button>
+                            <button
+                              className='btn btn-white btn-sm border'
+                              onClick={() => EditCustomer(customer.accountId)}
+                              title='Sửa'
+                            >
+                              <i className='bi bi-pencil text-primary'></i>
+                            </button>
+                            <button
+                              className='btn btn-white btn-sm border'
+                              onClick={() => DeleteCustomer(customer.accountId)}
+                              title='Khóa/Xóa'
+                            >
+                              <i className='bi bi-trash text-danger'></i>
+                            </button>
+                          </div>
+                        </td>
+                      )}
                     </tr>
                   ))
                 ) : (
                   <tr>
                     <td colSpan='4' className='text-center text-muted py-4'>
                       <i className='bi bi-inbox fs-3 d-block mb-2'></i>
-                      Không có thương hiệu nào
+                      Không có khách hàng nào
                     </td>
                   </tr>
                 )}
@@ -143,7 +151,7 @@ const CustomerList = ({
         <div className='card-footer bg-white py-3'>
           <div className='d-flex justify-content-between align-items-center'>
             <div className='small text-muted'>
-              Tổng <strong>{totalElements}</strong> thương hiệu
+              Tổng <strong>{totalElements}</strong> khách hàng
             </div>
 
             <nav aria-label='Page navigation'>

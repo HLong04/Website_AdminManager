@@ -1,6 +1,7 @@
 package com.be.api_pilot.repository;
 
 import com.be.api_pilot.entity.Account;
+import com.be.api_pilot.enums.Role;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -26,4 +27,6 @@ public interface AccountRepository extends JpaRepository<Account, Integer> {
 		   "(:keyword IS NULL OR a.phone LIKE %:keyword%)")
 	Page<Account> search(@Param("keyword") String keyword,
 						 Pageable pageable);
+	
+	Long countAccountByRole(Role role);
 }

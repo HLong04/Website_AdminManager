@@ -1,9 +1,9 @@
-import axios from 'axios'
+import api from './api'
 
-const REST_API_URL_PRODUCT = 'http://localhost:8080/api/products'
+const REST_API_URL_PRODUCT = '/products'
 
 export const listProducts = (page = 0, size = 10) =>
-  axios.get(`${REST_API_URL_PRODUCT}?page=${page}&size=${size}`)
+  api.get(`${REST_API_URL_PRODUCT}?page=${page}&size=${size}`)
 
 export const searchProducts = (
   productName,
@@ -13,26 +13,26 @@ export const searchProducts = (
   page = 0,
   size = 10,
 ) =>
-  axios.get(
+  api.get(
     `${REST_API_URL_PRODUCT}/search?productName=${productName}&brandId=${brandId}&minPrice=${minPrice}&maxPrice=${maxPrice}&page=${page}&size=${size}`,
   )
 
 export const getProductId = (productId) =>
-  axios.get(`${REST_API_URL_PRODUCT}/${productId}`)
+  api.get(`${REST_API_URL_PRODUCT}/${productId}`)
 
 export const createProduct = (product) =>
-  axios.post(REST_API_URL_PRODUCT, product)
+  api.post(REST_API_URL_PRODUCT, product)
 
 export const updateProduct = (productId, product) =>
-  axios.put(`${REST_API_URL_PRODUCT}/${productId}`, product)
+  api.put(`${REST_API_URL_PRODUCT}/${productId}`, product)
 
 export const deleteProduct = (productId) =>
-  axios.delete(`${REST_API_URL_PRODUCT}/${productId}`)
+  api.delete(`${REST_API_URL_PRODUCT}/${productId}`)
 
 export const uploadPhoto = (file) => {
   const formData = new FormData()
   formData.append('file', file)
-  return axios.post(`${REST_API_URL_PRODUCT}/upload`, formData, {
+  return api.post(`${REST_API_URL_PRODUCT}/upload`, formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
   })
 }

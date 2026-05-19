@@ -14,6 +14,7 @@ public enum ErrorCode {
 	USER_NOT_FOUND(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", "User không tồn tại"),
 	EMAIL_EXIST(HttpStatus.BAD_REQUEST, "EMAIL_EXIST", "Email đã tồn tại"),
 	OLD_PASSWORD_INCORRECT(HttpStatus.BAD_REQUEST, "OLD_PASSWORD_INCORRECT", "Mật khẩu cũ không đúng"),
+	PASSWORD_INCORRECT(HttpStatus.BAD_REQUEST, "PASSWORD_INCORRECT", "Mật khẩu không đúng"),
 	PASSWORD_NOT_MATCH(HttpStatus.BAD_REQUEST, "PASSWORD_NOT_MATCH", "Mật khẩu mới không khớp"),
 	INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_SERVER_ERROR", "Lỗi hệ thống"),
 	UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "UNAUTHORIZED", "Bạn chưa được cấp quyền"),

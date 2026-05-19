@@ -19,7 +19,7 @@ const SideBar = ({ isOpen, onClose }) => {
         className='sidebar-logo text-decoration-none d-flex align-items-center gap-2'
       >
         <i className='bi bi-shield-shaded text-primary fs-4'></i>
-        <span className='fw-bold fs-5'>AdminCentral</span>
+        <span className='fw-bold fs-5'>Admin Manager</span>
       </Link>
 
       <div className='nav flex-column'>

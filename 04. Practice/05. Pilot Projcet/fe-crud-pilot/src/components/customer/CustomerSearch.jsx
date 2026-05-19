@@ -10,22 +10,24 @@ const CustomerSearch = () => {
   const [totalPages, setTotalPages] = useState(0)
   const [totalElements, setTotalElements] = useState(0)
 
+  const setCommon = (response) => {
+    setCustomers(response.data.content)
+    setTotalPages(response.data.page.totalPages)
+    setTotalElements(response.data.page.totalElements)
+  }
+
   const handleSearch = () => {
     setCurrentPage(0)
     if (keyword.trim()) {
       searchCustomers(keyword)
         .then((response) => {
-          setCustomers(response.data.content)
-          setTotalPages(response.data.page.totalPages)
-          setTotalElements(response.data.page.totalElements)
+          setCommon(response)
         })
         .catch((error) => console.log(error))
     } else {
       listCustomer(0)
         .then((response) => {
-          setCustomers(response.data.content)
-          setTotalPages(response.data.page.totalPages)
-          setTotalElements(response.data.page.totalElements)
+          setCommon(response)
         })
         .catch((error) => console.log(error))
     }
@@ -34,9 +36,7 @@ const CustomerSearch = () => {
   useEffect(() => {
     listCustomer(currentPage)
       .then((response) => {
-        setCustomers(response.data.content)
-        setTotalPages(response.data.page.totalPages)
-        setTotalElements(response.data.page.totalElements)
+        setCommon(response)
       })
       .catch((error) => console.log(error))
   }, [currentPage])

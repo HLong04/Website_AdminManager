@@ -28,8 +28,8 @@ public class SecurityConfig {
 	@Autowired
 	private CustomJwtDecoder customJwtDecoder;
 	
-	private final String[] PUBLIC_POST_URLS = {"/api/auth/register", "/api/auth/log-in", "/api/auth/log-out", "/api/auth/refresh"};
-	private final String[] PUBLIC_GET_URLS = {"/api/brands/**", "/api/accounts/**", "/api/products/**"};
+	private final String[] PUBLIC_POST_URLS = {"/api/auth/register", "/api/auth/log-in", "/api/auth/log-out", "/api/auth/refresh", "/api/products/upload", "/api/brands/upload"};
+	private final String[] PUBLIC_GET_URLS = {"/api/brands/**", "/api/accounts/**", "/api/products/**" ,"/api/dashboard/summary"};
 	
 	@Bean
 	public JwtAuthenticationConverter jwtAuthenticationConverter() {
@@ -49,6 +49,7 @@ public class SecurityConfig {
 						auth -> auth
 								.requestMatchers(HttpMethod.POST, PUBLIC_POST_URLS).permitAll()
 								.requestMatchers(HttpMethod.GET, PUBLIC_GET_URLS).permitAll()
+								.requestMatchers("/uploads/**").permitAll()
 								.anyRequest().authenticated())
 				.oauth2ResourceServer(
 						oauth2 -> oauth2

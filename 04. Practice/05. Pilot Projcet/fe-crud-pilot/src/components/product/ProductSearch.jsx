@@ -14,6 +14,12 @@ const ProductSearch = () => {
   const [totalPages, setTotalPages] = useState(0)
   const [totalElements, setTotalElements] = useState(0)
 
+  const setCommon = (response) => {
+    setProducts(response.data.content)
+    setTotalPages(response.data.page.totalPages)
+    setTotalElements(response.data.page.totalElements)
+  }
+
   const handleSearch = () => {
     setCurrentPage(0)
     if (
@@ -24,17 +30,13 @@ const ProductSearch = () => {
     ) {
       searchProducts(keyword, brandId || '', minPrice || '', maxPrice || '')
         .then((response) => {
-          setProducts(response.data.content)
-          setTotalPages(response.data.page.totalPages)
-          setTotalElements(response.data.page.totalElements)
+          setCommon(response)
         })
         .catch((error) => console.log(error))
     } else {
       listProducts(0)
         .then((response) => {
-          setProducts(response.data.content)
-          setTotalPages(response.data.page.totalPages)
-          setTotalElements(response.data.age.totalElements)
+          setCommon(response)
         })
         .catch((error) => console.log(error))
     }
@@ -42,9 +44,7 @@ const ProductSearch = () => {
   useEffect(() => {
     listProducts(currentPage)
       .then((response) => {
-        setProducts(response.data.content)
-        setTotalPages(response.data.page.totalPages)
-        setTotalElements(response.data.page.totalElements)
+        setCommon(response)
       })
       .catch((error) => console.log(error))
   }, [currentPage])

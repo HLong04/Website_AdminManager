@@ -10,6 +10,13 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("api/brands")
@@ -51,4 +58,15 @@ public class BrandController {
 		return ResponseEntity.ok(brandService.delete(id));
 	}
 	
+	@PostMapping("/upload")
+	public ResponseEntity<String> uploadPhoto(@RequestParam("file") MultipartFile file) throws IOException {
+		String fileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
+		Path uploadPath = Paths.get("uploads/brands/");
+		
+		if (!Files.exists(uploadPath)) {
+			Files.createDirectories(uploadPath); // tạo folder nếu chưa có
+		}
+		Files.copy(file.getInputStream(), uploadPath.resolve(fileName));
+		return ResponseEntity.ok(fileName);// trả về tên file cho FE
+	}
 }

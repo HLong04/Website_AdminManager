@@ -19,19 +19,28 @@ const Login = () => {
       loginAuth(username, password)
         .then((response) => {
           const role = response.data.role
-          localStorage.setItem('token', response.data.token)
-          localStorage.setItem('role', role)
-          localStorage.setItem('accountId', response.data.id)
+          const token = response.data.token
 
           if (role === 'ADMIN') {
+            localStorage.setItem('token', token)
+            localStorage.setItem('role', role)
+            localStorage.setItem('accountId', response.data.id)
             navigator('/admin')
           } else {
-            navigator('/admin')
+            setError({
+              ...error,
+              general: 'Bạn không có quyền đăng nhập vào hệ thống',
+            })
           }
         })
         .catch((error) => {
-          console.log(error)
-          setError({ ...error, general: 'Sai tài khoản hoặc mật khẩu' })
+          const message = error.response.data.message
+          if (message) {
+            setError({ ...error, general: message })
+          } else {
+            console.log(error)
+            setError({ ...error, general: 'Lỗi không xác định' })
+          }
         })
     }
   }
@@ -66,7 +75,7 @@ const Login = () => {
               <i className='bi bi-shield-lock fs-2'></i>
             </div>
             <h3 className='fw-bold text-dark'>Đăng Nhập</h3>
-            <p className='text-muted small'>Chào mừng ní quay trở lại!</p>
+            <p className='text-muted small'>Chào mừng quay trở lại!</p>
           </div>
 
           <form>

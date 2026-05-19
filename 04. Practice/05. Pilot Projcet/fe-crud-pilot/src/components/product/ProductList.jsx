@@ -8,6 +8,9 @@ const ProductList = ({
   onPageChange,
 }) => {
   const navigator = useNavigate()
+  const role = localStorage.getItem('role')
+  const token = localStorage.getItem('token')
+
   const AddNewProduct = () => {
     navigator('/admin/products/create')
   }
@@ -22,12 +25,14 @@ const ProductList = ({
       <div className='card shadow-sm border-0'>
         <div className='card-header bg-white py-3 d-flex justify-content-between align-items-center'>
           <h5 className='mb-0 fw-bold text-dark'>Danh sách sản phẩm</h5>
-          <button
-            className='btn btn-success btn-sm shadow-sm'
-            onClick={AddNewProduct}
-          >
-            <i className='bi bi-plus-lg me-1'></i> Thêm mới
-          </button>
+          {token && role === 'ADMIN' && (
+            <button
+              className='btn btn-success btn-sm shadow-sm'
+              onClick={AddNewProduct}
+            >
+              <i className='bi bi-plus-lg me-1'></i> Thêm mới
+            </button>
+          )}
         </div>
 
         <div className='card-body p-0'>
@@ -47,8 +52,12 @@ const ProductList = ({
                   <th className='text-center d-none d-md-table-cell'>
                     Số lượng
                   </th>
-                  <th className='text-center'>Trạng thái</th>
-                  <th className='text-center pe-4'>Thao tác</th>
+                  <th className='text-center d-none d-md-table-cell'>
+                    Trạng thái
+                  </th>
+                  {token && role === 'ADMIN' && (
+                    <th className='text-center pe-4'>Thao tác</th>
+                  )}
                 </tr>
               </thead>
               <tbody>
@@ -102,24 +111,26 @@ const ProductList = ({
                           {product.isActive ? 'Hoạt động' : 'Không hoạt động'}
                         </span>
                       </td>
-                      <td className='text-center pe-4'>
-                        <div className='btn-group shadow-sm'>
-                          <button
-                            className='btn btn-white btn-sm border'
-                            onClick={() => EditProduct(product.productId)}
-                            title='Sửa'
-                          >
-                            <i className='bi bi-pencil text-primary'></i>
-                          </button>
-                          <button
-                            className='btn btn-white btn-sm border'
-                            onClick={() => DeleteProduct(product.productId)}
-                            title='Xóa'
-                          >
-                            <i className='bi bi-trash text-danger'></i>
-                          </button>
-                        </div>
-                      </td>
+                      {token && role === 'ADMIN' && (
+                        <td className='text-center pe-4'>
+                          <div className='btn-group shadow-sm'>
+                            <button
+                              className='btn btn-white btn-sm border'
+                              onClick={() => EditProduct(product.productId)}
+                              title='Sửa'
+                            >
+                              <i className='bi bi-pencil text-primary'></i>
+                            </button>
+                            <button
+                              className='btn btn-white btn-sm border'
+                              onClick={() => DeleteProduct(product.productId)}
+                              title='Xóa'
+                            >
+                              <i className='bi bi-trash text-danger'></i>
+                            </button>
+                          </div>
+                        </td>
+                      )}
                     </tr>
                   ))
                 ) : (

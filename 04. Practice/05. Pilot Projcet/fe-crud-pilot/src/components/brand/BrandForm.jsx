@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react'
 import AdminLayout from '../layout/AdminLayout'
 import { useNavigate, useParams } from 'react-router-dom'
-import { createBrand, getBrandId, updateBrand } from '../service/BrandService'
+import {
+  createBrand,
+  getBrandId,
+  updateBrand,
+  uploadLogo,
+} from '../service/BrandService'
 
 const BrandForm = () => {
   const { id } = useParams()
@@ -187,24 +192,34 @@ const BrandForm = () => {
                     minHeight: '150px',
                   }}
                 >
-                  <img
-                    id='logo-preview'
-                    src={brand.logo}
-                    className='img-fluid rounded'
-                    alt='Preview'
-                    style={{
-                      maxHeight: '120px',
-                      objectFit: 'contain',
-                    }}
-                  />
+                  {brand.logo && (
+                    <img
+                      type='file'
+                      src={`http://localhost:8080/uploads/brands/${brand.logo}`}
+                      className='img-fluid rounded'
+                      alt='Preview'
+                      style={{
+                        maxHeight: '120px',
+                        objectFit: 'contain',
+                      }}
+                    />
+                  )}
                 </div>
-
                 <input
                   className='form-control form-control-sm'
                   type='file'
                   id='logo'
                   accept='image/*'
-                  value={brand.logo}
+                  onChange={(e) => {
+                    const file = e.target.files[0]
+                    if (file) {
+                      uploadLogo(file)
+                        .then((response) => {
+                          setBrand({ ...brand, logo: response.data })
+                        })
+                        .catch((error) => console.log(error))
+                    }
+                  }}
                 />
 
                 <div className='form-text small mt-2'>

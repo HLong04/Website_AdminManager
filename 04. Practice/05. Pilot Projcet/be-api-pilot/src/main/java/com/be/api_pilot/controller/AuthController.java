@@ -12,7 +12,6 @@ import com.be.api_pilot.service.IAuthService;
 import com.nimbusds.jose.JOSEException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.web.bind.annotation.*;
 
 import java.text.ParseException;
@@ -25,8 +24,6 @@ public class AuthController {
 	private IAuthService authService;
 	@Autowired
 	private IAccountService accountService;
-	@Autowired
-	private PathPatternRequestMatcher.Builder builder;
 	
 	@PostMapping("log-in")
 	public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) throws JOSEException {

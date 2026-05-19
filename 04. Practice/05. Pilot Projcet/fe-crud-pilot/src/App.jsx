@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import BrandSearch from './components/brand/BrandSearch'
 import ProductSearch from './components/product/ProductSearch'
 import ProductDelete from './components/product/ProductDelete'
@@ -15,6 +15,7 @@ import ChangePassword from './components/customer/ChangPassWord'
 import AdminProfile from './components/profile/AdminProfile'
 import Register from './components/auth/Register'
 import ProtectedRoute from './components/router/ProtectedRoute'
+import Unauthorized from './components/layout/Unauthorized'
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
           <Route path='/login' element={<Login />} />
           <Route path='/register' element={<Register />} />
           <Route path='/' element={<Dashboard />} />
+          <Route path='/unauthorized' element={<Unauthorized />} />
 
           <Route path='/admin' element={<Dashboard />} />
           <Route path='/admin/products' element={<ProductSearch />} />
@@ -65,6 +67,7 @@ function App() {
               element={<ChangePassword />}
             />
           </Route>
+          <Route path='*' element={<Navigate to={'/admin'} />} />
         </Routes>
       </BrowserRouter>
     </>

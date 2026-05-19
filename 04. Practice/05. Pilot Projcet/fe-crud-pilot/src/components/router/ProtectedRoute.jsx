@@ -7,7 +7,7 @@ const ProtectedRoute = () => {
 
   if (!token || !accountId) return <Navigate to='/login' />
 
-  if (role !== 'ADMIN') return <Navigate to='/admin' />
+  if (role !== 'ADMIN') return <Navigate to='/unauthorized' />
 
   return <Outlet />
 }

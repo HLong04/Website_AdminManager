@@ -5,7 +5,7 @@ export const SelectListBrands = ({ onChange, value }) => {
   const [brands, setBrands] = useState([])
 
   useEffect(() => {
-    listBrands()
+    listBrands(0, 100)
       .then((response) => {
         setBrands(response.data.content)
       })
