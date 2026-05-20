@@ -4,8 +4,6 @@ import com.be.api_pilot.enums.Role;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.Set;
-
 
 @Entity
 @Table(name = "accounts")
@@ -27,6 +25,7 @@ public class Account {
 	@Column(name = "contactName")
 	private String contactName;
 	
+	@Column(name = "email", unique = true, columnDefinition = "VARCHAR(255) COLLATE utf8mb4_unicode_ci")
 	private String email;
 	private String password;
 	private String phone;

@@ -13,7 +13,9 @@ import com.be.api_pilot.repository.ProductRepository;
 import com.be.api_pilot.service.IProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
@@ -37,7 +39,12 @@ public class ProductServiceImpl implements IProductService {
 	
 	@Override
 	public Page<ProductResponse> getAll(Pageable pageable) {
-		Page<ProductEntity> products = productRepository.findAll(pageable);
+		Pageable sortedPageable = PageRequest.of(
+				pageable.getPageNumber(),
+				pageable.getPageSize(),
+				Sort.by(Sort.Direction.DESC, "productID")
+		);
+		Page<ProductEntity> products = productRepository.findAll(sortedPageable);
 		return products.map(productMapper::toResponse);
 	}
 	

@@ -6,14 +6,12 @@ import { totalDashboard } from '../service/DashboardService'
 const DashboardUI = () => {
   const [totalProducts, setTotalProducts] = useState(0)
   const [totalBrands, setTotalBrands] = useState(0)
-  const [totalCustomers, setTotalCustomers] = useState(0)
 
   useEffect(() => {
     totalDashboard()
       .then((response) => {
         setTotalBrands(response.data.totalBrands)
         setTotalProducts(response.data.totalProducts)
-        setTotalCustomers(response.data.totalCustomers)
       })
       .catch((error) => console.log(error))
   }, [])
@@ -44,19 +42,6 @@ const DashboardUI = () => {
             </div>
             <div className='stat-card-value'>{totalBrands}</div>
             <div className='stat-card-desc'>Tổng brands</div>
-          </div>
-        </div>
-
-        <div className='col-12 col-md-4'>
-          <div className='stat-card'>
-            <div className='stat-card-header'>
-              <span className='stat-card-label'>Khách hàng</span>
-              <div className='stat-card-icon amber'>
-                <i className='bi bi-people'></i>
-              </div>
-            </div>
-            <div className='stat-card-value'>{totalCustomers}</div>
-            <div className='stat-card-desc'>Tổng khách hàng</div>
           </div>
         </div>
       </div>

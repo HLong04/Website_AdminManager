@@ -59,7 +59,7 @@ const BrandDelete = () => {
                 style={{ minHeight: '250px' }}
               >
                 <img
-                  src={brand.logo}
+                  src={`http://localhost:8080/uploads/brands/${brand.logo}`}
                   className='img-fluid rounded-circle shadow-sm bg-white p-2'
                   alt={brand.brandName}
                   style={{

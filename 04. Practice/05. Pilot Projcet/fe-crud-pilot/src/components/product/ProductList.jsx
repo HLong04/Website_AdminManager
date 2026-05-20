@@ -47,16 +47,35 @@ const ProductList = ({
                     ID
                   </th>
                   <th>Sản phẩm</th>
-                  <th className='d-none d-md-table-cell'>Thương hiệu</th>
-                  <th className='text-center'>Giá bán</th>
-                  <th className='text-center d-none d-md-table-cell'>
+                  {/* Cố định chiều rộng các cột phụ để không ép cột thao tác văng ra ngoài */}
+                  <th
+                    className='d-none d-md-table-cell'
+                    style={{ width: '130px' }}
+                  >
+                    Thương hiệu
+                  </th>
+                  <th
+                    className='text-end'
+                    style={{ width: '120px', whiteSpace: 'nowrap' }}
+                  >
+                    Giá bán
+                  </th>
+                  <th
+                    className='text-center d-none d-md-table-cell'
+                    style={{ width: '100px' }}
+                  >
                     Số lượng
                   </th>
-                  <th className='text-center d-none d-md-table-cell'>
+                  <th
+                    className='text-center d-none d-md-table-cell'
+                    style={{ width: '140px' }}
+                  >
                     Trạng thái
                   </th>
                   {token && role === 'ADMIN' && (
-                    <th className='text-center pe-4'>Thao tác</th>
+                    <th className='text-center pe-4' style={{ width: '110px' }}>
+                      Thao tác
+                    </th>
                   )}
                 </tr>
               </thead>
@@ -89,12 +108,15 @@ const ProductList = ({
                           </div>
                         </div>
                       </td>
-                      <td>
-                        <span className='badge bg-light text-dark border d-none d-md-table-cell'>
+                      <td className='d-none d-md-table-cell'>
+                        <span className='badge bg-light text-dark border'>
                           {product.brand.brandName}
                         </span>
                       </td>
-                      <td className='text-center fw-bold text-danger'>
+                      <td
+                        className='text-end fw-bold text-danger'
+                        style={{ whiteSpace: 'nowrap' }}
+                      >
                         {product.price.toLocaleString()}
                       </td>
                       <td className='text-center font-monospace d-none d-md-table-cell'>
@@ -135,9 +157,9 @@ const ProductList = ({
                   ))
                 ) : (
                   <tr>
-                    <td colSpan='50' className='text-center text-muted py-4'>
+                    <td colSpan='7' className='text-center text-muted py-4'>
                       <i className='bi bi-inbox fs-3 d-block mb-2'></i>
-                      Không có sản phẩm nào nào
+                      Không có sản phẩm nào
                     </td>
                   </tr>
                 )}
@@ -149,7 +171,7 @@ const ProductList = ({
         <div className='card-footer bg-white py-3'>
           <div className='d-flex justify-content-between align-items-center'>
             <div className='small text-muted'>
-              Tổng <strong>{totalElements}</strong> thương hiệu
+              Tổng <strong>{totalElements}</strong> sản phẩm
             </div>
 
             <nav aria-label='Page navigation'>

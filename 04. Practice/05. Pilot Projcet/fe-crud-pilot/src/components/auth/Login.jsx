@@ -70,6 +70,14 @@ const Login = () => {
     <div className='container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light login-container'>
       <div className='card shadow-lg border-0 login-card'>
         <div className='card-body p-5'>
+          <Link
+            to={'/'}
+            className='d-inline-flex align-items-center gap-1 text-muted text-decoration-none mb-4'
+            style={{ fontSize: '13px' }}
+          >
+            <i className='bi bi-arrow-left'></i>
+            Quay lại
+          </Link>
           <div className='text-center mb-4'>
             <div className='bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 login-logo'>
               <i className='bi bi-shield-lock fs-2'></i>
@@ -148,15 +156,6 @@ const Login = () => {
               VÀO HỆ THỐNG
             </button>
           </form>
-
-          <div className='text-center mt-4 pt-3 border-top'>
-            <p className='small text-muted mb-0'>
-              Chưa có tài khoản?{' '}
-              <Link to='/register' className='fw-bold text-decoration-none'>
-                Đăng ký tại đây
-              </Link>
-            </p>
-          </div>
         </div>
       </div>
     </div>

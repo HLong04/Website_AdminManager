@@ -13,8 +13,6 @@ import com.be.api_pilot.repository.AccountRepository;
 import com.be.api_pilot.service.IAccountService;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -32,25 +30,6 @@ public class AccountServiceImpl implements IAccountService {
 	
 	@Autowired
 	private PasswordEncoder passwordEncoder;
-	
-	@Override
-	public Page<AccountResponse> search(String keyword, Pageable pageable) {
-		Page<Account> accounts = accountRepository.search(keyword, pageable);
-		return accounts.map(accountMapper::toResponse);
-	}
-	
-	@Override
-	public Page<AccountResponse> getAll(Pageable pageable) {
-		Page<Account> accounts = accountRepository.getAllByUser(pageable);
-		return accounts.map(accountMapper::toResponse);
-	}
-	
-	@Override
-	@PreAuthorize("hasRole('ADMIN')")
-	public AccountResponse getById(Integer id) {
-		Account account = accountRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
-		return accountMapper.toResponse(account);
-	}
 	
 	@Override
 	@PreAuthorize("hasRole('ADMIN')")
@@ -89,14 +68,6 @@ public class AccountServiceImpl implements IAccountService {
 		account.setIsActive(request.getIsActive());
 		
 		return accountMapper.toResponse(accountRepository.save(account));
-	}
-	
-	@Override
-	@PreAuthorize("hasRole('ADMIN')")
-	public Boolean delete(Integer id) {
-		Account account = accountRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
-		accountRepository.delete(account);
-		return true;
 	}
 	
 	@Override

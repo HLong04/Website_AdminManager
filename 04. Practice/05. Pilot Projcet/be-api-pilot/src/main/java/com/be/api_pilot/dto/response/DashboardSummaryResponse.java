@@ -11,6 +11,5 @@ import lombok.Setter;
 @NoArgsConstructor
 public class DashboardSummaryResponse {
 	private long totalProducts;
-	private long totalCustomers;
 	private long totalBrands;
 }

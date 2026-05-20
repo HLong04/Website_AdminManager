@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import AdminLayout from '../layout/AdminLayout'
-import { changePassword, getCustomerId } from '../service/CustomerService'
+import { changePassword } from '../service/CustomerService'
 import { useNavigate } from 'react-router-dom'
+import { profileAuth } from '../service/AuthService'
 
 const AdminChangePassword = () => {
   const id = localStorage.getItem('accountId')
@@ -21,12 +22,12 @@ const AdminChangePassword = () => {
   const navigator = useNavigate()
 
   useEffect(() => {
-    getCustomerId(id)
+    profileAuth()
       .then((response) => {
-        setProfile(response.data)
+        setProfile(response)
       })
       .catch((error) => console.log(error))
-  }, [])
+  }, [id])
 
   const changePasswordAdmin = () => {
     if (validateForm()) {
@@ -100,9 +101,7 @@ const AdminChangePassword = () => {
             <div className='card-body pt-0 text-center'>
               <div style={{ marginTop: '-40px' }}></div>
               <h5 className='fw-bold mt-3 mb-1'>{profile.accountName}</h5>
-              <p className='text-secondary small mb-3'>
-                @{profile.contactName}
-              </p>
+              <p className='text-secondary small mb-3'>{profile.contactName}</p>
 
               <div className='d-inline-block px-3 py-1 rounded-pill bg-danger-subtle text-danger small fw-bold border border-danger-subtle mb-3'>
                 <i className='bi bi-shield-check me-1'></i> {profile.role}

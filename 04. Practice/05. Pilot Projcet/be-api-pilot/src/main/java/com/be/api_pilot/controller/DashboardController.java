@@ -24,10 +24,10 @@ public class DashboardController {
 	
 	@GetMapping("/summary")
 	public ResponseEntity<DashboardSummaryResponse> getDashboardSummary(){
-		long totalAccount = accountRepository.countAccountByRole(Role.USER);
+//		long totalAccount = accountRepository.countAccountByRole(Role.USER);
 		long totalProduct = productRepository.count();
 		long totalBrand = brandRepository.count();
-		DashboardSummaryResponse summary = new DashboardSummaryResponse(totalProduct, totalAccount, totalBrand);
+		DashboardSummaryResponse summary = new DashboardSummaryResponse(totalProduct, totalBrand);
 		
 		return ResponseEntity.ok(summary);
 	}

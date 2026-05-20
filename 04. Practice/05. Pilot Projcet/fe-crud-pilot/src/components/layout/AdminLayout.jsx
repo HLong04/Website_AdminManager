@@ -3,15 +3,28 @@ import Footer from './Footer'
 import SideBar from './SideBar'
 import { useNavigate } from 'react-router-dom'
 import { logoutAuth, profileAuth } from '../service/AuthService'
+import './AdminLayout.css'
 
 const AdminLayout = ({ children }) => {
   const accountId = localStorage.getItem('accountId')
   const token = localStorage.getItem('token')
   const role = localStorage.getItem('role')
-  const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth > 768)
+
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768)
+  const [isSidebarOpen, setIsSidebarOpen] = useState(!isMobile)
   const [showMenu, setShowMenu] = useState(false)
   const navigator = useNavigate()
   const [account, setAccount] = useState(null)
+
+  useEffect(() => {
+    const handleResize = () => {
+      const mobile = window.innerWidth <= 768
+      setIsMobile(mobile)
+      setIsSidebarOpen(!mobile)
+    }
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   useEffect(() => {
     if (token) {
@@ -22,7 +35,6 @@ const AdminLayout = ({ children }) => {
   }, [token])
 
   const handleLogout = () => {
-    const token = localStorage.getItem('token')
     logoutAuth(token)
       .then(() => {
         localStorage.clear()
@@ -32,13 +44,21 @@ const AdminLayout = ({ children }) => {
   }
 
   return (
-    <div className='d-flex' id='wrapper'>
+    <div className='d-flex position-relative' id='wrapper'>
       <SideBar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
-      <div id='page-content-wrapper' className='w-100'>
-        <nav className='top-header d-flex justify-content-between align-items-center'>
+
+      {isMobile && isSidebarOpen && (
+        <div
+          className='position-fixed top-0 start-0 w-100 h-100 bg-dark admin-backdrop'
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
+
+      <div id='page-content-wrapper' className='flex-grow-1'>
+        <nav className='top-header d-flex justify-content-between align-items-center p-3 border-bottom'>
           <div className='d-flex align-items-center'>
             <button
-              className='icon-btn me-2'
+              className='icon-btn me-2 btn btn-light'
               id='sidebar-toggle'
               title='Thu gọn/Mở rộng Sidebar'
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -47,39 +67,33 @@ const AdminLayout = ({ children }) => {
             </button>
           </div>
 
-          {/* Avatar với dropdown menu */}
           {token ? (
             <div className='position-relative ms-2'>
               <div
                 className='user-profile'
-                style={{ cursor: 'pointer' }}
                 onClick={() => setShowMenu(!showMenu)}
               >
                 <img
                   src='https://ui-avatars.com/api/?name=Admin+User&background=0d6efd&color=fff'
                   alt='User Avatar'
+                  className='rounded-circle'
+                  width='40'
+                  height='40'
                 />
               </div>
 
               {showMenu && (
                 <>
                   <div
-                    className='position-fixed top-0 start-0 w-100 h-100'
-                    style={{ zIndex: 999 }}
+                    className='position-fixed top-0 start-0 w-100 h-100 user-dropdown-backdrop'
                     onClick={() => setShowMenu(false)}
                   />
-                  <div
-                    className='position-absolute end-0 mt-2 bg-white rounded-3 shadow border'
-                    style={{ zIndex: 1000, minWidth: '200px' }}
-                  >
+                  <div className='position-absolute end-0 mt-2 bg-white rounded-3 shadow border user-dropdown-menu'>
                     <div className='px-3 py-2 border-bottom'>
                       <p className='fw-bold mb-0 small'>
                         {account?.accountName}
                       </p>
-                      <p
-                        className='text-muted mb-0'
-                        style={{ fontSize: '12px' }}
-                      >
+                      <p className='text-muted mb-0 user-email-text'>
                         {account?.email}
                       </p>
                     </div>
@@ -95,8 +109,8 @@ const AdminLayout = ({ children }) => {
                                   setShowMenu(false)
                                 }}
                               >
-                                <i className='bi bi-person-circle'></i>
-                                Thông tin cá nhân
+                                <i className='bi bi-person-circle'></i> Thông
+                                tin cá nhân
                               </button>
                             </li>
                             <li>
@@ -107,8 +121,7 @@ const AdminLayout = ({ children }) => {
                                   setShowMenu(false)
                                 }}
                               >
-                                <i className='bi bi-key'></i>
-                                Đổi mật khẩu
+                                <i className='bi bi-key'></i> Đổi mật khẩu
                               </button>
                             </li>
                           </>
@@ -116,12 +129,9 @@ const AdminLayout = ({ children }) => {
                         <li className='border-top'>
                           <button
                             className='btn btn-link text-danger text-decoration-none w-100 text-start px-3 py-2 d-flex align-items-center gap-2'
-                            onClick={() => {
-                              handleLogout()
-                            }}
+                            onClick={() => handleLogout()}
                           >
-                            <i className='bi bi-box-arrow-right'></i>
-                            Đăng xuất
+                            <i className='bi bi-box-arrow-right'></i> Đăng xuất
                           </button>
                         </li>
                       </ul>
@@ -135,8 +145,7 @@ const AdminLayout = ({ children }) => {
                               setShowMenu(false)
                             }}
                           >
-                            <i className='bi bi-box-arrow-right'></i>
-                            Đăng nhập
+                            <i className='bi bi-box-arrow-right'></i> Đăng nhập
                           </button>
                         </li>
                       </ul>

@@ -15,43 +15,15 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("api/accounts")
 public class AccountController {
+	
 	@Autowired
 	private IAccountService accountService;
-	
-	@GetMapping
-	public ResponseEntity<Page<AccountResponse>> getAll(Pageable pageable) {
-		Page<AccountResponse> accounts = accountService.getAll(pageable);
-		return new ResponseEntity<>(accounts, HttpStatus.OK);
-	}
-	
-	@GetMapping("search")
-	public ResponseEntity<Page<AccountResponse>> search(@RequestParam String keyword,
-														Pageable pageable) {
-		Page<AccountResponse> accounts = accountService.search(keyword, pageable);
-		return new ResponseEntity<>(accounts, HttpStatus.OK);
-	}
-	
-	@GetMapping("{id}")
-	public ResponseEntity<AccountResponse> getById(@PathVariable("id") Integer id) {
-		return ResponseEntity.ok(accountService.getById(id));
-	}
-	
-	@PostMapping
-	public ResponseEntity<AccountResponse> create(@RequestBody CreateAccountRequest request) {
-		AccountResponse accountResponse = accountService.create(request);
-		return new ResponseEntity<>(accountResponse, HttpStatus.CREATED);
-	}
 	
 	@PutMapping("{id}")
 	public ResponseEntity<AccountResponse> update(@PathVariable Integer id,
 												  @RequestBody UpdateAccountRequest request) {
 		AccountResponse accountResponse = accountService.update(id, request);
 		return new ResponseEntity<>(accountResponse, HttpStatus.OK);
-	}
-	
-	@DeleteMapping("{id}")
-	public ResponseEntity<Boolean> delete(@PathVariable Integer id) {
-		return ResponseEntity.ok(accountService.delete(id));
 	}
 	
 	@PatchMapping("chang-password/{id}")

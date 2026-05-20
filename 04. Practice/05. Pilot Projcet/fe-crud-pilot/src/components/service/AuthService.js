@@ -1,4 +1,3 @@
-import axios from 'axios'
 import api from './api'
 
 const REST_API_URL_AUTH = '/auth'
@@ -16,9 +15,6 @@ export const profileAuth = async () => {
   const res = await api.get(`${REST_API_URL_AUTH}/my-info`)
   return res.data
 }
-
-export const registerAuth = (account) =>
-  axios.post(`${REST_API_URL_AUTH}/register`, account)
 
 export const logoutAuth = async (token) => {
   const res = await api.post(`${REST_API_URL_AUTH}/log-out`, { token })

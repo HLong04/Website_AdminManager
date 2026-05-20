@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import AdminLayout from '../layout/AdminLayout'
 import { useNavigate } from 'react-router-dom'
-import { getCustomerId, updateCustomer } from '../service/CustomerService'
+import { profileAuth } from '../service/AuthService'
+import { updateCustomer } from '../service/CustomerService'
 
 const AdminProfile = () => {
   const id = localStorage.getItem('accountId')
@@ -25,16 +26,16 @@ const AdminProfile = () => {
 
   useEffect(() => {
     if (id) {
-      getCustomerId(id)
+      profileAuth()
         .then((response) => {
-          setProfile(response.data)
+          setProfile(response)
           setAccount({
-            accountName: response.data.accountName || '',
-            contactName: response.data.contactName || '',
-            email: response.data.email || '',
-            phone: response.data.phone || '',
-            address: response.data.address || '',
-            role: response.data.role || '',
+            accountName: response.accountName || '',
+            contactName: response.contactName || '',
+            email: response.email || '',
+            phone: response.phone || '',
+            address: response.address || '',
+            role: response.role || '',
           })
         })
         .catch((error) => console.log(error))
@@ -95,7 +96,6 @@ const AdminProfile = () => {
         </p>
       </div>
 
-      {/* ✅ Thông báo thành công */}
       {success && (
         <div className='alert alert-success border-0 d-flex align-items-center mb-4'>
           <i className='bi bi-check-circle-fill me-2 fs-5'></i>
@@ -125,22 +125,12 @@ const AdminProfile = () => {
             </div>
             <div className='card-body text-center position-relative pt-0'>
               <h5 className='fw-bold mb-1'>{profile.accountName}</h5>
-              <p className='text-secondary small mb-3'>
-                @{profile.contactName}
-              </p>
-
-              <span className='badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill mb-3'>
-                <i
-                  className='bi bi-circle-fill small me-1'
-                  style={{ fontSize: '8px' }}
-                ></i>
-                Đang hoạt động
-              </span>
+              <p className='text-secondary small mb-3'>{profile.contactName}</p>
 
               <ul className='list-group list-group-flush text-start small border-top pt-3'>
                 <li className='list-group-item px-0 d-flex justify-content-between align-items-center bg-transparent border-0 py-1'>
                   <span className='text-muted'>
-                    <i className='bi bi-shield-check me-2'></i>Chức vụ
+                    <i className='bi bi-shield-check me-2'></i>Role
                   </span>
                   <span className='fw-medium'>{profile.role}</span>
                 </li>

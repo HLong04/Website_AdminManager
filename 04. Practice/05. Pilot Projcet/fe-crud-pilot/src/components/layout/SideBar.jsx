@@ -39,14 +39,6 @@ const SideBar = ({ isOpen, onClose }) => {
           <i className='bi bi-box-seam me-2'></i>
           Products
         </NavLink>
-        <NavLink
-          to='/admin/customers'
-          className='nav-link'
-          data-target='Customers'
-        >
-          <i className='bi bi-people me-2'></i>
-          Customers
-        </NavLink>
       </div>
     </div>
   )

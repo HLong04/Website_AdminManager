@@ -19,7 +19,7 @@ public class ProductEntity {
 	@Column(name = "productId")
 	private Integer productID;
 	
-	@Column(name = "productName")
+	@Column(name = "productName", unique = true, columnDefinition = "VARCHAR(255) COLLATE utf8mb4_unicode_ci")
 	private String productName;
 	
 	private String description;

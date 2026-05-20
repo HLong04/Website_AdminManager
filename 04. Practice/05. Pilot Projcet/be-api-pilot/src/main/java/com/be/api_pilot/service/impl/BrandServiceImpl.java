@@ -12,7 +12,9 @@ import com.be.api_pilot.repository.ProductRepository;
 import com.be.api_pilot.service.IBrandService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
@@ -36,7 +38,12 @@ public class BrandServiceImpl implements IBrandService {
 	
 	@Override
 	public Page<BrandResponse> getAll(Pageable pageable) {
-		Page<BrandEntity> brands = brandRepository.findAll(pageable);
+		Pageable sortedPageable = PageRequest.of(
+				pageable.getPageNumber(),
+				pageable.getPageSize(),
+				Sort.by(Sort.Direction.DESC, "brandID")
+		);
+		Page<BrandEntity> brands = brandRepository.findAll(sortedPageable);
 		return brands.map(brandMapper::toResponse);
 	}
 	

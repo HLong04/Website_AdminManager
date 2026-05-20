@@ -1,6 +1,5 @@
 package com.be.api_pilot.controller;
 
-import com.be.api_pilot.dto.request.CreateAccountRequest;
 import com.be.api_pilot.dto.request.LoginRequest;
 import com.be.api_pilot.dto.request.LogoutRequest;
 import com.be.api_pilot.dto.request.RefreshRequest;
@@ -28,12 +27,6 @@ public class AuthController {
 	@PostMapping("log-in")
 	public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) throws JOSEException {
 		LoginResponse accountResponse = authService.authenticate(request);
-		return ResponseEntity.ok(accountResponse);
-	}
-	
-	@PostMapping("register")
-	public ResponseEntity<AccountResponse> register(@RequestBody CreateAccountRequest request) {
-		AccountResponse accountResponse = accountService.create(request);
 		return ResponseEntity.ok(accountResponse);
 	}
 	
