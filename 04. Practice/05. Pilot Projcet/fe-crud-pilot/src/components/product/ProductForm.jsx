@@ -35,7 +35,11 @@ const ProductForm = () => {
     if (id) {
       getProductId(id)
         .then((response) => {
-          setProduct(response.data)
+          const data = response.data
+          setProduct({
+            ...data,
+            brandId: data.brand?.brandId || 0,
+          })
         })
         .catch((error) => console.log(error))
     }
@@ -60,6 +64,7 @@ const ProductForm = () => {
         updateProduct(id, product)
           .then(() => {
             setSuccess('Cập nhật product thành công')
+            navigator(-1)
           })
           .catch((error) => console.error(error))
       } else {
@@ -118,6 +123,24 @@ const ProductForm = () => {
           {success}
         </div>
       )}
+
+      <div className='bf-topbar'>
+        <div className='bf-topbar-left'>
+          <button className='bf-back-btn' onClick={() => navigator(-1)}>
+            <i className='bi bi-arrow-left'></i>
+          </button>
+          <h5 className='bf-page-title'>
+            {id ? 'Cập nhật sản phẩm' : 'Thêm sản phẩm'}
+          </h5>
+        </div>
+        <div className='bf-topbar-right'>
+          <button className='bf-btn-save' onClick={SaveOrUpdateProduct}>
+            <i className='bi bi-save2-fill'></i>
+            <span>{id ? 'Cập nhật' : 'Lưu'}</span>
+          </button>
+        </div>
+      </div>
+
       <form id='product-form'>
         <input
           type='hidden'
@@ -162,7 +185,7 @@ const ProductForm = () => {
                   <textarea
                     className='form-control'
                     id='description'
-                    rows='5'
+                    rows='3'
                     name='description'
                     value={product.description}
                     onChange={handleChange}
@@ -179,7 +202,7 @@ const ProductForm = () => {
 
               <div className='card-body p-4'>
                 <div className='row g-3'>
-                  <div className='col-md-6'>
+                  <div className='col-6'>
                     <label htmlFor='price' className='form-label fw-medium'>
                       Giá bán ($) <span className='text-danger'>*</span>
                     </label>
@@ -204,7 +227,7 @@ const ProductForm = () => {
                     </div>
                   </div>
 
-                  <div className='col-md-6'>
+                  <div className='col-6'>
                     <label htmlFor='quantity' className='form-label fw-medium'>
                       Số lượng trong kho <span className='text-danger'>*</span>
                     </label>
@@ -230,11 +253,11 @@ const ProductForm = () => {
           </div>
 
           <div className='col-lg-4'>
-            <div className='card shadow-sm border-0 mb-4'>
+            <div className='card shadow-sm border-0'>
               <div className='card-body p-4'>
+                {/* Trạng thái */}
                 <h6 className='fw-bold mb-3'>Trạng thái</h6>
-
-                <div className='form-check form-switch fs-5'>
+                <div className='form-check form-switch fs-5 mb-4'>
                   <input
                     className='form-check-input'
                     type='checkbox'
@@ -245,7 +268,6 @@ const ProductForm = () => {
                       setProduct({ ...product, isActive: e.target.checked })
                     }
                   />
-
                   <label
                     className='form-check-label fs-6 mt-1 ms-2'
                     htmlFor='isActive'
@@ -253,88 +275,66 @@ const ProductForm = () => {
                     Kích hoạt (Đang bán)
                   </label>
                 </div>
-              </div>
-            </div>
 
-            {/* Brand */}
-            <div className='card shadow-sm border-0 mb-4'>
-              <div className='card-body p-4'>
-                <h6 className='fw-bold mb-3'>Phân loại</h6>
-
-                <label htmlFor='brand' className='form-label fw-medium'>
-                  Thương hiệu <span className='text-danger'>*</span>
-                </label>
-                {error.brandId && (
-                  <div className='invalid-feedback d-block'>
-                    {error.brandId}
-                  </div>
-                )}
-                <SelectListBrands
-                  value={product.brandId}
-                  onChange={handleChange}
-                />
-              </div>
-            </div>
-
-            <div className='card shadow-sm border-0'>
-              <div className='card-body p-4'>
-                <h6 className='fw-bold mb-3'>Hình ảnh sản phẩm</h6>
-
-                <div
-                  className='text-center p-3 mb-3 border rounded bg-light'
-                  style={{
-                    borderStyle: 'dashed',
-                  }}
-                >
-                  {product.photo && (
-                    <img
-                      src={`http://localhost:8080/uploads/products/${product.photo}`}
-                      className='img-fluid rounded shadow-sm'
-                      style={{ maxHeight: '200px', objectFit: 'cover' }}
-                    />
+                {/* Phân loại */}
+                <div className='border-top pt-3 mb-4'>
+                  <h6 className='fw-bold mb-3'>Phân loại</h6>
+                  <label htmlFor='brand' className='form-label fw-medium'>
+                    Thương hiệu <span className='text-danger'>*</span>
+                  </label>
+                  {error.brandId && (
+                    <div className='invalid-feedback d-block'>
+                      {error.brandId}
+                    </div>
                   )}
+                  <SelectListBrands
+                    key={product.brandId}
+                    value={product.brandId}
+                    onChange={handleChange}
+                  />
                 </div>
-                <input
-                  type='file'
-                  id='photo'
-                  accept='image/*'
-                  onChange={(e) => {
-                    const file = e.target.files[0]
-                    if (file) {
-                      uploadPhoto(file)
-                        .then((response) => {
-                          setProduct({ ...product, photo: response.data })
-                        })
-                        .catch((error) => console.log(error))
-                    }
-                  }}
-                />
-
-                <div className='form-text small mt-2'>
-                  Định dạng hỗ trợ: JPG, PNG, WEBP.
+                {/* Hình ảnh */}
+                <div className='border-top pt-3'>
+                  <h6 className='fw-bold mb-3'>Hình ảnh sản phẩm</h6>
+                  <div
+                    className='text-center p-3 mb-3 border rounded bg-light'
+                    style={{ borderStyle: 'dashed' }}
+                  >
+                    {product.photo ? (
+                      <img
+                        src={`http://localhost:8080/uploads/products/${product.photo}`}
+                        className='img-fluid rounded shadow-sm'
+                        style={{ maxHeight: '200px', objectFit: 'cover' }}
+                      />
+                    ) : (
+                      <div className='text-muted small py-3'>
+                        <i className='bi bi-image fs-3 d-block mb-1'></i>
+                        Chưa có hình ảnh
+                      </div>
+                    )}
+                  </div>
+                  <input
+                    className='form-control form-control-sm'
+                    type='file'
+                    accept='image/*'
+                    onChange={(e) => {
+                      const file = e.target.files[0]
+                      if (file) {
+                        uploadPhoto(file)
+                          .then((response) =>
+                            setProduct({ ...product, photo: response.data }),
+                          )
+                          .catch((error) => console.log(error))
+                      }
+                    }}
+                  />
+                  <div className='form-text small mt-2'>
+                    Định dạng: JPG, PNG, WEBP.
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-
-        <div className='d-flex justify-content-end gap-2 mt-4 pt-3 border-top'>
-          <button
-            type='button'
-            className='btn btn-light border px-4'
-            onClick={() => navigator('/admin/products')}
-          >
-            Hủy bỏ
-          </button>
-
-          <button
-            type='button'
-            className='btn btn-primary px-5 shadow-sm'
-            onClick={SaveOrUpdateProduct}
-          >
-            <i className='bi bi-save me-1'></i>
-            Lưu thông tin
-          </button>
         </div>
       </form>
     </AdminLayout>

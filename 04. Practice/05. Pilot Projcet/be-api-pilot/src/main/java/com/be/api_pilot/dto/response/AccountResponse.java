@@ -1,9 +1,7 @@
 package com.be.api_pilot.dto.response;
 
-import com.be.api_pilot.enums.Role;
+import com.be.api_pilot.entity.Role;
 import lombok.*;
-
-import java.util.Set;
 
 @Getter
 @Setter

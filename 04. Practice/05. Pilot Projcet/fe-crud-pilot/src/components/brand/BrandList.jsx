@@ -23,9 +23,11 @@ const BrandList = ({
 
   return (
     <>
-      <div className='card shadow-sm border-0'>
-        <div className='card-header bg-white py-3 d-flex justify-content-between align-items-center'>
-          <h5 className='mb-0 fw-bold text-dark'>Danh sách thương hiệu</h5>
+      <div className='card shadow-sm border-0 mb-4'>
+        <div className='card-header bg-white py-1 d-flex justify-content-between align-items-center'>
+          <div className='mb-0'>
+            Tổng <strong>{totalElements}</strong> thương hiệu
+          </div>
           {token && role === 'ADMIN' && (
             <button
               className='btn btn-success btn-sm shadow-sm'
@@ -41,14 +43,12 @@ const BrandList = ({
             <table className='table table-hover align-middle mb-0'>
               <thead className='table-light'>
                 <tr>
+                  <th style={{ width: '300px' }}>Thương hiệu</th>
+                  <th className='d-none d-md-table-cell'>Mô tả chi tiết</th>
                   <th
-                    className='d-none d-md-table-cell'
-                    style={{ width: '300px' }}
+                    className='text-center d-none d-md-table-cell'
+                    style={{ width: '150px' }}
                   >
-                    Thương hiệu
-                  </th>
-                  <th>Mô tả chi tiết</th>
-                  <th className='text-center' style={{ width: '150px' }}>
                     Trạng thái
                   </th>
                   {token && role === 'ADMIN' && (
@@ -64,13 +64,14 @@ const BrandList = ({
                     <tr key={brand.brandId}>
                       <td>
                         <div className='d-flex align-items-center gap-3'>
-                          <div className='bg-light rounded border d-flex align-items-center justify-content-center p-1'>
-                            <img
-                              src={`http://localhost:8080/uploads/brands/${brand.logo}`}
-                              alt={brand.brandName}
-                              style={{ width: '45px', height: '45px' }}
-                            />
-                          </div>
+                          <img
+                            src={`http://localhost:8080/uploads/brands/${brand.logo}`}
+                            alt={brand.brandName}
+                            className='rounded border d-none d-md-table-cell'
+                            width='45'
+                            height='45'
+                            style={{ objectFit: 'contain' }}
+                          />
                           <div className='fw-bold text-dark'>
                             {brand.brandName}
                           </div>
@@ -82,7 +83,7 @@ const BrandList = ({
                       >
                         {brand.description}
                       </td>
-                      <td className='text-center'>
+                      <td className='text-center d-none d-md-table-cell'>
                         <span
                           className={`badge rounded-pill ${
                             brand.status
@@ -117,7 +118,7 @@ const BrandList = ({
                   ))
                 ) : (
                   <tr>
-                    <td colSpan='4' className='text-center text-muted py-4'>
+                    <td colSpan='5' className='text-center text-muted py-4'>
                       <i className='bi bi-inbox fs-3 d-block mb-2'></i>
                       Không có thương hiệu nào
                     </td>
@@ -130,9 +131,7 @@ const BrandList = ({
 
         <div className='card-footer bg-white py-3'>
           <div className='d-flex justify-content-between align-items-center'>
-            <div className='small text-muted'>
-              Tổng <strong>{totalElements}</strong> thương hiệu
-            </div>
+            <div className='small text-muted' />
 
             <nav aria-label='Page navigation'>
               <ul className='pagination pagination-sm mb-0'>

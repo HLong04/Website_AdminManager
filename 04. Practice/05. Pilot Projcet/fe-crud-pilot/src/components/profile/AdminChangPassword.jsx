@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import AdminLayout from '../layout/AdminLayout'
-import { changePassword } from '../service/CustomerService'
 import { useNavigate } from 'react-router-dom'
-import { profileAuth } from '../service/AuthService'
+import { profileAuth, changePassword } from '../service/AuthService'
 
 const AdminChangePassword = () => {
   const id = localStorage.getItem('accountId')

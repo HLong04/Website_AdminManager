@@ -16,7 +16,7 @@ export const SelectListBrands = ({ onChange, value }) => {
     <select
       className='form-select'
       name='brandId'
-      id='brandName'
+      id='brandId'
       value={value}
       onChange={onChange}
     >

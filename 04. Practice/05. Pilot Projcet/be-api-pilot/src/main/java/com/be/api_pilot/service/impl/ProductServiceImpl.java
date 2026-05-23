@@ -23,59 +23,52 @@ import java.math.BigDecimal;
 
 @Service
 public class ProductServiceImpl implements IProductService {
-	
 	@Autowired
 	private ProductRepository productRepository;
 	@Autowired
 	private BrandRepository brandRepository;
 	@Autowired
 	private ProductMapper productMapper;
-	
+
 	@Override
 	public Page<ProductResponse> search(String productName, BigDecimal minPrice, BigDecimal maxPrice, Integer brandId, Pageable pageable) {
 		Page<ProductEntity> products = productRepository.search(productName, brandId, minPrice, maxPrice, pageable);
 		return products.map(productMapper::toResponse);
 	}
-	
+
 	@Override
 	public Page<ProductResponse> getAll(Pageable pageable) {
 		Pageable sortedPageable = PageRequest.of(
 				pageable.getPageNumber(),
 				pageable.getPageSize(),
-				Sort.by(Sort.Direction.DESC, "productID")
-		);
+				Sort.by(Sort.Direction.DESC, "productId"));
 		Page<ProductEntity> products = productRepository.findAll(sortedPageable);
 		return products.map(productMapper::toResponse);
 	}
-	
+
 	@Override
 	@PreAuthorize("hasRole('ADMIN')")
 	public ProductResponse getById(Integer id) {
 		ProductEntity productEntity = productRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND));
 		return productMapper.toResponse(productEntity);
 	}
-	
+
 	@Override
 	@PreAuthorize("hasRole('ADMIN')")
 	public ProductResponse create(CreateProductRequest request) {
 		System.out.println("Request: " + request);
 		BrandEntity brandId = brandRepository.findById(request.getBrandId()).orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
-		
 		ProductEntity productEntity = productMapper.toEntity(request);
 		productEntity.setBrand(brandId);
 		System.out.println("Product found: " + productEntity);
 		return productMapper.toResponse(productRepository.save(productEntity));
 	}
-	
+
 	@Override
 	@PreAuthorize("hasRole('ADMIN')")
 	public ProductResponse update(Integer id, UpdateProductRequest request) {
-		System.out.println("ID: " + id);
-		System.out.println("Request: " + request);
 		ProductEntity productEntity = productRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND));
 		BrandEntity brandId = brandRepository.findById(request.getBrandId()).orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
-		System.out.println("Product found: " + productEntity); // ← xem product từ DB
-		
 		productEntity.setProductName(request.getProductName());
 		productEntity.setPrice(request.getPrice());
 		productEntity.setPhoto(request.getPhoto());
@@ -83,10 +76,9 @@ public class ProductServiceImpl implements IProductService {
 		productEntity.setBrand(brandId);
 		productEntity.setIsActive(request.getIsActive());
 		productEntity.setQuantity(request.getQuantity());
-		
 		return productMapper.toResponse(productRepository.save(productEntity));
 	}
-	
+
 	@Override
 	@PreAuthorize("hasRole('ADMIN')")
 	public Boolean delete(Integer id) {

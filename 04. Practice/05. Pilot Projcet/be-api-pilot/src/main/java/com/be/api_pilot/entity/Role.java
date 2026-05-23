@@ -1,4 +1,4 @@
-package com.be.api_pilot.enums;
+package com.be.api_pilot.entity;
 
 public enum Role {
 	ADMIN,

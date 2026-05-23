@@ -57,14 +57,16 @@ const AdminLayout = ({ children }) => {
       <div id='page-content-wrapper' className='flex-grow-1'>
         <nav className='top-header d-flex justify-content-between align-items-center p-3 border-bottom'>
           <div className='d-flex align-items-center'>
-            <button
-              className='icon-btn me-2 btn btn-light'
-              id='sidebar-toggle'
-              title='Thu gọn/Mở rộng Sidebar'
-              onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            >
-              <i className='bi bi-list fs-4'></i>
-            </button>
+            {isMobile && (
+              <button
+                className='icon-btn me-2 btn btn-light'
+                id='sidebar-toggle'
+                title='Thu gọn/Mở rộng Sidebar'
+                onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+              >
+                <i className='bi bi-list fs-4'></i>
+              </button>
+            )}
           </div>
 
           {token ? (

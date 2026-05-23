@@ -9,9 +9,8 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface AccountMapper {
-	
 	Account toEntity(CreateAccountRequest request);
-	
+
 	@Mapping(source = "accountID", target = "accountId")
 	AccountResponse toResponse(Account account);
 }

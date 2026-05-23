@@ -9,7 +9,7 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "Spring")
 public interface BrandMapper {
 	BrandEntity toEntity(CreateBrandRequest request);
-	
-	@Mapping(source = "brandID", target = "brandId")
+
+	@Mapping(source = "brandId", target = "brandId")
 	BrandResponse toResponse(BrandEntity brand);
 }

@@ -4,6 +4,7 @@ import com.be.api_pilot.dto.request.CreateBrandRequest;
 import com.be.api_pilot.dto.request.UpdateBrandRequest;
 import com.be.api_pilot.dto.response.BrandResponse;
 import com.be.api_pilot.entity.BrandEntity;
+import com.be.api_pilot.entity.ProductEntity;
 import com.be.api_pilot.exception.AppException;
 import com.be.api_pilot.exception.ErrorCode;
 import com.be.api_pilot.mapper.BrandMapper;
@@ -29,38 +30,38 @@ public class BrandServiceImpl implements IBrandService {
 	private BrandMapper brandMapper;
 	@Autowired
 	private ProductRepository productRepository;
-	
+
 	@Override
 	public Page<BrandResponse> search(String brandName, Pageable pageable) {
 		Page<BrandEntity> brands = brandRepository.findByBrandNameContainingIgnoreCase(brandName,pageable);
 		return brands.map(brandMapper::toResponse);
 	}
-	
+
 	@Override
 	public Page<BrandResponse> getAll(Pageable pageable) {
 		Pageable sortedPageable = PageRequest.of(
 				pageable.getPageNumber(),
 				pageable.getPageSize(),
-				Sort.by(Sort.Direction.DESC, "brandID")
+				Sort.by(Sort.Direction.ASC, "brandName")
 		);
 		Page<BrandEntity> brands = brandRepository.findAll(sortedPageable);
 		return brands.map(brandMapper::toResponse);
 	}
-	
+
 	@Override
 	@PreAuthorize("hasRole('ADMIN')")
 	public BrandResponse getById(Integer brandId) {
 		BrandEntity brandEntity = brandRepository.findById(brandId).orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
 		return brandMapper.toResponse(brandEntity);
 	}
-	
+
 	@Override
 	@PreAuthorize("hasRole('ADMIN')")
 	public BrandResponse create(CreateBrandRequest request) {
 		BrandEntity brandEntity = brandMapper.toEntity(request);
 		return brandMapper.toResponse(brandRepository.save(brandEntity));
 	}
-	
+
 	@Override
 	@PreAuthorize("hasRole('ADMIN')")
 	public BrandResponse update(Integer brandId, UpdateBrandRequest request) {
@@ -69,18 +70,16 @@ public class BrandServiceImpl implements IBrandService {
 		brandEntity.setDescription(request.getDescription());
 		brandEntity.setLogo(request.getLogo());
 		brandEntity.setStatus(request.getStatus());
-		
 		return brandMapper.toResponse(brandRepository.save(brandEntity));
 	}
-	
+
 	@Override
 	@PreAuthorize("hasRole('ADMIN')")
 	public Boolean delete(Integer brandId) {
 		BrandEntity brandEntity = brandRepository.findById(brandId).orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
-		if (productRepository.existsByBrand_BrandID(brandId))
-			throw new AppException(ErrorCode.PRODUCT_HAVE_BRAND);
-		brandRepository.deleteById(brandId);
+		List<ProductEntity> list = productRepository.findAllByBrand_BrandId(brandId);
+		productRepository.deleteAll(list);
+		brandRepository.delete(brandEntity);
 		return true;
 	}
-	
 }

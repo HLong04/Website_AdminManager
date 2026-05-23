@@ -1,6 +1,6 @@
 package com.be.api_pilot.dto.request;
 
-import com.be.api_pilot.enums.Role;
+import com.be.api_pilot.entity.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;

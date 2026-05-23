@@ -21,51 +21,50 @@ import java.util.UUID;
 @RestController
 @RequestMapping("api/brands")
 public class BrandController {
-	
 	@Autowired
 	private IBrandService brandService;
-	
+
 	@PostMapping
 	public ResponseEntity<BrandResponse> create(@RequestBody CreateBrandRequest request) {
 		BrandResponse brandResponse = brandService.create(request);
 		return new ResponseEntity<>(brandResponse, HttpStatus.CREATED);
 	}
-	
+
 	@GetMapping
 	public ResponseEntity<Page<BrandResponse>> getAll(Pageable pageable) {
 		Page<BrandResponse> brandResponses = brandService.getAll(pageable);
 		return new ResponseEntity<>(brandResponses, HttpStatus.OK);
 	}
-	
+
 	@GetMapping("search")
 	public ResponseEntity<Page<BrandResponse>> search(@RequestParam String brandName, Pageable pageable) {
 		Page<BrandResponse> brandResponses = brandService.search(brandName, pageable);
 		return new ResponseEntity<>(brandResponses, HttpStatus.OK);
 	}
-	
+
 	@GetMapping("{id}")
 	public ResponseEntity<BrandResponse> getById(@PathVariable("id") Integer id) {
 		return ResponseEntity.ok(brandService.getById(id));
 	}
-	
+
 	@PutMapping("{id}")
 	public ResponseEntity<BrandResponse> update(@PathVariable("id") Integer id, @RequestBody UpdateBrandRequest request) {
 		return ResponseEntity.ok(brandService.update(id, request));
 	}
-	
+
 	@DeleteMapping("{id}")
 	public ResponseEntity<Boolean> delete(@PathVariable Integer id) {
 		return ResponseEntity.ok(brandService.delete(id));
 	}
-	
+
 	@PostMapping("/upload")
 	public ResponseEntity<String> uploadPhoto(@RequestParam("file") MultipartFile file) throws IOException {
 		String fileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
 		Path uploadPath = Paths.get("uploads/brands/");
-		
-		if (!Files.exists(uploadPath)) {
+
+		if (!Files.exists(uploadPath))
 			Files.createDirectories(uploadPath); // tạo folder nếu chưa có
-		}
+
 		Files.copy(file.getInputStream(), uploadPath.resolve(fileName));
 		return ResponseEntity.ok(fileName);// trả về tên file cho FE
 	}

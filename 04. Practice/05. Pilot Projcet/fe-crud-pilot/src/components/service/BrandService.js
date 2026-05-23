@@ -1,11 +1,10 @@
 import api from './api'
-
 const REST_API_URL_BRAND = '/brands'
 
-export const listBrands = (page = 0, size = 10) =>
+export const listBrands = (page = 0, size = 5) =>
   api.get(`${REST_API_URL_BRAND}?page=${page}&size=${size}`)
 
-export const searchBrands = (brandName, page = 0, size = 10) =>
+export const searchBrands = (brandName, page = 0, size = 5) =>
   api.get(
     `${REST_API_URL_BRAND}/search?brandName=${brandName}&page=${page}&size=${size}`,
   )

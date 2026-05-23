@@ -23,8 +23,10 @@ const ProductList = ({
   return (
     <>
       <div className='card shadow-sm border-0'>
-        <div className='card-header bg-white py-3 d-flex justify-content-between align-items-center'>
-          <h5 className='mb-0 fw-bold text-dark'>Danh sách sản phẩm</h5>
+        <div className='card-header bg-white py-1 d-flex justify-content-between align-items-center'>
+          <div className='mb-0'>
+            Tổng <strong>{totalElements}</strong> sản phẩm
+          </div>
           {token && role === 'ADMIN' && (
             <button
               className='btn btn-success btn-sm shadow-sm'
@@ -170,10 +172,7 @@ const ProductList = ({
 
         <div className='card-footer bg-white py-3'>
           <div className='d-flex justify-content-between align-items-center'>
-            <div className='small text-muted'>
-              Tổng <strong>{totalElements}</strong> sản phẩm
-            </div>
-
+            <div className='small text-muted' />
             <nav aria-label='Page navigation'>
               <ul className='pagination pagination-sm mb-0'>
                 <li

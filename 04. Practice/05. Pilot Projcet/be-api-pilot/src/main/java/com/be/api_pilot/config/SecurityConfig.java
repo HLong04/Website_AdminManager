@@ -1,6 +1,7 @@
-package com.be.api_pilot.security;
+package com.be.api_pilot.config;
 
-import com.be.api_pilot.config.JwtAuthenticationEntryPoint;
+import com.be.api_pilot.security.CustomJwtDecoder;
+import com.be.api_pilot.security.JwtAuthenticationEntryPoint;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -22,15 +23,14 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
-@RequiredArgsConstructor
 public class SecurityConfig {
-	
+
 	@Autowired
 	private CustomJwtDecoder customJwtDecoder;
-	
+
 	private final String[] PUBLIC_POST_URLS = {"/api/auth/register", "/api/auth/log-in", "/api/auth/log-out", "/api/auth/refresh", "/api/products/upload", "/api/brands/upload"};
 	private final String[] PUBLIC_GET_URLS = {"/api/brands/**", "/api/products/**" ,"/api/dashboard/summary"};
-	
+
 	@Bean
 	public JwtAuthenticationConverter jwtAuthenticationConverter() {
 		JwtGrantedAuthoritiesConverter grantedAuthoritiesConverter = new JwtGrantedAuthoritiesConverter();
@@ -40,7 +40,7 @@ public class SecurityConfig {
 		converter.setJwtGrantedAuthoritiesConverter(grantedAuthoritiesConverter);
 		return converter;
 	}
-	
+
 	@Bean
 	public SecurityFilterChain filterChain(HttpSecurity http) {
 		http
@@ -62,19 +62,18 @@ public class SecurityConfig {
 				.csrf(AbstractHttpConfigurer::disable);
 		return http.build();
 	}
-	
+
 	@Bean
 	public CorsConfigurationSource corsConfigurationSource() {
 		CorsConfiguration corsConfiguration = new CorsConfiguration();
 		corsConfiguration.addAllowedOrigin("http://localhost:3000");
 		corsConfiguration.addAllowedMethod("*");
 		corsConfiguration.addAllowedHeader("*");
-		
 		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 		source.registerCorsConfiguration("/**", corsConfiguration);
 		return source;
 	}
-	
+
 	@Bean
 	public PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder();

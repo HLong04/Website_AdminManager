@@ -9,14 +9,13 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Repository
 public interface ProductRepository extends JpaRepository<ProductEntity, Integer> {
-	boolean existsByBrand_BrandID(Integer brandId);
-	
 	@Query("SELECT p FROM ProductEntity p WHERE " +
 		   "(:productName IS NULL OR p.productName LIKE %:productName%) AND " +
-		   "(:brandId IS NULL OR p.brand.brandID = :brandId) AND " +
+		   "(:brandId IS NULL OR p.brand.brandId = :brandId) AND " +
 		   "(:minPrice IS NULL OR p.price >= :minPrice) AND " +
 		   "(:maxPrice IS NULL OR p.price <= :maxPrice)")
 	Page<ProductEntity> search(
@@ -25,4 +24,6 @@ public interface ProductRepository extends JpaRepository<ProductEntity, Integer>
 			@Param("minPrice") BigDecimal minPrice,
 			@Param("maxPrice") BigDecimal maxPrice,
 			Pageable pageable);
+
+	List<ProductEntity> findAllByBrand_BrandId(Integer brandBrandID);
 }

@@ -17,13 +17,17 @@ const BrandDelete = () => {
 
   const removeBrand = () => {
     deleteBrand(id)
-      .then(() =>
-        navigator('/admin/brands', {
-          state: { message: 'Xóa thành công!', type: 'success' },
-        }),
+      .then(
+        () =>
+          window.confirm(
+            'Bạn có chắc chắn muốn xoá thương hiệu này không? Khi bạn xoá thì sẽ mất hoàn toàn dữ liệu của sản phẩm liên quan.',
+          ) &&
+          navigator('/admin/brands', {
+            state: { message: 'Xóa thành công!', type: 'success' },
+          }),
       )
       .catch((error) => {
-        setError(error.response?.data?.message || 'Không thể xóa!')
+        setError(error)
       })
   }
 

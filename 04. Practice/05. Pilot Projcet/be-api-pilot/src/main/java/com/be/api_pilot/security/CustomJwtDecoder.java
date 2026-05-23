@@ -11,15 +11,14 @@ import javax.crypto.spec.SecretKeySpec;
 
 @Component
 public class CustomJwtDecoder implements JwtDecoder {
-	
 	@Value("${jwt.secretKey}")
 	private String secretKey;
-	
+
 	@Autowired
 	private InvalidatedTokenRepository invalidatedTokenRepository;
-	
+
 	private NimbusJwtDecoder nimbusJwtDecoder;
-	
+
 	@Override
 	public Jwt decode(String token) throws JwtException {
 		if (nimbusJwtDecoder == null) {
@@ -30,7 +29,7 @@ public class CustomJwtDecoder implements JwtDecoder {
 					.build();
 		}
 		Jwt jwt = nimbusJwtDecoder.decode(token);
-		
+
 		String jwtId = jwt.getId();
 		if (invalidatedTokenRepository.existsById(jwtId)) {
 			throw new JwtException("Token đã bị logout");

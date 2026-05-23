@@ -2,7 +2,8 @@ import api from './api'
 
 const REST_API_URL_PRODUCT = '/products'
 
-export const listProducts = (page = 0, size = 10) =>
+// page destop = 5, page mobile = 7
+export const listProducts = (page = 0, size = 5) =>
   api.get(`${REST_API_URL_PRODUCT}?page=${page}&size=${size}`)
 
 export const searchProducts = (
@@ -11,7 +12,7 @@ export const searchProducts = (
   minPrice,
   maxPrice,
   page = 0,
-  size = 10,
+  size = 5,
 ) =>
   api.get(
     `${REST_API_URL_PRODUCT}/search?productName=${productName}&brandId=${brandId}&minPrice=${minPrice}&maxPrice=${maxPrice}&page=${page}&size=${size}`,

@@ -9,6 +9,6 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring")
 public interface ProductMapper {
 	ProductEntity toEntity(CreateProductRequest request);
-	@Mapping(source = "productID", target = "productId")
+	@Mapping(source = "productId", target = "productId")
 	ProductResponse toResponse(ProductEntity productEntity);
 }

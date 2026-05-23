@@ -13,25 +13,19 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @Builder
 public class ProductEntity {
-	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "productId")
-	private Integer productID;
-	
+	private Integer productId;
 	@Column(name = "productName", unique = true, columnDefinition = "VARCHAR(255) COLLATE utf8mb4_unicode_ci")
 	private String productName;
-	
 	private String description;
-	
 	@ManyToOne
 	@JoinColumn(name = "brandId")
 	private BrandEntity brand;
-	
 	private String photo;
 	private BigDecimal price;
 	private Integer quantity;
-	
 	@Column(name = "isActive")
 	private Boolean isActive;
 }

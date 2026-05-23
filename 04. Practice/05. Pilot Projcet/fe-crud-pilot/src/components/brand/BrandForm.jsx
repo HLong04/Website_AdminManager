@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import AdminLayout from '../layout/AdminLayout'
 import { useNavigate, useParams } from 'react-router-dom'
+import './BrandForm.css'
 import {
   createBrand,
   getBrandId,
@@ -47,7 +48,10 @@ const BrandForm = () => {
     if (validateForm()) {
       if (id) {
         updateBrand(id, brand)
-          .then(() => setSuccess('Cập nhật brand thành công'))
+          .then(() => {
+            setSuccess('Cập nhật brand thành công')
+            navigator(-1)
+          })
           .catch((error) => console.error(error))
       } else {
         createBrand(brand)
@@ -74,22 +78,6 @@ const BrandForm = () => {
     return isValid
   }
 
-  const pageTitle = () => {
-    if (id) {
-      return (
-        <h3 className='fw-bold mb-0' id='form-title'>
-          Update Brand
-        </h3>
-      )
-    } else {
-      return (
-        <h3 className='fw-bold mb-0' id='form-title'>
-          Create Brand
-        </h3>
-      )
-    }
-  }
-
   return (
     <AdminLayout>
       {success && (
@@ -98,7 +86,23 @@ const BrandForm = () => {
           {success}
         </div>
       )}
-      <div className='mb-4'>{pageTitle()}</div>
+
+      <div className='bf-topbar'>
+        <div className='bf-topbar-left'>
+          <button className='bf-back-btn' onClick={() => navigator(-1)}>
+            <i className='bi bi-arrow-left'></i>
+          </button>
+          <h5 className='bf-page-title'>
+            {id ? 'Cập nhật thương hiệu' : 'Thêm thương hiệu'}
+          </h5>
+        </div>
+        <div className='bf-topbar-right'>
+          <button className='bf-btn-save' onClick={saveOrUpdateBrand}>
+            <i className='bi bi-save2-fill'></i>
+            <span>{id ? 'Cập nhật' : 'Lưu'}</span>
+          </button>
+        </div>
+      </div>
 
       <form id='brand-form' onSubmit={saveOrUpdateBrand}>
         <input type='hidden' id='brandID' name='brandID' value={id} />
@@ -137,11 +141,10 @@ const BrandForm = () => {
                   <label htmlFor='description' className='form-label fw-medium'>
                     Mô tả chi tiết
                   </label>
-
                   <textarea
                     className='form-control'
                     id='description'
-                    rows='5'
+                    rows='2'
                     name='description'
                     onChange={handleChange}
                     value={brand.description}
@@ -152,8 +155,8 @@ const BrandForm = () => {
           </div>
 
           <div className='col-lg-4'>
-            <div className='card shadow-sm border-0 mb-4'>
-              <div className='card-body p-4'>
+            <div className='card shadow-sm border-0 mb-3'>
+              <div className='card-body p-3'>
                 <h6 className='fw-bold mb-3'>Trạng thái</h6>
 
                 <div className='form-check form-switch fs-5'>
@@ -186,10 +189,10 @@ const BrandForm = () => {
                 <h6 className='fw-bold mb-3'>Logo thương hiệu</h6>
 
                 <div
-                  className='text-center p-3 mb-3 border rounded bg-light d-flex align-items-center justify-content-center'
+                  className='text-center p-3 mb-1 border rounded bg-light d-flex align-items-center justify-content-center'
                   style={{
                     borderStyle: 'dashed',
-                    minHeight: '150px',
+                    minHeight: '100px',
                   }}
                 >
                   {brand.logo && (
@@ -228,21 +231,6 @@ const BrandForm = () => {
               </div>
             </div>
           </div>
-        </div>
-
-        <div className='d-flex justify-content-end gap-2 mt-4 pt-3 border-top'>
-          <button
-            type='button'
-            className='btn btn-light border px-4'
-            onClick={() => navigator('/admin/brands')}
-          >
-            Hủy bỏ
-          </button>
-
-          <button type='submit' className='btn btn-primary px-5 shadow-sm'>
-            <i className='bi bi-save me-1'></i>
-            {id ? 'Cập nhật' : 'Lưu thông tin'}
-          </button>
         </div>
       </form>
     </AdminLayout>

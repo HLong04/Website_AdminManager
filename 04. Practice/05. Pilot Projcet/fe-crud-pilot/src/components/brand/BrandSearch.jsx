@@ -2,11 +2,13 @@ import AdminLayout from '../layout/AdminLayout'
 import BrandList from './BrandList'
 import { useEffect, useState } from 'react'
 import { listBrands, searchBrands } from '../service/BrandService'
+import usePageState from '../hook/usePageState'
 
 const BrandSearch = () => {
+  const [searchParams, setSearchParams] = usePageState('brandSearch')
+  const currentPage = Number(searchParams.get('page')) || 0
   const [keyword, setKeyword] = useState('')
   const [brands, setBrands] = useState([])
-  const [currentPage, setCurrentPage] = useState(0)
   const [totalPages, setTotalPages] = useState(0)
   const [totalElements, setTotalElements] = useState(0)
 
@@ -16,8 +18,15 @@ const BrandSearch = () => {
     setTotalElements(response.data.page.totalElements)
   }
 
+  const handlePageChange = (page) => {
+    setSearchParams((prev) => {
+      prev.set('page', page)
+      return prev
+    })
+  }
+
   const handleSearch = () => {
-    setCurrentPage(0)
+    handlePageChange(0)
     if (keyword.trim()) {
       searchBrands(keyword)
         .then((response) => {
@@ -34,19 +43,16 @@ const BrandSearch = () => {
   }
 
   useEffect(() => {
-    listBrands(currentPage)
-      .then((response) => {
-        setCommon(response)
-      })
-      .catch((error) => console.log(error))
+    listBrands(currentPage).then((res) => setCommon(res))
   }, [currentPage])
 
   return (
     <AdminLayout>
       <div className='card shadow-sm border-0 mb-4'>
         <div className='card-body p-3'>
-          <form className='row g-3 align-items-center'>
-            <div className='col-md-10'>
+          <h5 className='mb-0 fw-bold text-dark'>Danh sách thương hiệu</h5>
+          <form className='row py-3 g-3 align-items-center'>
+            <div className='col-12'>
               <div className='input-group'>
                 <span className='input-group-text bg-white border-end-0 text-muted'>
                   <i className='bi bi-search'></i>
@@ -56,19 +62,16 @@ const BrandSearch = () => {
                   className='form-control border-start-0'
                   value={keyword}
                   onChange={(e) => setKeyword(e.target.value)}
-                  placeholder='Tìm kiếm theo tên thương hiệu...'
+                  placeholder='Tên thương hiệu...'
                 />
+                <button
+                  type='button'
+                  className='btn btn-primary px-4'
+                  onClick={handleSearch}
+                >
+                  Tìm kiếm
+                </button>
               </div>
-            </div>
-
-            <div className='col-md-2'>
-              <button
-                type='button'
-                className='btn btn-primary w-100'
-                onClick={handleSearch}
-              >
-                Tìm kiếm
-              </button>
             </div>
           </form>
         </div>
@@ -78,9 +81,7 @@ const BrandSearch = () => {
         currentPage={currentPage}
         totalPages={totalPages}
         totalElements={totalElements}
-        onPageChange={(page) => {
-          setCurrentPage(page)
-        }}
+        onPageChange={handlePageChange}
       />
     </AdminLayout>
   )

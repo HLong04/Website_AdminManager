@@ -9,14 +9,9 @@ import org.springframework.data.domain.Pageable;
 
 public interface IBrandService {
 	Page<BrandResponse> search(String brandName, Pageable pageable);
-	
 	Page<BrandResponse> getAll(Pageable pageable);
-	
 	BrandResponse getById(Integer brandId);
-	
 	BrandResponse create(CreateBrandRequest request);
-	
 	BrandResponse update(Integer brandId, UpdateBrandRequest request);
-	
 	Boolean delete(Integer brandId);
 }

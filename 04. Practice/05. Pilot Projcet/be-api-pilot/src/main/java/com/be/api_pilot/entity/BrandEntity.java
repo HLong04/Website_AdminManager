@@ -14,7 +14,7 @@ public class BrandEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "brandId")
-	private Integer brandID;
+	private Integer brandId;
 	@Column(name = "brandName", unique = true, columnDefinition = "VARCHAR(255) COLLATE utf8mb4_unicode_ci")
 	private String brandName;
 	@Column(name = "logo")

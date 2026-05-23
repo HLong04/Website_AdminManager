@@ -1,4 +1,4 @@
-package com.be.api_pilot.config;
+package com.be.api_pilot.security;
 
 import com.be.api_pilot.dto.response.ApiResponse;
 import com.be.api_pilot.exception.ErrorCode;
@@ -18,13 +18,13 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
 		ErrorCode errorCode =  ErrorCode.UNAUTHORIZED;
 		response.setStatus(errorCode.getStatus().value());
 		response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-		
+
 		ApiResponse apiResponse = ApiResponse.builder()
 				.status(errorCode.getStatus().value())
 				.code(errorCode.getCode())
 				.message(errorCode.getMessage())
 				.build();
-		
+
 		ObjectMapper objectMapper = new ObjectMapper();
 		response.getWriter().write(objectMapper.writeValueAsString(apiResponse));
 		response.flushBuffer();
