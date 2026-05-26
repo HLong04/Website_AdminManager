@@ -1,71 +1,66 @@
 import { useEffect, useState } from 'react'
 import AdminLayout from '../layout/AdminLayout'
 import ProductList from './ProductList'
-import { listProducts, searchProducts } from '../service/ProductService'
+import { searchProducts } from '../service/ProductService'
 import { SelectListBrands } from '../common/ListHelp'
 import usePageState from '../hook/usePageState'
+import { useLocation } from 'react-router-dom'
+import { toast } from 'react-toastify'
+
+const DEFAULT_SEARCH = {
+  productName: '',
+  brandId: 0,
+  minPrice: '',
+  maxPrice: '',
+}
 
 const ProductSearch = () => {
-  const [searchParams, setSearchParams] = usePageState('productSearch') // ← bỏ isRestored
-
-  // Đọc từ URL
+  const [searchParams, setSearchParams] = usePageState('productSearch')
   const currentPage = Number(searchParams.get('page')) || 0
-  const keyword = searchParams.get('keyword') || ''
-  const brandId = Number(searchParams.get('brandId')) || 0
-  const minPrice = searchParams.get('minPrice') || ''
-  const maxPrice = searchParams.get('maxPrice') || ''
+  const location = useLocation()
 
-  const [inputKeyword, setInputKeyword] = useState(keyword)
-  const [inputMinPrice, setInputMinPrice] = useState(minPrice)
-  const [inputMaxPrice, setInputMaxPrice] = useState(maxPrice)
+  const [searchProduct, setSearchProduct] = useState(DEFAULT_SEARCH)
+  const [input, setInput] = useState(DEFAULT_SEARCH)
 
   const [products, setProducts] = useState([])
   const [totalPages, setTotalPages] = useState(0)
   const [totalElements, setTotalElements] = useState(0)
 
-  const setCommon = (response) => {
-    setProducts(response.data.content)
-    setTotalPages(response.data.page.totalPages)
-    setTotalElements(response.data.page.totalElements)
-  }
+  useEffect(() => {
+    //nếu resetPage = true thì xoá search param page và session để quay về trang 0
+    if (location.state?.resetPage) {
+      setSearchParams({ page: 0 })
+      sessionStorage.removeItem('productSearch')
+    }
+    // nếu message tồn tại thì hiển thị thông báo
+    if (location.state?.message) {
+      toast[location.state.type || 'success'](location.state.message)
+    }
+  }, [])
 
-  const updateParams = (overrides) => {
-    setSearchParams({
-      page: currentPage,
-      keyword,
-      brandId,
-      minPrice,
-      maxPrice,
-      ...overrides,
-    })
+  useEffect(() => {
+    searchProducts(searchProduct, currentPage)
+      .then((res) => {
+        setProducts(res.data.content)
+        setTotalPages(res.data.page.totalPages)
+        setTotalElements(res.data.page.totalElements)
+      })
+      .catch((err) => console.error(err))
+  }, [currentPage, searchProduct])
+
+  //update search param and trigger useEffect to search product
+  const handleSearch = () => {
+    setSearchProduct({ ...input })
+    setSearchParams({ page: 0 })
   }
 
   const handlePageChange = (page) => {
-    updateParams({ page })
+    setSearchParams({ page })
   }
 
-  const handleSearch = () => {
-    updateParams({
-      keyword: inputKeyword,
-      minPrice: inputMinPrice,
-      maxPrice: inputMaxPrice,
-      page: 0,
-    })
+  const handleInputChange = (field, value) => {
+    setInput((prev) => ({ ...prev, [field]: value }))
   }
-
-  useEffect(() => {
-    if (keyword || brandId || minPrice || maxPrice) {
-      searchProducts(
-        keyword,
-        brandId || '',
-        minPrice || '',
-        maxPrice || '',
-        currentPage,
-      ).then((res) => setCommon(res))
-    } else {
-      listProducts(currentPage).then((res) => setCommon(res))
-    }
-  }, [searchParams])
 
   return (
     <AdminLayout>
@@ -75,9 +70,9 @@ const ProductSearch = () => {
           <form className='row py-3 g-3 align-items-center'>
             <div className='col-md-2'>
               <SelectListBrands
-                value={brandId}
+                value={input.brandId}
                 onChange={(e) =>
-                  updateParams({ brandId: e.target.value, page: 0 })
+                  handleInputChange('brandId', parseInt(e.target.value) || 0)
                 }
               />
             </div>
@@ -88,16 +83,20 @@ const ProductSearch = () => {
                 <input
                   type='number'
                   className='form-control'
-                  value={inputMinPrice}
-                  onChange={(e) => setInputMinPrice(e.target.value)}
+                  value={input.minPrice}
+                  onChange={(e) =>
+                    handleInputChange('minPrice', e.target.value)
+                  }
                   placeholder='Min $'
                 />
                 <span className='input-group-text bg-light small'>đến</span>
                 <input
                   type='number'
                   className='form-control'
-                  value={inputMaxPrice}
-                  onChange={(e) => setInputMaxPrice(e.target.value)}
+                  value={input.maxPrice}
+                  onChange={(e) =>
+                    handleInputChange('maxPrice', e.target.value)
+                  }
                   placeholder='Max $'
                 />
               </div>
@@ -110,13 +109,15 @@ const ProductSearch = () => {
                 </span>
                 <input
                   type='text'
-                  value={inputKeyword}
-                  onChange={(e) => setInputKeyword(e.target.value)}
+                  value={input.productName}
+                  onChange={(e) =>
+                    handleInputChange('productName', e.target.value)
+                  }
                   className='form-control border-start-0'
                   placeholder='Tên sản phẩm...'
                 />
-                {Number(inputMinPrice) > Number(inputMaxPrice) &&
-                inputMaxPrice !== '' ? (
+                {Number(input.minPrice) > Number(input.maxPrice) &&
+                input.maxPrice !== '' ? (
                   <span className='input-group-text text-danger bg-danger-subtle small'>
                     Giá min &gt; max!
                   </span>

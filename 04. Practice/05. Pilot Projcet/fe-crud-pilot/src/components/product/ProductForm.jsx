@@ -22,7 +22,6 @@ const ProductForm = () => {
     quantity: '',
     isActive: true,
   })
-  const [success, setSuccess] = useState()
   const [error, setError] = useState({
     productName: '',
     photo: '',
@@ -47,14 +46,12 @@ const ProductForm = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target
-
     let parsedValue = value
     if (name === 'brandId') parsedValue = parseInt(value) || 0
     else if (name === 'quantity')
       parsedValue = value === '' ? '' : parseInt(value)
     else if (name === 'price')
       parsedValue = value === '' ? '' : parseFloat(value)
-
     setProduct({ ...product, [name]: parsedValue })
   }
 
@@ -63,8 +60,12 @@ const ProductForm = () => {
       if (id) {
         updateProduct(id, product)
           .then(() => {
-            setSuccess('Cập nhật product thành công')
-            navigator(-1)
+            navigator('/admin/products', {
+              state: {
+                message: 'Cập nhật sản phẩm thành công',
+                type: 'success',
+              },
+            })
           })
           .catch((error) => console.error(error))
       } else {
@@ -74,6 +75,7 @@ const ProductForm = () => {
               state: {
                 message: 'Thêm sản phẩm thành công!',
                 type: 'success',
+                resetPage: true,
               },
             }),
           )
@@ -117,13 +119,6 @@ const ProductForm = () => {
 
   return (
     <AdminLayout>
-      {success && (
-        <div className='alert alert-success border-0 d-flex align-items-center mb-4'>
-          <i className='bi bi-check-circle-fill me-2 fs-5'></i>
-          {success}
-        </div>
-      )}
-
       <div className='bf-topbar'>
         <div className='bf-topbar-left'>
           <button className='bf-back-btn' onClick={() => navigator(-1)}>
@@ -329,7 +324,7 @@ const ProductForm = () => {
                     }}
                   />
                   <div className='form-text small mt-2'>
-                    Định dạng: JPG, PNG, WEBP.
+                    Định dạng: JPG, PNG.
                   </div>
                 </div>
               </div>

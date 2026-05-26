@@ -1,6 +1,7 @@
 package com.be.api_pilot.controller;
 
 import com.be.api_pilot.dto.request.CreateProductRequest;
+import com.be.api_pilot.dto.request.SearchProductRequest;
 import com.be.api_pilot.dto.request.UpdateProductRequest;
 import com.be.api_pilot.dto.response.ProductResponse;
 import com.be.api_pilot.service.IProductService;
@@ -31,13 +32,10 @@ public class ProductController {
 		return new ResponseEntity<>(products, HttpStatus.OK);
 	}
 
-	@GetMapping("search")
-	public ResponseEntity<Page<ProductResponse>> search(@RequestParam(required = false) String productName,
-														@RequestParam(required = false) BigDecimal minPrice,
-														@RequestParam(required = false) BigDecimal maxPrice,
-														@RequestParam(required = false) Integer brandId,
+	@PostMapping("search")
+	public ResponseEntity<Page<ProductResponse>> search(@RequestBody(required = false) SearchProductRequest request,
 														Pageable pageable) {
-		Page<ProductResponse> products = productService.search(productName, minPrice, maxPrice, brandId, pageable);
+		Page<ProductResponse> products = productService.search(request, pageable);
 		return new ResponseEntity<>(products, HttpStatus.OK);
 	}
 

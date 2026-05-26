@@ -2,21 +2,21 @@ import api from './api'
 
 const REST_API_URL_PRODUCT = '/products'
 
-// page destop = 5, page mobile = 7
 export const listProducts = (page = 0, size = 5) =>
   api.get(`${REST_API_URL_PRODUCT}?page=${page}&size=${size}`)
 
-export const searchProducts = (
-  productName,
-  brandId,
-  minPrice,
-  maxPrice,
-  page = 0,
-  size = 5,
-) =>
-  api.get(
-    `${REST_API_URL_PRODUCT}/search?productName=${productName}&brandId=${brandId}&minPrice=${minPrice}&maxPrice=${maxPrice}&page=${page}&size=${size}`,
+export const searchProducts = (searchProduct, page = 0, size = 5) => {
+  const payload = {
+    productName: searchProduct.productName || null,
+    brandId: searchProduct.brandId || null,
+    minPrice: searchProduct.minPrice ? Number(searchProduct.minPrice) : null,
+    maxPrice: searchProduct.maxPrice ? Number(searchProduct.maxPrice) : null,
+  }
+  return api.post(
+    `${REST_API_URL_PRODUCT}/search?page=${page}&size=${size}&sort=productId,desc`,
+    payload,
   )
+}
 
 export const getProductId = (productId) =>
   api.get(`${REST_API_URL_PRODUCT}/${productId}`)

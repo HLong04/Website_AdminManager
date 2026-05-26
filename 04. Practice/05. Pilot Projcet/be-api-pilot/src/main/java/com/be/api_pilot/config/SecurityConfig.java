@@ -24,11 +24,10 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
-
 	@Autowired
 	private CustomJwtDecoder customJwtDecoder;
 
-	private final String[] PUBLIC_POST_URLS = {"/api/auth/register", "/api/auth/log-in", "/api/auth/log-out", "/api/auth/refresh", "/api/products/upload", "/api/brands/upload"};
+	private final String[] PUBLIC_POST_URLS = {"/api/auth/register", "/api/auth/log-in", "/api/auth/log-out", "/api/auth/refresh", "/api/products/upload", "/api/brands/upload", "/api/products/search"};
 	private final String[] PUBLIC_GET_URLS = {"/api/brands/**", "/api/products/**" ,"/api/dashboard/summary"};
 
 	@Bean

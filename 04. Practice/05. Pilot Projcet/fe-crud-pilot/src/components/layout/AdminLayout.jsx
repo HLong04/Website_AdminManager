@@ -87,7 +87,7 @@ const AdminLayout = ({ children }) => {
               {showMenu && (
                 <>
                   <div
-                    className='position-fixed top-0 start-0 w-100 h-100 user-dropdown-backdrop'
+                    className='position-fixed top-0 start-0 w-100 h-100'
                     onClick={() => setShowMenu(false)}
                   />
                   <div className='position-absolute end-0 mt-2 bg-white rounded-3 shadow border user-dropdown-menu'>

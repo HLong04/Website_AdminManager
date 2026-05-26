@@ -2,13 +2,13 @@ spring:
   application:
     name: be-api-pilot
   datasource:
-    url: jdbc:mysql://localhost:3306/db_manager
-    username: root
-    password: admin
+    url: ${DBMS_CONNECTION}
+    username: ${DBMS_USERNAME}
+    password: ${DBMS_PASSWORD} 
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
   servlet:
     encoding:
       force: true

@@ -1,6 +1,7 @@
 package com.be.api_pilot.service.impl;
 
 import com.be.api_pilot.dto.request.CreateProductRequest;
+import com.be.api_pilot.dto.request.SearchProductRequest;
 import com.be.api_pilot.dto.request.UpdateProductRequest;
 import com.be.api_pilot.dto.response.ProductResponse;
 import com.be.api_pilot.entity.BrandEntity;
@@ -31,8 +32,13 @@ public class ProductServiceImpl implements IProductService {
 	private ProductMapper productMapper;
 
 	@Override
-	public Page<ProductResponse> search(String productName, BigDecimal minPrice, BigDecimal maxPrice, Integer brandId, Pageable pageable) {
-		Page<ProductEntity> products = productRepository.search(productName, brandId, minPrice, maxPrice, pageable);
+	public Page<ProductResponse> search(SearchProductRequest request, Pageable pageable) {
+		Page<ProductEntity> products = productRepository.search(
+				request.getProductName(),
+				request.getBrandId(),
+				request.getMinPrice(),
+				request.getMaxPrice(),
+				pageable);
 		return products.map(productMapper::toResponse);
 	}
 

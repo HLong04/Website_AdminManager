@@ -27,6 +27,7 @@ const AdminProfile = () => {
     if (id) {
       profileAuth()
         .then((response) => {
+          console.log(response)
           setProfile(response)
           setAccount({
             accountName: response.accountName || '',
@@ -174,7 +175,7 @@ const AdminProfile = () => {
                     <input
                       type='text'
                       className='form-control bg-light'
-                      value={profile.contactName}
+                      value={account.contactName}
                       readOnly
                       title='Không thể thay đổi tên đăng nhập'
                     />

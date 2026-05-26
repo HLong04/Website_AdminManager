@@ -1,12 +1,16 @@
 import AdminLayout from '../layout/AdminLayout'
 import BrandList from './BrandList'
 import { useEffect, useState } from 'react'
-import { listBrands, searchBrands } from '../service/BrandService'
+import { listBrandsSortId, searchBrands } from '../service/BrandService'
 import usePageState from '../hook/usePageState'
+import { useLocation } from 'react-router-dom'
+import { toast } from 'react-toastify'
 
 const BrandSearch = () => {
   const [searchParams, setSearchParams] = usePageState('brandSearch')
   const currentPage = Number(searchParams.get('page')) || 0
+  const location = useLocation()
+
   const [keyword, setKeyword] = useState('')
   const [brands, setBrands] = useState([])
   const [totalPages, setTotalPages] = useState(0)
@@ -17,6 +21,19 @@ const BrandSearch = () => {
     setTotalPages(response.data.page.totalPages)
     setTotalElements(response.data.page.totalElements)
   }
+
+  useEffect(() => {
+    console.log('location.state:', location.state) // ← thêm dòng này
+
+    if (location.state?.resetPage) {
+      setSearchParams({ page: 0 })
+      sessionStorage.removeItem('brandSearch')
+    }
+    if (location.state?.message) {
+      toast[location.state.type || 'success'](location.state.message)
+      window.history.replaceState({}, '') // ← thêm dòng này
+    }
+  }, [])
 
   const handlePageChange = (page) => {
     setSearchParams((prev) => {
@@ -34,7 +51,7 @@ const BrandSearch = () => {
         })
         .catch((error) => console.log(error))
     } else {
-      listBrands(0)
+      listBrandsSortId(0)
         .then((response) => {
           setCommon(response)
         })
@@ -43,7 +60,7 @@ const BrandSearch = () => {
   }
 
   useEffect(() => {
-    listBrands(currentPage).then((res) => setCommon(res))
+    listBrandsSortId(currentPage).then((res) => setCommon(res))
   }, [currentPage])
 
   return (

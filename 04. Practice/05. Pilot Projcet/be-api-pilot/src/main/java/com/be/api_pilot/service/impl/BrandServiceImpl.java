@@ -47,7 +47,18 @@ public class BrandServiceImpl implements IBrandService {
 		Page<BrandEntity> brands = brandRepository.findAll(sortedPageable);
 		return brands.map(brandMapper::toResponse);
 	}
-
+	
+	@Override
+	public Page<BrandResponse> getAllBrandSortId(Pageable pageable) {
+		Pageable sortedPageable = PageRequest.of(
+				pageable.getPageNumber(),
+				pageable.getPageSize(),
+				Sort.by(Sort.Direction.DESC, "brandId")
+		);
+		Page<BrandEntity> brands = brandRepository.findAll(sortedPageable);
+		return brands.map(brandMapper::toResponse);
+	}
+	
 	@Override
 	@PreAuthorize("hasRole('ADMIN')")
 	public BrandResponse getById(Integer brandId) {

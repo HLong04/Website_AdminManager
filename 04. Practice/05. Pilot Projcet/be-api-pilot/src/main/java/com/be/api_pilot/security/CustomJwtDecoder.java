@@ -1,6 +1,7 @@
 package com.be.api_pilot.security;
 
 import com.be.api_pilot.repository.InvalidatedTokenRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
@@ -9,6 +10,7 @@ import org.springframework.stereotype.Component;
 
 import javax.crypto.spec.SecretKeySpec;
 
+@Slf4j
 @Component
 public class CustomJwtDecoder implements JwtDecoder {
 	@Value("${jwt.secretKey}")

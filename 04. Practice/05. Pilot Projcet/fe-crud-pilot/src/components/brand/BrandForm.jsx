@@ -18,7 +18,6 @@ const BrandForm = () => {
     description: '',
     status: '',
   })
-  const [success, setSuccess] = useState('')
   const [error, setError] = useState({
     brandName: '',
   })
@@ -49,14 +48,24 @@ const BrandForm = () => {
       if (id) {
         updateBrand(id, brand)
           .then(() => {
-            setSuccess('Cập nhật brand thành công')
-            navigator(-1)
+            navigator('/admin/brands', {
+              state: {
+                message: 'Cập nhật thương hiệu thành công',
+                type: 'success',
+              },
+            })
           })
           .catch((error) => console.error(error))
       } else {
         createBrand(brand)
           .then(() => {
-            navigator('/admin/brands')
+            navigator('/admin/brands', {
+              state: {
+                message: 'Thêm thương hiệu thành công',
+                type: 'success',
+                resetPage: true,
+              },
+            })
           })
           .catch((error) => console.error(error))
       }
@@ -66,27 +75,18 @@ const BrandForm = () => {
   const validateForm = () => {
     let isValid = true
     const errors = { ...error }
-
     if (brand.brandName.trim()) {
       errors.brandName = ''
     } else {
       errors.brandName = 'Tên thương hiệu không được để trống'
       isValid = false
     }
-
     setError(errors)
     return isValid
   }
 
   return (
     <AdminLayout>
-      {success && (
-        <div className='alert alert-success border-0 d-flex align-items-center mb-4'>
-          <i className='bi bi-check-circle-fill me-2 fs-5'></i>
-          {success}
-        </div>
-      )}
-
       <div className='bf-topbar'>
         <div className='bf-topbar-left'>
           <button className='bf-back-btn' onClick={() => navigator(-1)}>

@@ -22,6 +22,7 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
+      // const refreshToken = api.post('/auth/refresh')
       localStorage.removeItem('token')
       window.location.href = '/login'
     } else if (error.response?.status === 403) {
@@ -31,4 +32,5 @@ api.interceptors.response.use(
     return Promise.reject(error)
   },
 )
+
 export default api

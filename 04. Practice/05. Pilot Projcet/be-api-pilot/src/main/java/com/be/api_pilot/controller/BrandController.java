@@ -36,6 +36,12 @@ public class BrandController {
 		return new ResponseEntity<>(brandResponses, HttpStatus.OK);
 	}
 
+	@GetMapping("sort")
+	public ResponseEntity<Page<BrandResponse>> getAllBrandById(Pageable pageable) {
+		Page<BrandResponse> brandResponses = brandService.getAllBrandSortId(pageable);
+		return new ResponseEntity<>(brandResponses, HttpStatus.OK);
+	}
+
 	@GetMapping("search")
 	public ResponseEntity<Page<BrandResponse>> search(@RequestParam String brandName, Pageable pageable) {
 		Page<BrandResponse> brandResponses = brandService.search(brandName, pageable);

@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom'
 const usePageState = (pageKey) => {
   const [searchParams, setSearchParams] = useSearchParams()
 
-  // Đọc sessionStorage ngay lúc render — không cần đợi effect
+  // Đọc sessionStorage ngay lúc render
   const effectiveParams = useMemo(() => {
     if (searchParams.toString() === '') {
       const saved = sessionStorage.getItem(pageKey)
