@@ -16,12 +16,6 @@ export const profileAuth = async () => {
   return res.data
 }
 
-export const updateCustomer = (customerId, customer) =>
-  api.put(`${REST_API_URL_AUTH}/${customerId}`, customer)
-
-export const changePassword = (customerId, customer) =>
-  api.patch(`${REST_API_URL_AUTH}/chang-password/${customerId}`, customer)
-
 export const logoutAuth = async (token) => {
   const res = await api.post(`${REST_API_URL_AUTH}/log-out`, { token })
   localStorage.removeItem('token')

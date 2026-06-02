@@ -4,7 +4,7 @@ import ProductList from './ProductList'
 import { searchProducts } from '../service/ProductService'
 import { SelectListBrands } from '../common/ListHelp'
 import usePageState from '../hook/usePageState'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 
 const DEFAULT_SEARCH = {
@@ -18,46 +18,76 @@ const ProductSearch = () => {
   const [searchParams, setSearchParams] = usePageState('productSearch')
   const currentPage = Number(searchParams.get('page')) || 0
   const location = useLocation()
-
+  const navigate = useNavigate()
   const [searchProduct, setSearchProduct] = useState(DEFAULT_SEARCH)
   const [input, setInput] = useState(DEFAULT_SEARCH)
-
   const [products, setProducts] = useState([])
   const [totalPages, setTotalPages] = useState(0)
   const [totalElements, setTotalElements] = useState(0)
 
+  // Lùi về trang trước khi xoá hết trang đó
   useEffect(() => {
-    //nếu resetPage = true thì xoá search param page và session để quay về trang 0
-    if (location.state?.resetPage) {
-      setSearchParams({ page: 0 })
-      sessionStorage.removeItem('productSearch')
-    }
-    // nếu message tồn tại thì hiển thị thông báo
     if (location.state?.message) {
       toast[location.state.type || 'success'](location.state.message)
+      navigate(location.pathname, { replace: true, state: null })
     }
   }, [])
 
   useEffect(() => {
     searchProducts(searchProduct, currentPage)
       .then((res) => {
-        setProducts(res.data.content)
-        setTotalPages(res.data.page.totalPages)
-        setTotalElements(res.data.page.totalElements)
+        const content = res.data.content
+        if (content.length === 0 && currentPage > 0) {
+          setSearchParams({ page: currentPage - 1 })
+        } else {
+          setProducts(content)
+          setTotalPages(res.data.page.totalPages)
+          setTotalElements(res.data.page.totalElements)
+        }
       })
       .catch((err) => console.error(err))
   }, [currentPage, searchProduct])
 
-  //update search param and trigger useEffect to search product
-  const handleSearch = () => {
-    setSearchProduct({ ...input })
+  const isFormEmpty =
+    input.productName.trim() === '' &&
+    input.brandId === 0 &&
+    input.minPrice === '' &&
+    input.maxPrice === ''
+
+  const isPriceError =
+    input.minPrice !== '' &&
+    input.maxPrice !== '' &&
+    Number(input.minPrice) > Number(input.maxPrice)
+
+  const isSearchDisabled = isFormEmpty || isPriceError
+
+  const handleReset = () => {
+    setInput(DEFAULT_SEARCH)
+    setSearchProduct(DEFAULT_SEARCH)
     setSearchParams({ page: 0 })
   }
 
-  const handlePageChange = (page) => {
-    setSearchParams({ page })
+  //update search param and trigger useEffect to search product
+  const handleSearch = () => {
+    setSearchProduct({ ...input })
+    setSearchParams({
+      page: 0,
+      productName: input.productName,
+      brandId: input.brandId,
+      minPrice: input.minPrice,
+      maxPrice: input.maxPrice,
+    })
   }
 
+  const handlePageChange = (page) => {
+    setSearchParams({
+      page,
+      productName: searchProduct.productName,
+      brandId: searchProduct.brandId,
+      minPrice: searchProduct.minPrice,
+      maxPrice: searchProduct.maxPrice,
+    })
+  }
   const handleInputChange = (field, value) => {
     setInput((prev) => ({ ...prev, [field]: value }))
   }
@@ -116,22 +146,29 @@ const ProductSearch = () => {
                   className='form-control border-start-0'
                   placeholder='Tên sản phẩm...'
                 />
-                {Number(input.minPrice) > Number(input.maxPrice) &&
-                input.maxPrice !== '' ? (
-                  <span className='input-group-text text-danger bg-danger-subtle small'>
-                    Giá min &gt; max!
-                  </span>
-                ) : (
-                  <button
-                    type='button'
-                    className='btn btn-primary px-4'
-                    onClick={handleSearch}
-                  >
-                    Tìm kiếm
-                  </button>
-                )}
+                <button
+                  type='button'
+                  className={`btn btn-primary px-4 ${isSearchDisabled ? 'disabled' : ''}`}
+                  onClick={handleSearch}
+                >
+                  Tìm kiếm
+                </button>
+                <button
+                  type='button'
+                  className='btn btn-light px-4 text-danger'
+                  onClick={handleReset}
+                >
+                  Dọn dẹp
+                </button>
               </div>
             </div>
+            {isPriceError && (
+              <div className='text-danger small mt-1'>
+                Giá tối thiểu {Number(input.minPrice).toLocaleString()} không
+                được lớn hơn giá tối đa{' '}
+                {Number(input.maxPrice).toLocaleString()}
+              </div>
+            )}
           </form>
         </div>
       </div>

@@ -1,67 +1,84 @@
+import { useEffect, useState } from 'react'
 import AdminLayout from '../layout/AdminLayout'
 import BrandList from './BrandList'
-import { useEffect, useState } from 'react'
 import { listBrandsSortId, searchBrands } from '../service/BrandService'
 import usePageState from '../hook/usePageState'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
+
+const DEFAULT_SEARCH = {
+  keyword: '',
+}
 
 const BrandSearch = () => {
   const [searchParams, setSearchParams] = usePageState('brandSearch')
   const currentPage = Number(searchParams.get('page')) || 0
   const location = useLocation()
-
-  const [keyword, setKeyword] = useState('')
+  const navigate = useNavigate()
+  const [searchBrand, setSearchBrand] = useState(DEFAULT_SEARCH)
+  const [input, setInput] = useState(DEFAULT_SEARCH)
   const [brands, setBrands] = useState([])
   const [totalPages, setTotalPages] = useState(0)
   const [totalElements, setTotalElements] = useState(0)
 
-  const setCommon = (response) => {
-    setBrands(response.data.content)
-    setTotalPages(response.data.page.totalPages)
-    setTotalElements(response.data.page.totalElements)
-  }
-
+  // Thông báo Toast
   useEffect(() => {
-    console.log('location.state:', location.state) // ← thêm dòng này
-
-    if (location.state?.resetPage) {
-      setSearchParams({ page: 0 })
-      sessionStorage.removeItem('brandSearch')
-    }
     if (location.state?.message) {
       toast[location.state.type || 'success'](location.state.message)
-      window.history.replaceState({}, '') // ← thêm dòng này
+      navigate(location.pathname, { replace: true, state: null })
     }
   }, [])
 
-  const handlePageChange = (page) => {
-    setSearchParams((prev) => {
-      prev.set('page', page)
-      return prev
+  useEffect(() => {
+    const fetchApi = searchBrand.keyword.trim()
+      ? searchBrands(searchBrand.keyword, currentPage)
+      : listBrandsSortId(currentPage)
+
+    fetchApi
+      .then((res) => {
+        const content = res.data.content
+        if (content.length === 0 && currentPage > 0) {
+          setSearchParams({ page: currentPage - 1 })
+        } else {
+          setBrands(content)
+          setTotalPages(res.data.page.totalPages)
+          setTotalElements(res.data.page.totalElements)
+        }
+      })
+      .catch((err) => console.error(err))
+  }, [currentPage, searchBrand])
+
+  // Điều kiện vô hiệu hóa nút
+  const isFormEmpty = input.keyword.trim() === ''
+  const isSearchDisabled = isFormEmpty
+
+  // Xử lý Reset
+  const handleReset = () => {
+    setInput(DEFAULT_SEARCH)
+    setSearchBrand(DEFAULT_SEARCH)
+    setSearchParams({ page: 0 })
+  }
+
+  // Xử lý Tìm kiếm
+  const handleSearch = () => {
+    setSearchBrand({ ...input })
+    setSearchParams({
+      page: 0,
+      keyword: input.keyword,
     })
   }
 
-  const handleSearch = () => {
-    handlePageChange(0)
-    if (keyword.trim()) {
-      searchBrands(keyword)
-        .then((response) => {
-          setCommon(response)
-        })
-        .catch((error) => console.log(error))
-    } else {
-      listBrandsSortId(0)
-        .then((response) => {
-          setCommon(response)
-        })
-        .catch((error) => console.log(error))
-    }
+  // Xử lý chuyển trang
+  const handlePageChange = (page) => {
+    setSearchParams({
+      page,
+      keyword: searchBrand.keyword,
+    })
   }
 
-  useEffect(() => {
-    listBrandsSortId(currentPage).then((res) => setCommon(res))
-  }, [currentPage])
+  const handleInputChange = (field, value) => {
+    setInput((prev) => ({ ...prev, [field]: value }))
+  }
 
   return (
     <AdminLayout>
@@ -69,30 +86,38 @@ const BrandSearch = () => {
         <div className='card-body p-3'>
           <h5 className='mb-0 fw-bold text-dark'>Danh sách thương hiệu</h5>
           <form className='row py-3 g-3 align-items-center'>
-            <div className='col-12'>
+            <div className='col-md-12'>
               <div className='input-group'>
                 <span className='input-group-text bg-white border-end-0 text-muted'>
                   <i className='bi bi-search'></i>
                 </span>
                 <input
                   type='text'
+                  value={input.keyword}
+                  onChange={(e) => handleInputChange('keyword', e.target.value)}
                   className='form-control border-start-0'
-                  value={keyword}
-                  onChange={(e) => setKeyword(e.target.value)}
                   placeholder='Tên thương hiệu...'
                 />
                 <button
                   type='button'
-                  className='btn btn-primary px-4'
+                  className={`btn btn-primary px-4 ${isSearchDisabled ? 'disabled' : ''}`}
                   onClick={handleSearch}
                 >
                   Tìm kiếm
+                </button>
+                <button
+                  type='button'
+                  className='btn btn-light px-4 text-danger'
+                  onClick={handleReset}
+                >
+                  Dọn dẹp
                 </button>
               </div>
             </div>
           </form>
         </div>
       </div>
+
       <BrandList
         brands={brands}
         currentPage={currentPage}

@@ -10,10 +10,6 @@ import java.text.ParseException;
 
 public interface IAuthService {
 	LoginResponse authenticate(LoginRequest loginRequest) throws JOSEException;
-	AccountResponse create(CreateAccountRequest request);
-	AccountResponse update(Integer id, UpdateAccountRequest request);
-	AccountResponse changePassword(Integer id, ChangePasswordAccountRequest request);
-	AccountResponse getMyInfo();
 	void logout(String token) throws ParseException;
 	AuthenticationResponse refresh(RefreshRequest request) throws ParseException, JOSEException;
 }

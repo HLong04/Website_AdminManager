@@ -8,19 +8,24 @@ import {
   updateBrand,
   uploadLogo,
 } from '../service/BrandService'
+import { useFileUpload } from '../hook/useFileUpload'
+import StatusConfirm from '../common/StatusConfirm'
 
 const BrandForm = () => {
   const { id } = useParams()
   const navigator = useNavigate()
+  const [showModal, setShowModal] = useState(false)
   const [brand, setBrand] = useState({
     brandName: '',
     logo: '',
     description: '',
-    status: '',
+    status: false,
   })
   const [error, setError] = useState({
     brandName: '',
+    logo: '',
   })
+  const [serverError, setServerError] = useState('')
 
   useEffect(() => {
     if (id) {
@@ -55,7 +60,10 @@ const BrandForm = () => {
               },
             })
           })
-          .catch((error) => console.error(error))
+          .catch((error) => {
+            setServerError(error.response?.data?.message)
+            console.error(error)
+          })
       } else {
         createBrand(brand)
           .then(() => {
@@ -67,7 +75,10 @@ const BrandForm = () => {
               },
             })
           })
-          .catch((error) => console.error(error))
+          .catch((error) => {
+            setServerError(error.response?.data?.message)
+            console.error(error)
+          })
       }
     }
   }
@@ -81,12 +92,33 @@ const BrandForm = () => {
       errors.brandName = 'Tên thương hiệu không được để trống'
       isValid = false
     }
+    if (!isValidFile) {
+      errors.logo = 'Đây không phải file ảnh!'
+      isValid = false
+    } else if (!brand.logo) {
+      errors.logo = 'Vui lòng chọn logo!'
+      isValid = false
+    } else {
+      errors.logo = ''
+    }
     setError(errors)
     return isValid
   }
 
+  const { previewImage, isValidFile, handleFileChange, removeImage } =
+    useFileUpload('logo', setError, error)
+
   return (
     <AdminLayout>
+      {showModal && (
+        <StatusConfirm
+          title='Xác nhận cập nhật trạng thái thương hiệu'
+          brandName={brand.brandName}
+          currentStatus={brand.status}
+          onConfirm={saveOrUpdateBrand}
+          onClose={() => setShowModal(false)}
+        />
+      )}
       <div className='bf-topbar'>
         <div className='bf-topbar-left'>
           <button className='bf-back-btn' onClick={() => navigator(-1)}>
@@ -97,14 +129,14 @@ const BrandForm = () => {
           </h5>
         </div>
         <div className='bf-topbar-right'>
-          <button className='bf-btn-save' onClick={saveOrUpdateBrand}>
+          <button className='bf-btn-save' onClick={() => setShowModal(true)}>
             <i className='bi bi-save2-fill'></i>
             <span>{id ? 'Cập nhật' : 'Lưu'}</span>
           </button>
         </div>
       </div>
 
-      <form id='brand-form' onSubmit={saveOrUpdateBrand}>
+      <form id='brand-form'>
         <input type='hidden' id='brandID' name='brandID' value={id} />
 
         <div className='row g-4'>
@@ -119,7 +151,6 @@ const BrandForm = () => {
                   <label htmlFor='brandName' className='form-label fw-medium'>
                     Tên thương hiệu <span className='text-danger'>*</span>
                   </label>
-
                   <input
                     type='text'
                     className='form-control'
@@ -127,14 +158,17 @@ const BrandForm = () => {
                     name='brandName'
                     value={brand.brandName}
                     onChange={handleChange}
-                    required
                   />
-                  <label
-                    className='form-check-label fs-6 mt-1 ms-2'
-                    htmlFor='status'
-                  >
-                    {brand.status ? 'Hoạt động' : 'Không hoạt động'}
-                  </label>
+                  {error.brandName && (
+                    <div className='invalid-feedback d-block'>
+                      {error.brandName}
+                    </div>
+                  )}
+                  {serverError && (
+                    <div className='invalid-feedback d-block'>
+                      {serverError}
+                    </div>
+                  )}
                 </div>
 
                 <div className='mb-0'>
@@ -158,7 +192,6 @@ const BrandForm = () => {
             <div className='card shadow-sm border-0 mb-3'>
               <div className='card-body p-3'>
                 <h6 className='fw-bold mb-3'>Trạng thái</h6>
-
                 <div className='form-check form-switch fs-5'>
                   <input
                     className='form-check-input'
@@ -169,7 +202,6 @@ const BrandForm = () => {
                     checked={brand.status}
                     onChange={handleChange}
                   />
-
                   <label
                     className='form-check-label fs-6 mt-1 ms-2'
                     htmlFor='status'
@@ -177,35 +209,42 @@ const BrandForm = () => {
                     {brand.status ? 'Hoạt động' : 'Không hoạt động'}
                   </label>
                 </div>
-
                 <div className='form-text small mt-2'>
                   Tắt công tắc này sẽ tạm ẩn thương hiệu khỏi cửa hàng.
                 </div>
               </div>
             </div>
-
             <div className='card shadow-sm border-0'>
               <div className='card-body p-4'>
                 <h6 className='fw-bold mb-3'>Logo thương hiệu</h6>
-
                 <div
                   className='text-center p-3 mb-1 border rounded bg-light d-flex align-items-center justify-content-center'
-                  style={{
-                    borderStyle: 'dashed',
-                    minHeight: '100px',
-                  }}
+                  style={{ borderStyle: 'dashed', minHeight: '100px' }}
                 >
-                  {brand.logo && (
-                    <img
-                      type='file'
-                      src={`http://localhost:8080/uploads/brands/${brand.logo}`}
-                      className='img-fluid rounded'
-                      alt='Preview'
-                      style={{
-                        maxHeight: '120px',
-                        objectFit: 'contain',
-                      }}
-                    />
+                  {(previewImage || brand.logo) && (
+                    <div className='logo-preview-wrapper'>
+                      <img
+                        src={
+                          previewImage ||
+                          `http://localhost:8080/uploads/brands/${brand.logo}`
+                        }
+                        className='img-fluid rounded'
+                        alt='Preview'
+                        style={{ maxHeight: '120px', objectFit: 'contain' }}
+                      />
+                      {previewImage && (
+                        <span
+                          className='logo-remove-btn'
+                          onClick={() =>
+                            removeImage('logo', () =>
+                              setBrand({ ...brand, logo: '' }),
+                            )
+                          }
+                        >
+                          ×
+                        </span>
+                      )}
+                    </div>
                   )}
                 </div>
                 <input
@@ -213,21 +252,16 @@ const BrandForm = () => {
                   type='file'
                   id='logo'
                   accept='image/*'
-                  onChange={(e) => {
-                    const file = e.target.files[0]
-                    if (file) {
-                      uploadLogo(file)
-                        .then((response) => {
-                          setBrand({ ...brand, logo: response.data })
-                        })
-                        .catch((error) => console.log(error))
-                    }
-                  }}
+                  onChange={(e) =>
+                    handleFileChange(e, uploadLogo, (data) =>
+                      setBrand({ ...brand, logo: data }),
+                    )
+                  }
                 />
-
-                <div className='form-text small mt-2'>
-                  Định dạng: JPG, PNG, WEBP.
-                </div>
+                {error.logo && (
+                  <div className='invalid-feedback d-block'>{error.logo}</div>
+                )}
+                <div className='form-text small mt-2'>Định dạng file ảnh</div>
               </div>
             </div>
           </div>

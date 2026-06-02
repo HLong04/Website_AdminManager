@@ -25,25 +25,6 @@ public class AuthController {
 		return ResponseEntity.ok(accountResponse);
 	}
 
-	@GetMapping("my-info")
-	public ResponseEntity<AccountResponse> getMyInfo() {
-		return ResponseEntity.ok(authService.getMyInfo());
-	}
-
-	@PutMapping("{id}")
-	public ResponseEntity<AccountResponse> update(@PathVariable Integer id,
-												  @RequestBody UpdateAccountRequest request) {
-		AccountResponse accountResponse = authService.update(id, request);
-		return new ResponseEntity<>(accountResponse, HttpStatus.OK);
-	}
-
-	@PatchMapping("chang-password/{id}")
-	public ResponseEntity<AccountResponse> changePassword(@PathVariable Integer id,
-														  @RequestBody ChangePasswordAccountRequest request) {
-		AccountResponse accountResponse = authService.changePassword(id, request);
-		return new ResponseEntity<>(accountResponse, HttpStatus.OK);
-	}
-
 	@PostMapping("log-out")
 	public ResponseEntity<String> logout(@RequestBody LogoutRequest request) throws ParseException {
 		authService.logout(request.getToken());

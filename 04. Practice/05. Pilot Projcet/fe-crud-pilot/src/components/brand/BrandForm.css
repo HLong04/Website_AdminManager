@@ -129,3 +129,29 @@
 .bf-btn-save:hover {
   background: #0b5ed7;
 }
+
+.logo-preview-wrapper {
+  display: inline-block;
+  position: relative;
+}
+
+.logo-remove-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  cursor: pointer;
+  background: red;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.logo-remove-btn:hover {
+  background: darkred;
+}

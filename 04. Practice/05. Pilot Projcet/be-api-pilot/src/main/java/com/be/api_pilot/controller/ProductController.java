@@ -44,6 +44,11 @@ public class ProductController {
 		return ResponseEntity.ok(productService.getById(id));
 	}
 
+	@GetMapping("/brand/{id}/exists")
+	public ResponseEntity<Boolean> getByBrandId(@PathVariable Integer id) {
+		return ResponseEntity.ok(productService.getByBrandId(id));
+	}
+
 	@PostMapping
 	public ResponseEntity<ProductResponse> create(@RequestBody CreateProductRequest request) {
 		ProductResponse productResponse = productService.create(request);

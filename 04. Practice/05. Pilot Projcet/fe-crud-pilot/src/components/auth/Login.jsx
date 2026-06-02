@@ -98,7 +98,7 @@ const Login = () => {
                 htmlFor='username'
                 className='form-label small fw-bold text-secondary'
               >
-                Tên đăng nhập
+                Tên đăng nhập: nhập email
               </label>
               <div className='input-group'>
                 <span className='input-group-text bg-white border-end-0 text-muted'>

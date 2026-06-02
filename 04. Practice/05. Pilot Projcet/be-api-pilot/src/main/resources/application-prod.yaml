@@ -1,4 +1,0 @@
-jwt:
-  secretKey: "Hqv06glK3kG7U6eY7XaE6tZ61Vo6coCLIqFUpGA1jOiMv8K15SYKe9mg9PHgTpcu"
-  validate: 5 #h
-  refreshable: 48 #h

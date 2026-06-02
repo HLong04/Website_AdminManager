@@ -8,6 +8,8 @@ import {
   uploadPhoto,
 } from '../service/ProductService'
 import { SelectListBrands } from '../common/ListHelp'
+import { useFileUpload } from '../hook/useFileUpload'
+import '../brand/BrandForm.css'
 
 const ProductForm = () => {
   const { id } = useParams()
@@ -29,6 +31,7 @@ const ProductForm = () => {
     price: '',
     quantity: '',
   })
+  const [serverError, setServerError] = useState('')
 
   useEffect(() => {
     if (id) {
@@ -67,7 +70,10 @@ const ProductForm = () => {
               },
             })
           })
-          .catch((error) => console.error(error))
+          .catch((error) => {
+            setServerError(error.response?.data?.message)
+            console.error(error)
+          })
       } else {
         createProduct(product)
           .then(() =>
@@ -79,7 +85,10 @@ const ProductForm = () => {
               },
             }),
           )
-          .catch((error) => console.error(error))
+          .catch((error) => {
+            setServerError(error.response?.data?.message)
+            console.error(error)
+          })
       }
     }
   }
@@ -93,22 +102,28 @@ const ProductForm = () => {
       isValid = false
     } else errors.productName = ''
 
-    if (!product.photo.trim()) {
-      errors.photo = 'Ảnh không được để trống'
+    if (!isValidFile) {
+      errors.photo = 'Đây không phải file ảnh!'
       isValid = false
-    } else errors.photo = ''
+    } else if (!product.photo) {
+      errors.photo = 'Vui lòng chọn ảnh!'
+      isValid = false
+    }
 
     if (!product.brandId || product.brandId === 0) {
       errors.brandId = 'Hãy chọn thương hiệu'
       isValid = false
     } else errors.brandId = ''
 
-    if (!product.price || product.price <= 0) {
-      errors.price = 'Giá không được để trống và phải lớn hơn 0'
+    if (!product.price && product.price !== 0) {
+      errors.price = 'Giá không được để trống'
       isValid = false
     } else errors.price = ''
 
-    if (product.quantity <= 0) {
+    if (!product.quantity && product.quantity !== 0) {
+      errors.quantity = 'Số lượng không được để trống'
+      isValid = false
+    } else if (product.quantity <= 0) {
       errors.quantity = 'Số lượng phải lớn hơn 0'
       isValid = false
     } else errors.quantity = ''
@@ -116,6 +131,9 @@ const ProductForm = () => {
     setError(errors)
     return isValid
   }
+
+  const { previewImage, isValidFile, handleFileChange, removeImage } =
+    useFileUpload('photo', setError, error)
 
   return (
     <AdminLayout>
@@ -169,6 +187,12 @@ const ProductForm = () => {
                   />
                   {error.productName && (
                     <div className='invalid-feedback'>{error.productName}</div>
+                  )}
+
+                  {serverError && (
+                    <div className='invalid-feedback d-block'>
+                      {serverError}
+                    </div>
                   )}
                 </div>
 
@@ -250,7 +274,6 @@ const ProductForm = () => {
           <div className='col-lg-4'>
             <div className='card shadow-sm border-0'>
               <div className='card-body p-4'>
-                {/* Trạng thái */}
                 <h6 className='fw-bold mb-3'>Trạng thái</h6>
                 <div className='form-check form-switch fs-5 mb-4'>
                   <input
@@ -270,8 +293,6 @@ const ProductForm = () => {
                     Kích hoạt (Đang bán)
                   </label>
                 </div>
-
-                {/* Phân loại */}
                 <div className='border-top pt-3 mb-4'>
                   <h6 className='fw-bold mb-3'>Phân loại</h6>
                   <label htmlFor='brand' className='form-label fw-medium'>
@@ -288,19 +309,37 @@ const ProductForm = () => {
                     onChange={handleChange}
                   />
                 </div>
-                {/* Hình ảnh */}
                 <div className='border-top pt-3'>
-                  <h6 className='fw-bold mb-3'>Hình ảnh sản phẩm</h6>
+                  <h6 className='fw-bold mb-3'>
+                    Hình ảnh sản phẩm <span className='text-danger'>*</span>
+                  </h6>
                   <div
                     className='text-center p-3 mb-3 border rounded bg-light'
                     style={{ borderStyle: 'dashed' }}
                   >
-                    {product.photo ? (
-                      <img
-                        src={`http://localhost:8080/uploads/products/${product.photo}`}
-                        className='img-fluid rounded shadow-sm'
-                        style={{ maxHeight: '200px', objectFit: 'cover' }}
-                      />
+                    {previewImage || product.photo ? (
+                      <div className='logo-preview-wrapper'>
+                        <img
+                          src={
+                            previewImage ||
+                            `http://localhost:8080/uploads/products/${product.photo}`
+                          }
+                          className='img-fluid rounded shadow-sm'
+                          style={{ maxHeight: '200px', objectFit: 'cover' }}
+                        />
+                        {previewImage && (
+                          <span
+                            className='logo-remove-btn'
+                            onClick={() =>
+                              removeImage('photo', () =>
+                                setProduct({ ...product, photo: '' }),
+                              )
+                            }
+                          >
+                            ×
+                          </span>
+                        )}
+                      </div>
                     ) : (
                       <div className='text-muted small py-3'>
                         <i className='bi bi-image fs-3 d-block mb-1'></i>
@@ -311,21 +350,20 @@ const ProductForm = () => {
                   <input
                     className='form-control form-control-sm'
                     type='file'
+                    id='photo'
                     accept='image/*'
-                    onChange={(e) => {
-                      const file = e.target.files[0]
-                      if (file) {
-                        uploadPhoto(file)
-                          .then((response) =>
-                            setProduct({ ...product, photo: response.data }),
-                          )
-                          .catch((error) => console.log(error))
-                      }
-                    }}
+                    onChange={(e) =>
+                      handleFileChange(e, uploadPhoto, (data) =>
+                        setProduct({ ...product, photo: data }),
+                      )
+                    }
                   />
-                  <div className='form-text small mt-2'>
-                    Định dạng: JPG, PNG.
-                  </div>
+                  {error.photo && (
+                    <div className='invalid-feedback d-block'>
+                      {error.photo}
+                    </div>
+                  )}
+                  <div className='form-text small mt-2'>Định dạng file ảnh</div>
                 </div>
               </div>
             </div>

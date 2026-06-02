@@ -21,6 +21,9 @@ export const searchProducts = (searchProduct, page = 0, size = 5) => {
 export const getProductId = (productId) =>
   api.get(`${REST_API_URL_PRODUCT}/${productId}`)
 
+export const checkProductByBrandId = (brandId) =>
+  api.get(`${REST_API_URL_PRODUCT}/brand/${brandId}/exists`)
+
 export const createProduct = (product) =>
   api.post(REST_API_URL_PRODUCT, product)
 

@@ -1,5 +1,8 @@
 import { useNavigate } from 'react-router-dom'
 import Pagination from '../common/Pagination'
+import { deleteProduct } from '../service/ProductService'
+import DeleteConfirm from '../common/DeleteConFirm'
+import { useState } from 'react'
 
 const ProductList = ({
   products,
@@ -11,6 +14,8 @@ const ProductList = ({
   const navigator = useNavigate()
   const role = localStorage.getItem('role')
   const token = localStorage.getItem('token')
+  const [product, setProduct] = useState(null)
+  const [showModal, setShowModal] = useState(false)
 
   const AddNewProduct = () => {
     navigator('/admin/products/create')
@@ -18,11 +23,34 @@ const ProductList = ({
   const EditProduct = (productId) => {
     navigator(`/admin/products/edit/${productId}`)
   }
-  const DeleteProduct = (productId) => {
-    navigator(`/admin/products/delete/${productId}`)
+
+  const handleConfirmDelete = () => {
+    deleteProduct(product.productId)
+      .then(() => {
+        setShowModal(false)
+        window.location.reload()
+        navigator('/admin/products', {
+          state: {
+            message: 'Xóa sản phẩm thành công!',
+            type: 'success',
+          },
+        })
+      })
+      .catch((error) => console.log(error))
   }
   return (
     <>
+      {showModal && (
+        <DeleteConfirm
+          title='Xác nhận xoá sản phẩm'
+          onConfirm={handleConfirmDelete}
+          onClose={() => setShowModal(false)}
+        >
+          Bạn có chắc chắn muốn xoá sản phẩm{' '}
+          <strong>{product.productName}</strong>? Hành động này không thể hoàn
+          tác.
+        </DeleteConfirm>
+      )}
       <div className='card shadow-sm border-0'>
         <div className='card-header bg-white py-1 d-flex justify-content-between align-items-center'>
           <div className='mb-0'>
@@ -33,7 +61,7 @@ const ProductList = ({
               className='btn btn-success btn-sm shadow-sm'
               onClick={AddNewProduct}
             >
-              <i className='bi bi-plus-lg me-1'></i> Thêm mới
+              <i className='bi bi-plus-lg me-1'></i> Thêm sản phẩm
             </button>
           )}
         </div>
@@ -50,7 +78,6 @@ const ProductList = ({
                     ID
                   </th>
                   <th>Sản phẩm</th>
-                  {/* Cố định chiều rộng các cột phụ để không ép cột thao tác văng ra ngoài */}
                   <th
                     className='d-none d-md-table-cell'
                     style={{ width: '130px' }}
@@ -117,7 +144,7 @@ const ProductList = ({
                         </span>
                       </td>
                       <td
-                        className='text-end fw-bold text-danger'
+                        className='text-end fw-bold'
                         style={{ whiteSpace: 'nowrap' }}
                       >
                         {product.price.toLocaleString()}
@@ -148,7 +175,10 @@ const ProductList = ({
                             </button>
                             <button
                               className='btn btn-white btn-sm border'
-                              onClick={() => DeleteProduct(product.productId)}
+                              onClick={() => {
+                                setProduct(product)
+                                setShowModal(true)
+                              }}
                               title='Xóa'
                             >
                               <i className='bi bi-trash text-danger'></i>

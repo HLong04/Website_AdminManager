@@ -29,7 +29,6 @@ const usePageState = (pageKey) => {
       sessionStorage.removeItem(pageKey)
     }
   }, [searchParams, pageKey])
-
   return [effectiveParams, setSearchParams]
 }
 

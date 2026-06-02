@@ -4,15 +4,20 @@ import com.be.api_pilot.entity.ProductEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
 
 @Repository
 public interface ProductRepository extends JpaRepository<ProductEntity, Integer> {
+	Boolean existsByProductName(String productName);
+	Boolean existsByProductNameAndProductIdNot(String productName, Integer productId);
+
 	@Query("SELECT p FROM ProductEntity p WHERE " +
 		   "(:productName IS NULL OR p.productName LIKE %:productName%) AND " +
 		   "(:brandId IS NULL OR p.brand.brandId = :brandId) AND " +
@@ -24,6 +29,10 @@ public interface ProductRepository extends JpaRepository<ProductEntity, Integer>
 			@Param("minPrice") BigDecimal minPrice,
 			@Param("maxPrice") BigDecimal maxPrice,
 			Pageable pageable);
-
-	List<ProductEntity> findAllByBrand_BrandId(Integer brandBrandID);
+	List<ProductEntity> findAllByBrand_BrandId(Integer brandId);
+	@Modifying
+	@Transactional
+	@Query("UPDATE ProductEntity p SET p.isActive = :status WHERE p.brand.brandId = :brandId")
+	int updateIsActiveByBrandId(@Param("brandId") Integer brandId,
+							  @Param("status") boolean status);
 }

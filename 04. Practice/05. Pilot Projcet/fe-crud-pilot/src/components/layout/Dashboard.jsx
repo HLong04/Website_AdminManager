@@ -41,7 +41,7 @@ const DashboardUI = () => {
               </div>
             </div>
             <div className='stat-card-value'>{totalBrands}</div>
-            <div className='stat-card-desc'>Tổng brands</div>
+            <div className='stat-card-desc'>Tổng thương hiệu</div>
           </div>
         </div>
       </div>

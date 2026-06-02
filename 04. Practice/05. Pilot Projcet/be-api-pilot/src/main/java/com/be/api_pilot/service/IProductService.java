@@ -7,13 +7,12 @@ import com.be.api_pilot.dto.response.ProductResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import java.math.BigDecimal;
-
 
 public interface IProductService {
 	Page<ProductResponse> search(SearchProductRequest request, Pageable pageable);
 	Page<ProductResponse> getAll(Pageable pageable);
 	ProductResponse getById(Integer id);
+	Boolean getByBrandId(Integer id);
 	ProductResponse create(CreateProductRequest request);
 	ProductResponse update(Integer id, UpdateProductRequest request);
 	Boolean delete(Integer id);

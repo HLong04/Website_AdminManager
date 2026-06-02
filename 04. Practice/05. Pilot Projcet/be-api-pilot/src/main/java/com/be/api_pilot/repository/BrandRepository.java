@@ -6,7 +6,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface BrandRepository extends JpaRepository<BrandEntity, Integer> {
+	Boolean existsByBrandName(String brandName);
+	Boolean existsByBrandNameAndBrandIdNot(String brandName, Integer brandId);
 	Page<BrandEntity> findByBrandNameContainingIgnoreCase(String brandName, Pageable pageable);
 }

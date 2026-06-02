@@ -20,8 +20,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
-
 @Service
 public class ProductServiceImpl implements IProductService {
 	@Autowired
@@ -60,21 +58,39 @@ public class ProductServiceImpl implements IProductService {
 	}
 
 	@Override
+	public Boolean getByBrandId(Integer id) {
+		return productRepository.findAllByBrand_BrandId(id).size() > 0;
+	}
+
+	@Override
 	@PreAuthorize("hasRole('ADMIN')")
 	public ProductResponse create(CreateProductRequest request) {
-		System.out.println("Request: " + request);
 		BrandEntity brandId = brandRepository.findById(request.getBrandId()).orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
+		if (productRepository.existsByProductName(request.getProductName()))
+			throw new AppException(ErrorCode.PRODUCT_NAME_EXIST);
 		ProductEntity productEntity = productMapper.toEntity(request);
 		productEntity.setBrand(brandId);
-		System.out.println("Product found: " + productEntity);
 		return productMapper.toResponse(productRepository.save(productEntity));
 	}
 
 	@Override
 	@PreAuthorize("hasRole('ADMIN')")
-	public ProductResponse update(Integer id, UpdateProductRequest request) {
-		ProductEntity productEntity = productRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND));
+	public ProductResponse update(Integer productId, UpdateProductRequest request) {
+		ProductEntity productEntity = productRepository.findById(productId).orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND));
 		BrandEntity brandId = brandRepository.findById(request.getBrandId()).orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
+
+		if (productRepository.existsByProductNameAndProductIdNot(request.getProductName(),productId))
+			throw new AppException(ErrorCode.PRODUCT_NAME_EXIST);
+
+		if(!brandId.getStatus() && request.getIsActive())
+			throw new AppException(ErrorCode.STATUS_BRAND_OFF);
+
+		if (request.getQuantity() == 0){
+			if(request.getIsActive())
+				throw new AppException(ErrorCode.QUANTITY_NOT_NULL);
+			request.setIsActive(false);
+		}
+
 		productEntity.setProductName(request.getProductName());
 		productEntity.setPrice(request.getPrice());
 		productEntity.setPhoto(request.getPhoto());

@@ -1,5 +1,10 @@
 import { useNavigate } from 'react-router-dom'
 import Pagination from '../common/Pagination'
+import { deleteBrand } from '../service/BrandService'
+import { useState } from 'react'
+import { checkProductByBrandId } from '../service/ProductService'
+import DeleteConfirm from '../common/DeleteConFirm'
+import { toast } from 'react-toastify'
 
 const BrandList = ({
   brands,
@@ -11,6 +16,9 @@ const BrandList = ({
   const navigator = useNavigate()
   const role = localStorage.getItem('role')
   const token = localStorage.getItem('token')
+  const [brand, setBrand] = useState(null)
+  const [showModal, setShowModal] = useState(false)
+  const [hasProduct, setHasProduct] = useState(false)
 
   const AddNewBrand = () => {
     navigator('/admin/brands/create')
@@ -18,12 +26,57 @@ const BrandList = ({
   const EditBrand = (id) => {
     navigator(`/admin/brands/edit/${id}`)
   }
-  const DeleteBrand = (id) => {
-    navigator(`/admin/brands/delete/${id}`)
+
+  const handleDeleteClick = (selectedBrand) => {
+    setBrand(selectedBrand)
+    checkProductByBrandId(selectedBrand.brandId)
+      .then((response) => {
+        setHasProduct(response.data)
+        setShowModal(true)
+      })
+      .catch((error) => {
+        console.log(error)
+        toast.error('Lỗi khi kiểm tra dữ liệu thương hiệu!')
+      })
+  }
+
+  const handleConfirmDelete = () => {
+    deleteBrand(brand.brandId)
+      .then(() => {
+        setShowModal(false)
+        window.location.reload()
+        navigator('/admin/brands', {
+          state: {
+            message: 'Xóa thương hiệu thành công!',
+            type: 'success',
+          },
+        })
+      })
+      .catch((error) => console.log(error))
   }
 
   return (
     <>
+      {showModal && (
+        <DeleteConfirm
+          title='Xác nhận xoá thương hiệu'
+          onConfirm={handleConfirmDelete}
+          onClose={() => setShowModal(false)}
+        >
+          {hasProduct ? (
+            <>
+              Bạn có chắc chắn muốn xoá thương hiệu, nếu khi xoá thì bạn có thể
+              xoá các sản phẩm liên quan <strong>{brand.brandName}</strong>?
+              Hành động này không thể hoàn tác.
+            </>
+          ) : (
+            <>
+              Bạn có muốn xoá thương hiệu <strong>{brand.brandName}</strong>{' '}
+              không? Hành động này không thể hoàn tác.
+            </>
+          )}
+        </DeleteConfirm>
+      )}
       <div className='card shadow-sm border-0 mb-4'>
         <div className='card-header bg-white py-1 d-flex justify-content-between align-items-center'>
           <div className='mb-0'>
@@ -107,7 +160,7 @@ const BrandList = ({
                             </button>
                             <button
                               className='btn btn-white btn-sm border'
-                              onClick={() => DeleteBrand(brand.brandId)}
+                              onClick={() => handleDeleteClick(brand)}
                               title='Xóa'
                             >
                               <i className='bi bi-trash text-danger'></i>

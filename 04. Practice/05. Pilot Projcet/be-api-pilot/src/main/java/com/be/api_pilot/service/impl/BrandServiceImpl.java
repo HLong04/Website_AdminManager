@@ -42,23 +42,21 @@ public class BrandServiceImpl implements IBrandService {
 		Pageable sortedPageable = PageRequest.of(
 				pageable.getPageNumber(),
 				pageable.getPageSize(),
-				Sort.by(Sort.Direction.ASC, "brandName")
-		);
+				Sort.by(Sort.Direction.ASC, "brandName"));
 		Page<BrandEntity> brands = brandRepository.findAll(sortedPageable);
 		return brands.map(brandMapper::toResponse);
 	}
-	
+
 	@Override
 	public Page<BrandResponse> getAllBrandSortId(Pageable pageable) {
 		Pageable sortedPageable = PageRequest.of(
 				pageable.getPageNumber(),
 				pageable.getPageSize(),
-				Sort.by(Sort.Direction.DESC, "brandId")
-		);
+				Sort.by(Sort.Direction.DESC, "brandId"));
 		Page<BrandEntity> brands = brandRepository.findAll(sortedPageable);
 		return brands.map(brandMapper::toResponse);
 	}
-	
+
 	@Override
 	@PreAuthorize("hasRole('ADMIN')")
 	public BrandResponse getById(Integer brandId) {
@@ -70,6 +68,8 @@ public class BrandServiceImpl implements IBrandService {
 	@PreAuthorize("hasRole('ADMIN')")
 	public BrandResponse create(CreateBrandRequest request) {
 		BrandEntity brandEntity = brandMapper.toEntity(request);
+		if (brandRepository.existsByBrandName(request.getBrandName()))
+			throw new AppException(ErrorCode.BRAND_NAME_EXIST);
 		return brandMapper.toResponse(brandRepository.save(brandEntity));
 	}
 
@@ -77,6 +77,10 @@ public class BrandServiceImpl implements IBrandService {
 	@PreAuthorize("hasRole('ADMIN')")
 	public BrandResponse update(Integer brandId, UpdateBrandRequest request) {
 		BrandEntity brandEntity = brandRepository.findById(brandId).orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
+		if (brandRepository.existsByBrandNameAndBrandIdNot(request.getBrandName(),brandId))
+			throw new AppException(ErrorCode.BRAND_NAME_EXIST);
+		if (!brandEntity.getStatus().equals(request.getStatus()))
+			productRepository.updateIsActiveByBrandId(brandId, request.getStatus());
 		brandEntity.setBrandName(request.getBrandName());
 		brandEntity.setDescription(request.getDescription());
 		brandEntity.setLogo(request.getLogo());
