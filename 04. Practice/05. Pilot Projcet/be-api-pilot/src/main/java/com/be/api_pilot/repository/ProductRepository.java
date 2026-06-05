@@ -17,6 +17,10 @@ import java.util.List;
 public interface ProductRepository extends JpaRepository<ProductEntity, Integer> {
 	Boolean existsByProductName(String productName);
 	Boolean existsByProductNameAndProductIdNot(String productName, Integer productId);
+<<<<<<< HEAD
+	Page<ProductEntity> findByIsActiveTrue(Pageable pageable);
+=======
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 
 	@Query("SELECT p FROM ProductEntity p WHERE " +
 		   "(:productName IS NULL OR p.productName LIKE %:productName%) AND " +
@@ -33,6 +37,12 @@ public interface ProductRepository extends JpaRepository<ProductEntity, Integer>
 	@Modifying
 	@Transactional
 	@Query("UPDATE ProductEntity p SET p.isActive = :status WHERE p.brand.brandId = :brandId")
+<<<<<<< HEAD
+	Integer updateIsActiveByBrandId(@Param("brandId") Integer brandId,
+							  @Param("status") boolean status);
+	Integer countByIsActiveTrue();
+=======
 	int updateIsActiveByBrandId(@Param("brandId") Integer brandId,
 							  @Param("status") boolean status);
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 }

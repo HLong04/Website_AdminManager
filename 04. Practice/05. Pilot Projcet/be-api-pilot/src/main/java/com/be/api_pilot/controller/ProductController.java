@@ -29,14 +29,27 @@ public class ProductController {
 	@GetMapping
 	public ResponseEntity<Page<ProductResponse>> getAll(Pageable pageable) {
 		Page<ProductResponse> products = productService.getAll(pageable);
-		return new ResponseEntity<>(products, HttpStatus.OK);
+		return ResponseEntity.ok(products);
 	}
 
+<<<<<<< HEAD
+	@GetMapping("is-active")
+	public ResponseEntity<Page<ProductResponse>> getAllIsActive(Pageable pageable) {
+		Page<ProductResponse> products = productService.getAllIsActive(pageable);
+		return ResponseEntity.ok(products);
+	}
+
+=======
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 	@PostMapping("search")
 	public ResponseEntity<Page<ProductResponse>> search(@RequestBody(required = false) SearchProductRequest request,
 														Pageable pageable) {
 		Page<ProductResponse> products = productService.search(request, pageable);
+<<<<<<< HEAD
+		return ResponseEntity.ok(products);
+=======
 		return new ResponseEntity<>(products, HttpStatus.OK);
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 	}
 
 	@GetMapping("{id}")
@@ -52,7 +65,7 @@ public class ProductController {
 	@PostMapping
 	public ResponseEntity<ProductResponse> create(@RequestBody CreateProductRequest request) {
 		ProductResponse productResponse = productService.create(request);
-		return new ResponseEntity<>(productResponse, HttpStatus.CREATED);
+		return ResponseEntity.ok(productResponse);
 	}
 
 	@PutMapping("{id}")
@@ -73,6 +86,6 @@ public class ProductController {
 		if (!Files.exists(uploadPath))
 			Files.createDirectories(uploadPath); // tạo folder nếu chưa có
 		Files.copy(file.getInputStream(), uploadPath.resolve(fileName));
-		return ResponseEntity.ok(fileName);// trả về tên file cho FE
+		return ResponseEntity.ok(fileName);
 	}
 }

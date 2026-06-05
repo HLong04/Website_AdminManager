@@ -28,7 +28,11 @@ public class SecurityConfig {
 	private CustomJwtDecoder customJwtDecoder;
 
 	private final String[] PUBLIC_POST_URLS = {"/api/auth/register", "/api/auth/log-in", "/api/auth/log-out", "/api/auth/refresh", "/api/products/upload", "/api/brands/upload", "/api/products/search"};
+<<<<<<< HEAD
+	private final String[] PUBLIC_GET_URLS = {"/api/brands/**", "/api/products/**" ,"/api/dashboard/summary", "/api/dashboard/summary-admin"};
+=======
 	private final String[] PUBLIC_GET_URLS = {"/api/brands/**", "/api/products/**" ,"/api/dashboard/summary"};
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 
 	@Bean
 	public JwtAuthenticationConverter jwtAuthenticationConverter() {

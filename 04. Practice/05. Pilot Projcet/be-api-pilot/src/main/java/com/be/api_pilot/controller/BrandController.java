@@ -33,19 +33,32 @@ public class BrandController {
 	@GetMapping
 	public ResponseEntity<Page<BrandResponse>> getAll(Pageable pageable) {
 		Page<BrandResponse> brandResponses = brandService.getAll(pageable);
-		return new ResponseEntity<>(brandResponses, HttpStatus.OK);
+		return ResponseEntity.ok(brandResponses);
+	}
+
+<<<<<<< HEAD
+	@GetMapping("status")
+	public ResponseEntity<Page<BrandResponse>> getAllStatus(Pageable pageable) {
+		Page<BrandResponse> brandResponses = brandService.getAllByStatus(pageable);
+		return ResponseEntity.ok(brandResponses);
 	}
 
 	@GetMapping("sort")
 	public ResponseEntity<Page<BrandResponse>> getAllBrandById(Pageable pageable) {
 		Page<BrandResponse> brandResponses = brandService.getAllBrandSortId(pageable);
+		return ResponseEntity.ok(brandResponses);
+=======
+	@GetMapping("sort")
+	public ResponseEntity<Page<BrandResponse>> getAllBrandById(Pageable pageable) {
+		Page<BrandResponse> brandResponses = brandService.getAllBrandSortId(pageable);
 		return new ResponseEntity<>(brandResponses, HttpStatus.OK);
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 	}
 
 	@GetMapping("search")
 	public ResponseEntity<Page<BrandResponse>> search(@RequestParam String brandName, Pageable pageable) {
 		Page<BrandResponse> brandResponses = brandService.search(brandName, pageable);
-		return new ResponseEntity<>(brandResponses, HttpStatus.OK);
+		return ResponseEntity.ok(brandResponses);
 	}
 
 	@GetMapping("{id}")
@@ -72,6 +85,6 @@ public class BrandController {
 			Files.createDirectories(uploadPath); // tạo folder nếu chưa có
 
 		Files.copy(file.getInputStream(), uploadPath.resolve(fileName));
-		return ResponseEntity.ok(fileName);// trả về tên file cho FE
+		return ResponseEntity.ok(fileName);
 	}
 }

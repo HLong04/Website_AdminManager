@@ -1,7 +1,15 @@
 import { useEffect, useState } from 'react'
 import AdminLayout from '../layout/AdminLayout'
 import BrandList from './BrandList'
+<<<<<<< HEAD
+import {
+  listBrandsSortId,
+  listBrandsStatus,
+  searchBrands,
+} from '../service/BrandService'
+=======
 import { listBrandsSortId, searchBrands } from '../service/BrandService'
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 import usePageState from '../hook/usePageState'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
@@ -13,6 +21,11 @@ const DEFAULT_SEARCH = {
 const BrandSearch = () => {
   const [searchParams, setSearchParams] = usePageState('brandSearch')
   const currentPage = Number(searchParams.get('page')) || 0
+<<<<<<< HEAD
+  const token = localStorage.getItem('token')
+  const role = localStorage.getItem('role')
+=======
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
   const location = useLocation()
   const navigate = useNavigate()
   const [searchBrand, setSearchBrand] = useState(DEFAULT_SEARCH)
@@ -30,9 +43,22 @@ const BrandSearch = () => {
   }, [])
 
   useEffect(() => {
+<<<<<<< HEAD
+    let fetchApi
+    if (searchBrand.keyword.trim()) {
+      fetchApi = searchBrands(searchBrand.keyword, currentPage)
+    } else {
+      if (token && role === 'ADMIN') {
+        fetchApi = listBrandsSortId(currentPage)
+      } else {
+        fetchApi = listBrandsStatus(currentPage)
+      }
+    }
+=======
     const fetchApi = searchBrand.keyword.trim()
       ? searchBrands(searchBrand.keyword, currentPage)
       : listBrandsSortId(currentPage)
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 
     fetchApi
       .then((res) => {
@@ -46,7 +72,11 @@ const BrandSearch = () => {
         }
       })
       .catch((err) => console.error(err))
+<<<<<<< HEAD
+  }, [currentPage, searchBrand, token, role])
+=======
   }, [currentPage, searchBrand])
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 
   // Điều kiện vô hiệu hóa nút
   const isFormEmpty = input.keyword.trim() === ''

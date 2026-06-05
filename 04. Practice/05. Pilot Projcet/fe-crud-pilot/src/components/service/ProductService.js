@@ -5,6 +5,12 @@ const REST_API_URL_PRODUCT = '/products'
 export const listProducts = (page = 0, size = 5) =>
   api.get(`${REST_API_URL_PRODUCT}?page=${page}&size=${size}`)
 
+<<<<<<< HEAD
+export const listProductsIsActive = (page = 0, size = 5) =>
+  api.get(`${REST_API_URL_PRODUCT}/is-active?page=${page}&size=${size}`)
+
+=======
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 export const searchProducts = (searchProduct, page = 0, size = 5) => {
   const payload = {
     productName: searchProduct.productName || null,

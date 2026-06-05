@@ -51,6 +51,12 @@ public class ProductServiceImpl implements IProductService {
 	}
 
 	@Override
+	public Page<ProductResponse> getAllIsActive(Pageable pageable) {
+		Page<ProductEntity> products = productRepository.findByIsActiveTrue(pageable);
+		return products.map(productMapper::toResponse);
+	}
+	
+	@Override
 	@PreAuthorize("hasRole('ADMIN')")
 	public ProductResponse getById(Integer id) {
 		ProductEntity productEntity = productRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND));

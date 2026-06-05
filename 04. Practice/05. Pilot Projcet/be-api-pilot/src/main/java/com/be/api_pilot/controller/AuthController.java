@@ -25,6 +25,14 @@ public class AuthController {
 		return ResponseEntity.ok(accountResponse);
 	}
 
+<<<<<<< HEAD
+	@GetMapping("my-info")
+	public ResponseEntity<AccountResponse> getMyInfo() {
+		return ResponseEntity.ok(authService.getMyInfo());
+	}
+
+=======
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 	@PostMapping("log-out")
 	public ResponseEntity<String> logout(@RequestBody LogoutRequest request) throws ParseException {
 		authService.logout(request.getToken());

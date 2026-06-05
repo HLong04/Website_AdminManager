@@ -1,20 +1,31 @@
 import { useEffect, useState } from 'react'
 import AdminLayout from '../layout/AdminLayout'
 import './DashboardUI.css'
-import { totalDashboard } from '../service/DashboardService'
+import {
+  totalDashboard,
+  totalDashboardAdmin,
+} from '../service/DashboardService'
 
 const DashboardUI = () => {
+  const role = localStorage.getItem('role')
+  const token = localStorage.getItem('token')
   const [totalProducts, setTotalProducts] = useState(0)
   const [totalBrands, setTotalBrands] = useState(0)
 
   useEffect(() => {
-    totalDashboard()
+    let fetchApi
+    if (role === 'ADMIN' && token) {
+      fetchApi = totalDashboard()
+    } else {
+      fetchApi = totalDashboardAdmin()
+    }
+    fetchApi
       .then((response) => {
         setTotalBrands(response.data.totalBrands)
         setTotalProducts(response.data.totalProducts)
       })
-      .catch((error) => console.log(error))
-  }, [])
+      .catch((error) => console.error(error))
+  }, [role, token])
 
   return (
     <AdminLayout>

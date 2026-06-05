@@ -6,6 +6,10 @@ const getDisplayPages = (currentPage, totalPages, n = 2) => {
 
   let startPage = page - n
   let endPage = page + n
+<<<<<<< HEAD
+  
+=======
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
   // trang trước
   if (startPage < 1) {
     endPage += 1 - startPage

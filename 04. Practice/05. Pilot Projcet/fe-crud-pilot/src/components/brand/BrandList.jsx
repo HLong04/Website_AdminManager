@@ -148,6 +148,7 @@ const BrandList = ({
                           {brand.status ? 'Hoạt động' : 'Không hoạt động'}
                         </span>
                       </td>
+
                       {token && role === 'ADMIN' && (
                         <td className='text-center pe-4'>
                           <div className='btn-group shadow-sm'>

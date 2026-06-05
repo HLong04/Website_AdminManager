@@ -36,6 +36,10 @@ public class BrandServiceImpl implements IBrandService {
 		Page<BrandEntity> brands = brandRepository.findByBrandNameContainingIgnoreCase(brandName,pageable);
 		return brands.map(brandMapper::toResponse);
 	}
+<<<<<<< HEAD
+	
+=======
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 
 	@Override
 	public Page<BrandResponse> getAll(Pageable pageable) {
@@ -48,6 +52,15 @@ public class BrandServiceImpl implements IBrandService {
 	}
 
 	@Override
+<<<<<<< HEAD
+	public Page<BrandResponse> getAllByStatus(Pageable pageable) {
+		Page<BrandEntity> brands = brandRepository.findByStatusTrue(pageable);
+		return brands.map(brandMapper::toResponse);
+	}
+
+	@Override
+=======
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 	public Page<BrandResponse> getAllBrandSortId(Pageable pageable) {
 		Pageable sortedPageable = PageRequest.of(
 				pageable.getPageNumber(),

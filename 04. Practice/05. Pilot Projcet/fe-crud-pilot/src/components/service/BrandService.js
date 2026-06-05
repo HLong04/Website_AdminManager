@@ -7,6 +7,12 @@ export const listBrands = (page = 0, size = 5) =>
 export const listBrandsSortId = (page = 0, size = 5) =>
   api.get(`${REST_API_URL_BRAND}/sort?page=${page}&size=${size}`)
 
+<<<<<<< HEAD
+export const listBrandsStatus = (page = 0, size = 5) =>
+  api.get(`${REST_API_URL_BRAND}/status?page=${page}&size=${size}`)
+
+=======
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 export const searchBrands = (brandName, page = 0, size = 5) =>
   api.get(
     `${REST_API_URL_BRAND}/search?brandName=${brandName}&page=${page}&size=${size}`,

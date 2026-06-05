@@ -1,7 +1,15 @@
 import { useEffect, useState } from 'react'
 import AdminLayout from '../layout/AdminLayout'
 import ProductList from './ProductList'
+<<<<<<< HEAD
+import {
+  listProducts,
+  listProductsIsActive,
+  searchProducts,
+} from '../service/ProductService'
+=======
 import { searchProducts } from '../service/ProductService'
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 import { SelectListBrands } from '../common/ListHelp'
 import usePageState from '../hook/usePageState'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -17,6 +25,11 @@ const DEFAULT_SEARCH = {
 const ProductSearch = () => {
   const [searchParams, setSearchParams] = usePageState('productSearch')
   const currentPage = Number(searchParams.get('page')) || 0
+<<<<<<< HEAD
+  const token = localStorage.getItem('token')
+  const role = localStorage.getItem('role')
+=======
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
   const location = useLocation()
   const navigate = useNavigate()
   const [searchProduct, setSearchProduct] = useState(DEFAULT_SEARCH)
@@ -34,7 +47,23 @@ const ProductSearch = () => {
   }, [])
 
   useEffect(() => {
+<<<<<<< HEAD
+    let fetchApi
+
+    if (searchProduct.keyword && searchProduct.keyword.trim() !== '') {
+      fetchApi = searchProducts(searchProduct, currentPage)
+    } else {
+      if (token && role === 'ADMIN') {
+        fetchApi = listProducts(currentPage)
+      } else {
+        fetchApi = listProductsIsActive(currentPage)
+      }
+    }
+
+    fetchApi
+=======
     searchProducts(searchProduct, currentPage)
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
       .then((res) => {
         const content = res.data.content
         if (content.length === 0 && currentPage > 0) {
@@ -46,7 +75,11 @@ const ProductSearch = () => {
         }
       })
       .catch((err) => console.error(err))
+<<<<<<< HEAD
+  }, [currentPage, searchProduct, token, role])
+=======
   }, [currentPage, searchProduct])
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 
   const isFormEmpty =
     input.productName.trim() === '' &&
@@ -112,6 +145,7 @@ const ProductSearch = () => {
                 <span className='input-group-text bg-light small'>Giá từ</span>
                 <input
                   type='number'
+                  min='0'
                   className='form-control'
                   value={input.minPrice}
                   onChange={(e) =>
@@ -122,6 +156,7 @@ const ProductSearch = () => {
                 <span className='input-group-text bg-light small'>đến</span>
                 <input
                   type='number'
+                  min='0'
                   className='form-control'
                   value={input.maxPrice}
                   onChange={(e) =>

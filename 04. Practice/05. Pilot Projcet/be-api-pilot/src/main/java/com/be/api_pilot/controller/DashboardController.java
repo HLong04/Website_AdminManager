@@ -22,6 +22,17 @@ public class DashboardController {
 		long totalProduct = productRepository.count();
 		long totalBrand = brandRepository.count();
 		DashboardSummaryResponse summary = new DashboardSummaryResponse(totalProduct, totalBrand);
+<<<<<<< HEAD
+		return ResponseEntity.ok(summary);
+	}
+
+	@GetMapping("/summary-admin")
+	public ResponseEntity<DashboardSummaryResponse> getDashboardSummaryIsAdmin(){
+		long totalProduct = productRepository.countByIsActiveTrue();
+		long totalBrand = brandRepository.countByStatusTrue();
+		DashboardSummaryResponse summary = new DashboardSummaryResponse(totalProduct, totalBrand);
+=======
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 		return ResponseEntity.ok(summary);
 	}
 }

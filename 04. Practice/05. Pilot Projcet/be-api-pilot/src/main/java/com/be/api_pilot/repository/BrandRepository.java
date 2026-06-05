@@ -13,4 +13,6 @@ public interface BrandRepository extends JpaRepository<BrandEntity, Integer> {
 	Boolean existsByBrandName(String brandName);
 	Boolean existsByBrandNameAndBrandIdNot(String brandName, Integer brandId);
 	Page<BrandEntity> findByBrandNameContainingIgnoreCase(String brandName, Pageable pageable);
+	Page<BrandEntity> findByStatusTrue(Pageable pageable);
+	Integer countByStatusTrue();
 }

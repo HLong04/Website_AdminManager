@@ -15,6 +15,13 @@ const BrandForm = () => {
   const { id } = useParams()
   const navigator = useNavigate()
   const [showModal, setShowModal] = useState(false)
+<<<<<<< HEAD
+
+  // SỬA CHỖ 1: Thêm 1 biến để nhớ trạng thái lúc mới tải trang về
+  const [originalStatus, setOriginalStatus] = useState(false)
+
+=======
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
   const [brand, setBrand] = useState({
     brandName: '',
     logo: '',
@@ -32,6 +39,8 @@ const BrandForm = () => {
       getBrandId(id)
         .then((response) => {
           setBrand(response.data)
+          // SỬA CHỖ 2: Lưu lại trạng thái gốc vào biến
+          setOriginalStatus(response.data.status)
         })
         .catch((error) => {
           console.log(error)
@@ -47,8 +56,11 @@ const BrandForm = () => {
     })
   }
 
+  // Giữ nguyên hoàn toàn hàm lưu của bạn, chỉ thêm tắt Modal
   const saveOrUpdateBrand = (e) => {
-    e.preventDefault()
+    if (e) e.preventDefault() // Sửa nhẹ để lỡ không truyền e cũng không lỗi
+    setShowModal(false) // Đóng modal sau khi nhấn Xác nhận
+
     if (validateForm()) {
       if (id) {
         updateBrand(id, brand)
@@ -80,6 +92,20 @@ const BrandForm = () => {
             console.error(error)
           })
       }
+    }
+  }
+
+  // SỬA CHỖ 3: Tạo 1 hàm nhỏ chặn ở nút Lưu
+  const handleCheckBeforeSave = (e) => {
+    e.preventDefault()
+    if (!validateForm()) return
+
+    // Chỉ bật Modal hỏi han NẾU là trang cập nhật VÀ trạng thái bị thay đổi
+    if (id && brand.status !== originalStatus) {
+      setShowModal(true)
+    } else {
+      // Còn lại thì lưu thẳng luôn, bỏ qua hỏi han
+      saveOrUpdateBrand(null)
     }
   }
 
@@ -121,7 +147,15 @@ const BrandForm = () => {
       )}
       <div className='bf-topbar'>
         <div className='bf-topbar-left'>
+<<<<<<< HEAD
+          <button
+            type='button'
+            className='bf-back-btn'
+            onClick={() => navigator(-1)}
+          >
+=======
           <button className='bf-back-btn' onClick={() => navigator(-1)}>
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
             <i className='bi bi-arrow-left'></i>
           </button>
           <h5 className='bf-page-title'>
@@ -129,7 +163,16 @@ const BrandForm = () => {
           </h5>
         </div>
         <div className='bf-topbar-right'>
+<<<<<<< HEAD
+          {/* Gắn hàm check mới vào nút Lưu */}
+          <button
+            type='button'
+            className='bf-btn-save'
+            onClick={handleCheckBeforeSave}
+          >
+=======
           <button className='bf-btn-save' onClick={() => setShowModal(true)}>
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
             <i className='bi bi-save2-fill'></i>
             <span>{id ? 'Cập nhật' : 'Lưu'}</span>
           </button>
@@ -137,7 +180,12 @@ const BrandForm = () => {
       </div>
 
       <form id='brand-form'>
+<<<<<<< HEAD
+        {/* Nội dung form HTML giữ nguyên 100% không đổi */}
+        <input type='hidden' id='brandID' name='brandID' value={id || ''} />
+=======
         <input type='hidden' id='brandID' name='brandID' value={id} />
+>>>>>>> 05b3a758ec56bec24ee82d4dca47dfed220166e9
 
         <div className='row g-4'>
           <div className='col-lg-8'>
