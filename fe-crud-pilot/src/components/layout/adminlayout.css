@@ -1,0 +1,65 @@
+/* =========================================
+   SIDEBAR RESPONSIVE & LAYOUT
+   ========================================= */
+#sidebar {
+  min-width: 250px;
+  max-width: 250px;
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+/* Ẩn sidebar trên PC khi nhấn thu gọn */
+#sidebar:not(.show-sidebar) {
+  margin-left: -250px;
+}
+
+/* Ngăn nội dung bị tràn (Fix flexbox overflow) */
+#page-content-wrapper {
+  min-width: 0;
+}
+
+/* Màn đen mờ khi mở Sidebar trên mobile */
+.admin-backdrop {
+  opacity: 0.5;
+  z-index: 1040;
+}
+
+/* =========================================
+   TOP HEADER & USER MENU
+   ========================================= */
+.user-profile {
+  cursor: pointer;
+}
+
+/* Lớp kính chắn (overlay) để click ra ngoài là đóng menu */
+.user-dropdown-backdrop {
+  z-index: 999;
+}
+
+/* Khung menu thả xuống của User */
+.user-dropdown-menu {
+  z-index: 1000;
+  min-width: 200px;
+}
+
+/* Chữ email nhỏ nhẹ */
+.user-email-text {
+  font-size: 12px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE (Màn hình dưới 768px)
+   ========================================= */
+@media (max-width: 768px) {
+  #sidebar {
+    position: fixed; /* Nổi lên trên giao diện */
+    top: 0;
+    left: -250px; /* Trạng thái mặc định là ẩn */
+    z-index: 1050; /* Cao hơn lớp màn đen */
+    margin-left: 0 !important;
+  }
+
+  #sidebar.show-sidebar {
+    left: 0; /* Trượt vào hiển thị */
+  }
+}

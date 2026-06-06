@@ -1,0 +1,132 @@
+/* DashboardUI.css */
+
+/* --- Cấu hình chung --- */
+.dashboard-container {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.text-title-sm {
+  font-size: 0.85rem;
+}
+
+.text-percent-sm {
+  font-size: 0.8rem;
+}
+
+/* Khung chứa các biểu đồ mini */
+.chart-mini-container {
+  height: 48px;
+}
+
+/* --- Mockup Biểu đồ Cột (Bar Chart) --- */
+.bar-chart-wrapper {
+  gap: 4px;
+}
+.bar-1 {
+  height: 30%;
+  opacity: 0.3;
+}
+.bar-2 {
+  height: 70%;
+  opacity: 0.6;
+}
+.bar-3 {
+  height: 100%;
+  opacity: 1;
+}
+.bar-4 {
+  height: 50%;
+  opacity: 0.4;
+}
+.bar-5 {
+  height: 80%;
+  opacity: 0.8;
+}
+
+/* --- Mockup Biểu đồ Đường (Line Chart) --- */
+.line-chart-track {
+  height: 4px;
+}
+.line-chart-dot {
+  width: 12px;
+  height: 12px;
+  top: -4px;
+  right: 15%;
+}
+
+/* --- Mockup Biểu đồ Vùng (Area Chart) --- */
+.area-chart-gradient {
+  background: linear-gradient(to top, rgba(255, 193, 7, 0.2), transparent);
+  border-bottom: 3px solid #ffc107;
+}
+
+/* --- Mockup Biểu đồ Bậc thang (Step Chart) --- */
+.step-chart-wrapper {
+  gap: 2px;
+}
+.step-1 {
+  background-color: #e0cffc;
+}
+.step-2 {
+  background-color: #cbb2fa;
+}
+.step-3 {
+  background-color: #a77bf3;
+}
+.step-4 {
+  background-color: #8b5cf6;
+}
+.stat-card {
+  background: var(--bs-secondary-bg);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+
+.stat-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.stat-card-label {
+  font-size: 13px;
+  color: var(--bs-secondary-color);
+}
+
+.stat-card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.stat-card-icon.blue {
+  background: #e6f1fb;
+  color: #185fa5;
+}
+.stat-card-icon.green {
+  background: #e1f5ee;
+  color: #0f6e56;
+}
+.stat-card-icon.amber {
+  background: #faeeda;
+  color: #854f0b;
+}
+
+.stat-card-value {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--bs-body-color);
+}
+
+.stat-card-desc {
+  font-size: 12px;
+  color: var(--bs-secondary-color);
+  margin-top: 6px;
+}

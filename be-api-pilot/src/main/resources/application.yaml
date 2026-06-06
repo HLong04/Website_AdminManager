@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: be-api-pilot
+  datasource:
+    url: ${DBMS_CONNECTION}
+    username: ${DBMS_USERNAME}
+    password: ${DBMS_PASSWORD} 
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 50MB
+      enabled: true
+    encoding:
+      force: true
+      enabled: true
+      charset: UTF-8
+
+server:
+  port: 8080
+
+jwt:
+  secretKey: "SkYZg41OZTmQ9VLAJpWKlMvF66NUXP1xTAWeziGSdI1ZQA1ikABUopyg8VhvSdw1"
+  validate: 1 #h
+  refreshable: 24 #h

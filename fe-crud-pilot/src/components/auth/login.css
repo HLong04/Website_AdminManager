@@ -1,0 +1,27 @@
+.login-container {
+  background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 15px;
+}
+
+.login-logo {
+  width: 60px;
+  height: 60px;
+}
+
+.login-btn {
+  border-radius: 8px;
+}
+
+.login-card .form-control:focus {
+  box-shadow: none;
+  border-color: #0d6efd;
+}
+.login-card .input-group:focus-within .input-group-text {
+  border-color: #0d6efd;
+  color: #0d6efd !important;
+}
